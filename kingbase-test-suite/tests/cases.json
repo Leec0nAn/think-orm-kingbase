@@ -455,7 +455,7 @@
       "execution": "integration",
       "title": "SQL Server字段结构读取",
       "section": "元数据与主键",
-      "sha256": "2872d8f005884c4ec4a14f33d69bd111d8b676d6527ca2bff117410cebc285e8",
+      "sha256": "7730b13b54f416343ffece0a41ae48761df7fb7d380b7dfadb6f4cead1caa8fb",
       "original_id": "2.4.9",
       "source_references": []
     },
@@ -569,7 +569,7 @@
       "execution": "integration",
       "title": "布尔值写入整数列",
       "section": "事务与数据类型",
-      "sha256": "3397455312868e6aa8afc8e2118a3154205d870e4576ac065eb6a50f4284062b",
+      "sha256": "7f9c215a0d24a148aeab963fa9daa1e74ef033d89ec7df6906c2e3021951ad51",
       "original_id": "2.5.5",
       "source_references": []
     },
@@ -737,7 +737,7 @@
       "execution": "integration",
       "title": "显式限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "2872d8f005884c4ec4a14f33d69bd111d8b676d6527ca2bff117410cebc285e8",
+      "sha256": "7730b13b54f416343ffece0a41ae48761df7fb7d380b7dfadb6f4cead1caa8fb",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -767,7 +767,7 @@
       "execution": "integration",
       "title": "未限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "2872d8f005884c4ec4a14f33d69bd111d8b676d6527ca2bff117410cebc285e8",
+      "sha256": "7730b13b54f416343ffece0a41ae48761df7fb7d380b7dfadb6f4cead1caa8fb",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -777,6 +777,36 @@
           "KingbaseSqlsrv::getFields()"
         ],
         "backend_scope": "仅金仓SQL Server；需要测试Schema创建权限"
+      }
+    },
+    {
+      "id": "adapter.metadata.sqlserver.unknown-table@thinkorm4",
+      "logical_id": "adapter.metadata.sqlserver.unknown-table",
+      "file": "tests/thinkorm4/metadata-primary-key/SqlsrvMetadataTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlsrvMetadataTest",
+      "method": "testUnknownTableReturnsNoFields",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "读取不存在的表返回空字段列表",
+      "section": "元数据与主键",
+      "sha256": "7730b13b54f416343ffece0a41ae48761df7fb7d380b7dfadb6f4cead1caa8fb",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "独立确认测试表名不存在，再通过不带 Schema 限定的表名读取元数据。",
+        "expected": "getFields() 返回空字段列表。",
+        "apis": [
+          "KingbaseSqlsrv::getFields()"
+        ],
+        "backend_scope": "仅金仓 SQL Server 模式"
       }
     },
     {
@@ -2152,6 +2182,40 @@
       }
     },
     {
+      "id": "coverage.basic-types.sqlserver.datetimeoffset@thinkorm4",
+      "logical_id": "coverage.basic-types.sqlserver.datetimeoffset",
+      "file": "tests/thinkorm4/transaction-data-types/SqlServerBasicTypeRoundTripTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\SqlServerBasicTypeRoundTripTest",
+      "method": "testDateTimeOffsetDeclarationPrecisions",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "framework-regression",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "DATETIMEOFFSET 不带精度及 0～7 位精度的建表检查",
+      "section": "事务与数据类型",
+      "sha256": "1c94ad0c68ef43435a94e03dd00dc65e345571c3098fc19812e61a3dfa516342",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "kind": "边界",
+        "module_title": "事务与数据类型",
+        "requirement_id": "model_types",
+        "requirement_title": "日期时间类型",
+        "scenario": "使用 DATETIMEOFFSET 和 DATETIMEOFFSET(0)～(7) 分别建表，记录执行结果。",
+        "expected": "确认实际创建的表；未识别类型时记录 SQLSTATE 及错误，不计入通过。",
+        "apis": [
+          "Connection::execute()"
+        ],
+        "backend_scope": "仅金仓 SQL Server 模式"
+      }
+    },
+    {
       "id": "coverage.basic-types.mysql.binary@thinkorm4",
       "logical_id": "coverage.basic-types.mysql.binary",
       "file": "tests/thinkorm4/transaction-data-types/MysqlBasicTypeRoundTripTest.php",
@@ -2391,7 +2455,7 @@
       "execution": "integration",
       "title": "SQL Server 定长 BINARY 字节及填充",
       "section": "事务与数据类型",
-      "sha256": "ba2d1658cc1063430089c23ae00531435e340f30b2693b89292e81827a6288cf",
+      "sha256": "1c94ad0c68ef43435a94e03dd00dc65e345571c3098fc19812e61a3dfa516342",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2428,7 +2492,7 @@
       "execution": "integration",
       "title": "SQL Server 变长 VARBINARY 读回",
       "section": "事务与数据类型",
-      "sha256": "ba2d1658cc1063430089c23ae00531435e340f30b2693b89292e81827a6288cf",
+      "sha256": "1c94ad0c68ef43435a94e03dd00dc65e345571c3098fc19812e61a3dfa516342",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2465,7 +2529,7 @@
       "execution": "integration",
       "title": "SQL Server 定长 CHAR 读回",
       "section": "事务与数据类型",
-      "sha256": "ba2d1658cc1063430089c23ae00531435e340f30b2693b89292e81827a6288cf",
+      "sha256": "1c94ad0c68ef43435a94e03dd00dc65e345571c3098fc19812e61a3dfa516342",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2502,7 +2566,7 @@
       "execution": "integration",
       "title": "SQL Server 普通 VARCHAR 读回",
       "section": "事务与数据类型",
-      "sha256": "ba2d1658cc1063430089c23ae00531435e340f30b2693b89292e81827a6288cf",
+      "sha256": "1c94ad0c68ef43435a94e03dd00dc65e345571c3098fc19812e61a3dfa516342",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -9789,9 +9853,9 @@
     }
   ],
   "counts": {
-    "adapter-points": 37,
+    "adapter-points": 38,
     "stored-programs": 47,
-    "framework-regression": 29,
+    "framework-regression": 30,
     "core": 312
   }
 }

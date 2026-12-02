@@ -26,6 +26,98 @@ class SqlServerBasicTypeRoundTripTest extends ThinkORM4TestCase
         $this->assertRoundTrip('varchar12', 'VARCHAR(12)', "'A B  '", 'A B  ', false);
     }
 
+    public function testDateTimeOffsetDeclarationPrecisions()
+    {
+        if ($this->mode() !== 'sqlserver' || $this->backend() !== 'kingbase') {
+            $this->notApplicable('仅验证金仓 SQL Server 兼容模式的 DATETIMEOFFSET 声明');
+        }
+
+        $context = $this->context();
+        $observations = array();
+        foreach (array(null, 0, 1, 2, 3, 4, 5, 6, 7) as $precision) {
+            $type = $precision === null ? 'DATETIMEOFFSET' : 'DATETIMEOFFSET(' . $precision . ')';
+            $table = $context->uniqueName('dto_' . ($precision === null ? 'default' : $precision));
+            $catalogSql = 'SELECT table_schema, table_name FROM information_schema.tables '
+                . 'WHERE table_name = :fixture_name AND table_type = \'BASE TABLE\'';
+            $catalogBind = array('fixture_name' => $table);
+            $before = $context->observe($catalogSql, $catalogBind);
+            $this->assertCount(0, $before, '唯一测试表名不能覆盖已有对象');
+
+            $sql = 'CREATE TABLE ' . $context->quoteIdentifier($table)
+                . ' ([id] INT NOT NULL PRIMARY KEY, [payload] ' . $type . ' NOT NULL)';
+            $diagnostic = $this->executeDeclaration($context, $sql);
+            $created = $context->observe($catalogSql, $catalogBind);
+            // 即使调用报告异常，也先登记实际创建的对象，以免失败路径遗留测试表。
+            foreach ($created as $row) {
+                $row = array_change_key_case($row, CASE_LOWER);
+                $context->trackObject('TABLE', $row['table_schema'] . '.' . $row['table_name']);
+            }
+            $evidence = array('declaration' => $type, 'table' => $table, 'sql' => $sql,
+                'framework_execution' => $diagnostic, 'independent_created_objects' => $created);
+            $this->log('DATETIMEOFFSET_DECLARATION', $evidence);
+            $observations[] = $evidence;
+
+            if (!$diagnostic['ok'] || $diagnostic['return'] === false) {
+                $known = $diagnostic['sqlstate'] === '42704'
+                    && stripos($diagnostic['message'], 'datetimeoffset') !== false
+                    && preg_match('/type[\s\S]*does not exist|类型[\s\S]*不存在/i', $diagnostic['message']) === 1;
+                $this->assertTrue($known, '出现未归类的建表错误，不能记作已知类型限制：' . $diagnostic['message']);
+                $this->assertCount(0, $created, '报告类型不存在时不应实际创建目标表');
+                $this->recordLimitation($type . ' 在当前实例中不存在', $evidence);
+                continue;
+            }
+
+            $this->assertCount(1, $created, '框架未报告失败时，独立连接应确认目标表确已创建');
+        }
+        $this->assertCount(9, $observations, '无精度及 0～7 共九种声明应分别完成验证');
+    }
+
+    private function executeDeclaration($context, $sql)
+    {
+        $result = array('ok' => false, 'return' => null, 'sqlstate' => null,
+            'message' => '', 'exception_class' => null, 'statement_error_info' => null,
+            'pdo_error_info' => null);
+        $this->log('FRAMEWORK_DDL', $sql);
+        try {
+            $connection = $context->connection();
+            $context->rawPDO();
+            // 直接调用公开接口，先记录语句诊断，再由测试辅助释放语句。
+            $result['return'] = $connection->execute($sql, array());
+            $result['ok'] = true;
+        } catch (\Exception $error) {
+            $result['exception_class'] = get_class($error);
+            $result['message'] = $error->getMessage();
+            if (preg_match('/SQLSTATE\[([A-Z0-9]{5})\]/i', $error->getMessage(), $match)) {
+                $result['sqlstate'] = strtoupper($match[1]);
+            } elseif (preg_match('/\A[A-Z0-9]{5}\z/', (string) $error->getCode())) {
+                $result['sqlstate'] = (string) $error->getCode();
+            }
+        } catch (\Throwable $error) {
+            $result['exception_class'] = get_class($error);
+            $result['message'] = $error->getMessage();
+        }
+
+        $reflection = new \ReflectionObject($context->driver());
+        while ($reflection) {
+            if ($reflection->hasProperty('PDOStatement')) {
+                $property = $reflection->getProperty('PDOStatement');
+                $property->setAccessible(true);
+                $statement = $property->getValue($context->driver());
+                if ($statement instanceof \PDOStatement) $result['statement_error_info'] = $statement->errorInfo();
+                break;
+            }
+            $reflection = $reflection->getParentClass();
+        }
+        $result['pdo_error_info'] = $context->rawPDO()->errorInfo();
+        foreach (array($result['statement_error_info'], $result['pdo_error_info']) as $info) {
+            if (!is_array($info) || !isset($info[0]) || $info[0] === '00000') continue;
+            if ($result['sqlstate'] === null) $result['sqlstate'] = (string) $info[0];
+            if (!empty($info[2])) $result['message'] .= ' ' . $info[2];
+        }
+        $context->releaseStatement();
+        return $result;
+    }
+
     private function assertRoundTrip($suffix, $columnType, $sqlValue, $expected, $binary)
     {
         if ($this->mode() !== 'sqlserver') {

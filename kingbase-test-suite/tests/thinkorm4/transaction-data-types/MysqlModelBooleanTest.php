@@ -24,6 +24,7 @@ class MysqlModelBooleanTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         $this->assertSame(null, $rows[2]['enabled']);
         $this->assertEquals(1, $rows[0]['truthv']);
         $this->assertEquals(0, $rows[1]['truthv']);
+        $this->assertEquals(0, $rows[1]['nullv'], 'false 输入必须保存为假，不能误存为 NULL');
         $this->assertEquals(1, $rows[2]['nullv']);
         $this->log('model_boolean_independent_storage', $rows);
     }

@@ -32,6 +32,8 @@ PHPUnit 默认位置为 `runtime/installed/phpunit/phpunit-9.6.34.phar`；也可
 
 以下命令均在仓库的 `kingbase-test-suite/` 目录执行。主入口使用 PHP 启动器，再按框架选择 PHP 8.0 与 PHPUnit 9.6.34；不要直接用系统 PHP 执行业务测试类文件。
 
+按测试方案查找用例时，打开 [PLAN-INDEX.md](PLAN-INDEX.md)，该索引列出了用例包、源码文件、方法、模式和执行编号，并区分默认验收与单项运行。
+
 列出本框架的交付用例，不连接数据库：
 
 ```bash

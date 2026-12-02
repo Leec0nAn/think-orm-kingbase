@@ -79,6 +79,49 @@ class SqlsrvMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         }
     }
 
+    public function testUnknownTableReturnsNoFields()
+    {
+        if ($this->mode() !== 'sqlserver' || $this->backend() !== 'kingbase') {
+            $this->notApplicable('仅验证金仓 SQL Server 模式中未限定且不存在的表名');
+        }
+        $context = $this->context();
+        $missing = $context->uniqueName('missing_fields');
+        $existing = $context->uniqueName('known_fields');
+        $ddl = 'CREATE TABLE ' . $context->quoteIdentifier($existing)
+            . ' ([id] INT NOT NULL PRIMARY KEY, [existing_only] VARCHAR(20) NULL)';
+        $context->execute($ddl);
+        $context->trackObject('TABLE', $existing);
+        try {
+            $control = $context->connection()->getFields($existing);
+            $this->log('KNOWN_TABLE_METADATA_CONTROL', array('table' => $existing, 'fields' => $control));
+        } finally {
+            $context->releaseStatement();
+        }
+        $this->assertSame(array('id', 'existing_only'), array_keys($control),
+            '先确认同一连接可以读取实际存在的表结构');
+
+        $catalog = $context->observe('SELECT table_schema, table_name FROM information_schema.tables '
+            . 'WHERE table_name = :missing_table', array('missing_table' => $missing));
+        $this->assertCount(0, $catalog, '未建表名在独立连接可见目录中应不存在');
+        $resolved = $context->observe('SELECT pg_catalog.to_regclass(:missing_table) AS [resolved_table]',
+            array('missing_table' => $missing));
+        $this->assertCount(1, $resolved);
+        $resolvedRow = array_change_key_case($resolved[0], CASE_LOWER);
+        $this->assertTrue(array_key_exists('resolved_table', $resolvedRow));
+        $this->assertSame(null, $resolvedRow['resolved_table'],
+            '独立连接的可见搜索路径也不能解析出该未建表名');
+
+        try {
+            $fields = $context->connection()->getFields($missing);
+            $this->log('UNKNOWN_TABLE_METADATA', array('requested_table' => $missing,
+                'existing_control_table' => $existing, 'independent_catalog' => $catalog,
+                'independent_resolution' => $resolved, 'returned_fields' => $fields));
+        } finally {
+            $context->releaseStatement();
+        }
+        $this->assertSame(array(), $fields, '不存在的未限定表名必须返回空字段列表，不能复用上一张表的字段');
+    }
+
     private function assertUnqualifiedMetadataMatchesQuery($table, array $expected, $expectedTable = null)
     {
         $context = $this->context();
