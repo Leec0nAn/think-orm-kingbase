@@ -1,0 +1,910 @@
+{
+  "schema_version": 1,
+  "root": ".",
+  "applied": true,
+  "files": [
+    {
+      "old": "tests/adapter-points/thinkorm4/DriverLoadingTest.php",
+      "new": "tests/thinkorm4/framework-access/DriverLoadingTest.php",
+      "framework": "thinkorm4",
+      "module": "framework-access",
+      "role": "adapter-points",
+      "before_sha256": "ebf8031e387247893b35b99256b80d093c7fa517205517cf05fbf493de9e062f"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/ConnectionLifecycleTest.php",
+      "new": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
+      "framework": "thinkorm4",
+      "module": "connection-session",
+      "role": "adapter-points",
+      "before_sha256": "347fceb981f7f9a0d755d696bd80adc242ce72b46efef6eb8958886a5420a2f2"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/ModeDetectionTest.php",
+      "new": "tests/thinkorm4/connection-session/ModeDetectionTest.php",
+      "framework": "thinkorm4",
+      "module": "connection-session",
+      "role": "adapter-points",
+      "before_sha256": "f4bce1439d62e8ce1818e1e8d235448ea5aec47b58e7602c6dfcd53fcd0a9333"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/MysqlAssociationSqlTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/MysqlAssociationSqlTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "adapter-points",
+      "before_sha256": "eee4868a9069141826940534b8d62770a4db9d870f99d230df0e80fa373659ac"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/OracleModelFieldNameTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/OracleModelFieldNameTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "adapter-points",
+      "before_sha256": "353bbe622643a544c93e55083cca2418b62965a8d72840e29c6b6ababd929083"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/SqlsrvPaginationTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/SqlsrvPaginationTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "adapter-points",
+      "before_sha256": "291e2907175e60509a8a300ce43fd27f524dcfef85d36c695773ae690235d724"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/MysqlMetadataTest.php",
+      "new": "tests/thinkorm4/metadata-primary-key/MysqlMetadataTest.php",
+      "framework": "thinkorm4",
+      "module": "metadata-primary-key",
+      "role": "adapter-points",
+      "before_sha256": "157eebc33459c4b32abacaa0a5b886ef07e2da6cb6e4960b6b6f8603156dd0ed"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/OracleMetadataTest.php",
+      "new": "tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php",
+      "framework": "thinkorm4",
+      "module": "metadata-primary-key",
+      "role": "adapter-points",
+      "before_sha256": "47a9791d149bb07f4515961ee7a2bebf41aece302bd6e17fcee8a1555e54c20a"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/OracleSequenceReturnTest.php",
+      "new": "tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php",
+      "framework": "thinkorm4",
+      "module": "metadata-primary-key",
+      "role": "adapter-points",
+      "before_sha256": "67a0038c5ff8c4a23d1cacdb00e758e30b1cf9609299213944cb56f34959aeea"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/SqlsrvMetadataTest.php",
+      "new": "tests/thinkorm4/metadata-primary-key/SqlsrvMetadataTest.php",
+      "framework": "thinkorm4",
+      "module": "metadata-primary-key",
+      "role": "adapter-points",
+      "before_sha256": "3801131b1602de48c9a27e246508c386ce30322f99155a593db342f556e51d9e"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/TransactionControlTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/TransactionControlTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "adapter-points",
+      "before_sha256": "b128537526f16d67901c050ea81f7b69516ee0cf28377e5028c5e7121faf5927"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/MysqlBinaryFieldTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/MysqlBinaryFieldTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "adapter-points",
+      "before_sha256": "e34372d7841f1b8424d4237ac280b848746963421f8d561c2c928f3c570d4beb"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/MysqlModelBooleanTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/MysqlModelBooleanTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "adapter-points",
+      "before_sha256": "3397455312868e6aa8afc8e2118a3154205d870e4576ac065eb6a50f4284062b"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/MysqlUnsignedIntegerTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/MysqlUnsignedIntegerTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "adapter-points",
+      "before_sha256": "ad4a73d0925e06a4ba3477e5d6b1fa64bbd3412cbf78a2e7cb6bcf8ba6cb11e3"
+    },
+    {
+      "old": "tests/adapter-points/thinkorm4/ResultTypeCompatibilityTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/ResultTypeCompatibilityTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "adapter-points",
+      "before_sha256": "81475fa96a168e8d3125d212486abb85fe20699593d5b8453e18a370cac5f5ea"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/CustomFunctionTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/CustomFunctionTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "f326cbf7db16a3bfafc02cefb0ff2a3ef3e6f25e2a0b330be613e2a46278d397"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/MultiResultReadTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/MultiResultReadTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "c7fa559a57b5271b3f84c3cc233750ce2f9faf80c91a885d5d2edcfd94a19833"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/MysqlAnonymousBlockBoundaryTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/MysqlAnonymousBlockBoundaryTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "196a56547ed3635ca04eba47ed0250af72f1202f0cee1dc6633b97442e2d2a1b"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/MysqlJsonFunctionTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/MysqlJsonFunctionTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "77d7aa2857c73a6f7431d0c583799f19338bc395ef462d39940c8ac08c084d2e"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/OracleAnonymousBlockTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/OracleAnonymousBlockTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "f9bffd7cbdaecf835649f7a36118f4937fba55dae126c6177faa455293c05918"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/ProcedureCallTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/ProcedureCallTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "b9117636fac66bd5b8ac86e35c5347d2ef883be9fc5be48e1218381ed2f820ec"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/ProcedureDmlTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/ProcedureDmlTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "dc42c908d8474daf6f38b51891b6f0ff2fc276ba9b3753b81bc8f0a90feacfad"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/ProcedureErrorTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/ProcedureErrorTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "47ba48c864ba4d9c58ffef63d0df0270c68984a86384da7b8ba5b457fb67d4b0"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/ProcedureNestedCallTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/ProcedureNestedCallTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "8cf620ffc07ab02a823c67ffe4fe66e65b61c4ae945764628c11a5813406a6c0"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/ProcedureParameterTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/ProcedureParameterTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "bda5cace09f35dace933bcfcc0c77ee690d6f86dab36891ebad199e3c72ac6eb"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/ProcedureQueryTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/ProcedureQueryTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "d05f7085d42c38aa15c7fc179e4e48ff085206b47cbacd063dab45cfd7801694"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/ProcedureTransactionTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/ProcedureTransactionTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "f3449795263f0c3f7af091030542c17e82c18aa4776f8d8652dd9a3adb627225"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/ResultSetBoundaryTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/ResultSetBoundaryTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "8f67900d83b37897abd603512dfe5da5ac7ad5ce27f776ae3540f6f4d0aaf508"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/SqlServerJsonFunctionTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/SqlServerJsonFunctionTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "5050b49a9b42225430d7f8516da63ca18336db6be47cab5d9a6195e989437acf"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/SqlServerResultNoticeTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/SqlServerResultNoticeTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "3e11790b714fb3bc859048bab3357e7b7eff84871ea8d68ca1ed8084d14c37ae"
+    },
+    {
+      "old": "tests/stored-programs/thinkorm4/SqlServerStatementBatchTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/SqlServerStatementBatchTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs",
+      "before_sha256": "998f4d05351e915edd9872d7f6862323aff1d841627017d46c9b4dc25c6a32c1"
+    },
+    {
+      "old": "tests/core/thinkorm4/DbManagerTest.php",
+      "new": "tests/thinkorm4/connection-session/DbManagerTest.php",
+      "framework": "thinkorm4",
+      "module": "connection-session",
+      "role": "core",
+      "before_sha256": "365fd745125f34741e16e4ccfe799ce860432b47a9a2e61d26a94974e42798cf"
+    },
+    {
+      "old": "tests/core/thinkorm4/ConnectionTest.php",
+      "new": "tests/thinkorm4/connection-session/ConnectionTest.php",
+      "framework": "thinkorm4",
+      "module": "connection-session",
+      "role": "core",
+      "before_sha256": "7b6ce8aa77d3b07b7e25d31d51d97720ad0712148e38af01607233e71b6897e9"
+    },
+    {
+      "old": "tests/core/thinkorm4/DatabaseConnectorsTest.php",
+      "new": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
+      "framework": "thinkorm4",
+      "module": "connection-session",
+      "role": "core",
+      "before_sha256": "17c8d630599ab0b8160de036496be7fc224880e04a7ab4d634b8c39eb5677131"
+    },
+    {
+      "old": "tests/core/thinkorm4/DbTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "d4902f15d89e3ccb75e8dcae3f9dffcbc2c532e465f0ac6944e6c7cadccee1ab"
+    },
+    {
+      "old": "tests/core/thinkorm4/QueryBuilderAdvancedTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "a3877a390cde1c38ad4f8cf0c30d981b52b35d5f74c252b2e9489fca110de596"
+    },
+    {
+      "old": "tests/core/thinkorm4/DbJsonFieldsTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/DbJsonFieldsTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "core",
+      "before_sha256": "2c01f91179a5d5fbb500c3d60a42368ad6be4b1ca697317894cf38c652344bde"
+    },
+    {
+      "old": "tests/core/thinkorm4/DbTransactionTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/DbTransactionTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "core",
+      "before_sha256": "94877df23474a696742dd2fceac32a00f7a4e2fcb0e74d44b53f1e7f5f6b2121"
+    },
+    {
+      "old": "tests/core/thinkorm4/PaginatorTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/PaginatorTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "8ee33fe683bbdc1ff151f387df7817ba7db48168c3d811726741cebfb7ec9f8b"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "00f3e8fecc8c94bcaa5d27ee9732de67991301fa4795cb4d87aee901328293db"
+    },
+    {
+      "old": "tests/core/thinkorm4/EntityTest.php",
+      "new": "tests/thinkorm4/auxiliary/EntityTest.php",
+      "framework": "thinkorm4",
+      "module": "auxiliary",
+      "role": "core",
+      "before_sha256": "c3a8d9cdc2846eed620c4362b7b92bfb495c4c5fcdf7916697f55546f62cb0ef"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelAccessorTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/ModelAccessorTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "core",
+      "before_sha256": "fffead583b277145f9566867e90e462ee42dfc30acb7b4cef2999c71a2937ee3"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelAutoFieldTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/ModelAutoFieldTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "core",
+      "before_sha256": "8332d781a03c121c4b907da6c41d17854fe9a5d703107e3907752954ba93f883"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelEventTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "07abb42e5c4d2938dd134105a3cc75912eed31ad917ef7d7e11b88eaef31e80c"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelFieldMappingTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/ModelFieldMappingTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "core",
+      "before_sha256": "1e58e19e02c7d2c4618ce3714cd47f51b8673031d90f79fa7498040835c380af"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelFieldTypeTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "core",
+      "before_sha256": "8302ba715e31dd9f283a925419166f03db2b7d44c067d191fcd02a021980b08d"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelFieldTypeTransformTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTransformTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "core",
+      "before_sha256": "ddb076af21786a130e9471232fd4fc75b616e0caea51856fbde154ea28425427"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelJsonFieldTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/ModelJsonFieldTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "core",
+      "before_sha256": "2b34fdba7c0d6e14ec564b893e0e2733538fd6f54346c0885c052dae522e6d6a"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelSoftDeleteTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelSoftDeleteTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "b7115230469c3ff42e855664495ff5868d0bdc76b7174f47fdd90a4c93e24b1e"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelViewTest.php",
+      "new": "tests/thinkorm4/auxiliary/ModelViewTest.php",
+      "framework": "thinkorm4",
+      "module": "auxiliary",
+      "role": "core",
+      "before_sha256": "ef5bfce204e86f9b9f995a153ba7868183ed190f2556499abf09d213b0ba28e3"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelVirtualTest.php",
+      "new": "tests/thinkorm4/auxiliary/ModelVirtualTest.php",
+      "framework": "thinkorm4",
+      "module": "auxiliary",
+      "role": "core",
+      "before_sha256": "4e6d4f00539e630240f1633791759ae043e1094cd0764efdd52a94b8f4c9fa13"
+    },
+    {
+      "old": "tests/core/thinkorm4/TimeFieldTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "core",
+      "before_sha256": "c3eef0a500f0fac1583c3c44881ca095ad7b8f0a72cf8ecf80b3c5dadfd56de6"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelOneToOneTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "e8ce8351319c8e821c256ec8c7fa0c68ac218825b3492aa388789e9fa3928e83"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelOneToManyTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelOneToManyTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "54d0407d20f89c78fefd02109a3b2261d61b7faaa43c7dbaac9cedd773ffee06"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelManyToManyTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "e64ef03e86fcd82278a084402d5c32bd758612018c621118862ea44b128d14a2"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelMorphTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelMorphTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "b7506c4f0a0a0e934846cf9d9f91f4e9bb6db9aaaf8674bb59eb63e364123b55"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelHasOneThroughTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelHasOneThroughTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "25f6e7481946da919f077099406571a3ea5cf6def5d015ccaf8612d15bd15fcd"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelHasManyThroughTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelHasManyThroughTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "09eeae0b6ee03504ccfb11ff3d3083b150e0aecc2f64a01257bfe345b71a0120"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelSelfRelationTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "ff5b36731808eba8f92d26bbf7fd6eb893d5c70e6eaa68fb8d0eef7e217de914"
+    },
+    {
+      "old": "tests/core/thinkorm4/ModelRelationSoftDeleteTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "2d25610fb0bb9b1c5fcf08aed4d1ce9af2f625d680c98686802f6f8063155e76"
+    },
+    {
+      "old": "tests/core/thinkorm4/LazyQueryTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/LazyQueryTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "de51e795ef9ede9192c19d3695c32e474634feaaee7ffef3ad6bd067f19769db"
+    },
+    {
+      "old": "tests/core/thinkorm4/StreamQueryTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/StreamQueryTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "13ec757220aa73665c78bd4669e4b235d8d5fa207113b1e3f64192b35b35249a"
+    },
+    {
+      "old": "tests/core/thinkorm4/StreamModelTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/StreamModelTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "00db3c56c405bf8e0b5ad47d36737fef996aec5f0e8abd4e1d883ddf19c7c1a3"
+    },
+    {
+      "old": "tests/core/thinkorm4/StreamAdvancedTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/StreamAdvancedTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core",
+      "before_sha256": "1194586da11dbcf861136a8a15c22d9924733dcc047b6b5c556a820f2e2c1341"
+    },
+    {
+      "old": "tests/core/thinkorm4/StreamMemoryTest.php",
+      "new": "tests/thinkorm4/auxiliary/StreamMemoryTest.php",
+      "framework": "thinkorm4",
+      "module": "auxiliary",
+      "role": "core",
+      "before_sha256": "44f00780413efc5bd4cc4556ca6bd278b07a43292bb35d69836571860a467667"
+    },
+    {
+      "old": "tests/core/thinkorm4/LazyCollectionTest.php",
+      "new": "tests/thinkorm4/auxiliary/LazyCollectionTest.php",
+      "framework": "thinkorm4",
+      "module": "auxiliary",
+      "role": "core",
+      "before_sha256": "2837b3a7a8d9dcef902b98b3d46923dda156f9641a29e8a4e6ba1159dc8ad012"
+    },
+    {
+      "old": "tests/core/thinkorm4/LazyCollectionModelTest.php",
+      "new": "tests/thinkorm4/auxiliary/LazyCollectionModelTest.php",
+      "framework": "thinkorm4",
+      "module": "auxiliary",
+      "role": "core",
+      "before_sha256": "23794da4738df25fcf80b16575426ea0908141100d74b3814f83e5a8a2309d5a"
+    },
+    {
+      "old": "tests/core/thinkorm4/CacheTest.php",
+      "new": "tests/thinkorm4/auxiliary/CacheTest.php",
+      "framework": "thinkorm4",
+      "module": "auxiliary",
+      "role": "core",
+      "before_sha256": "63e30c9b06f3dbd41342a0fdd9a4b884989790f8a6d5a68f694c2642c2c79bef"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/oracle/ConnectionMetadataTest.php",
+      "new": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+      "framework": "thinkorm4",
+      "module": "metadata-primary-key",
+      "role": "core-modes-reference",
+      "before_sha256": "de4f5189ba62564a049ca7bd026664f8b64090a7311894ddcd28995ca7a41e9d"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/oracle/QueryExpressionTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core-modes-reference",
+      "before_sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/oracle/AggregateJoinTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core-modes-reference",
+      "before_sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/oracle/PaginationTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/oracle/PaginationTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core-modes-reference",
+      "before_sha256": "7db35330b123201b74803b86bfdc3464cd19bd00dcc2d2aaa5e5fc29ae7b13fe"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/oracle/WriteTransactionTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core-modes-reference",
+      "before_sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/oracle/ModelBehaviorTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/oracle/ModelBehaviorTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core-modes-reference",
+      "before_sha256": "be07c85d1c7069841715118348c1b9714a175c152c840529521ddee5068e4a63"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/oracle/OracleRelationSupplementTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core-modes-reference",
+      "before_sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/sqlserver/SqlServerCoreTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core-modes-reference",
+      "before_sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/sqlserver/SqlServerRelationSupplementTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "core-modes-reference",
+      "before_sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/oracle/OracleNamePolicyControlTest.php",
+      "new": "tests/thinkorm4/metadata-primary-key/oracle/OracleNamePolicyControlTest.php",
+      "framework": "thinkorm4",
+      "module": "metadata-primary-key",
+      "role": "core-modes-reference",
+      "before_sha256": "24cb6f4cfc5ae941ae1b7521d795fd0365a494401109366578aeb16adee38017"
+    },
+    {
+      "old": "tests/core-modes/thinkorm4/oracle/OracleFieldCaseCompatibilityTest.php",
+      "new": "tests/thinkorm4/metadata-primary-key/oracle/OracleFieldCaseCompatibilityTest.php",
+      "framework": "thinkorm4",
+      "module": "metadata-primary-key",
+      "role": "core-modes-reference",
+      "before_sha256": "e887666fcf6cd5e3b93740c03c8831d4ce88a7630e13f1e323af603b8cea2f63"
+    },
+    {
+      "old": "tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php",
+      "new": "tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php",
+      "framework": "thinkorm4",
+      "module": "connection-session",
+      "role": "adapter-points"
+    },
+    {
+      "old": "tests/thinkorm4/sql-generation-execution/ParameterBindingBoundaryTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/ParameterBindingBoundaryTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "framework-regression"
+    },
+    {
+      "old": "tests/thinkorm4/stored-programs-resultsets/MysqlProcedureInputBindingTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/MysqlProcedureInputBindingTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs"
+    },
+    {
+      "old": "tests/thinkorm4/stored-programs-resultsets/OracleProcedureInputBindingTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/OracleProcedureInputBindingTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs"
+    },
+    {
+      "old": "tests/thinkorm4/stored-programs-resultsets/SqlServerProcedureInputBindingTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/SqlServerProcedureInputBindingTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs"
+    },
+    {
+      "old": "tests/thinkorm4/transaction-data-types/MysqlJsonMemberQueryTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/MysqlJsonMemberQueryTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "framework-regression"
+    },
+    {
+      "old": "tests/thinkorm4/transaction-data-types/MysqlTransactionRecoveryTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/MysqlTransactionRecoveryTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "framework-regression"
+    },
+    {
+      "old": "tests/thinkorm4/sql-generation-execution/MysqlUnorderedResultsTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/MysqlUnorderedResultsTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "framework-regression"
+    },
+    {
+      "old": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerAcceptedWritesTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerAcceptedWritesTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "framework-regression"
+    },
+    {
+      "old": "tests/thinkorm4/sql-generation-execution/MysqlAcceptedPaginationTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/MysqlAcceptedPaginationTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "framework-regression"
+    },
+    {
+      "old": "tests/thinkorm4/transaction-data-types/MysqlAcceptedModelJsonTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/MysqlAcceptedModelJsonTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "framework-regression"
+    },
+    {
+      "old": "tests/thinkorm4/transaction-data-types/MysqlBasicTypeRoundTripTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/MysqlBasicTypeRoundTripTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "framework-regression"
+    },
+    {
+      "old": "tests/thinkorm4/transaction-data-types/OracleBasicTypeRoundTripTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/OracleBasicTypeRoundTripTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "framework-regression"
+    },
+    {
+      "old": "tests/thinkorm4/transaction-data-types/SqlServerBasicTypeRoundTripTest.php",
+      "new": "tests/thinkorm4/transaction-data-types/SqlServerBasicTypeRoundTripTest.php",
+      "framework": "thinkorm4",
+      "module": "transaction-data-types",
+      "role": "framework-regression"
+    },
+    {
+      "old": "tests/thinkorm4/stored-programs-resultsets/IndependentSqlStatementsTest.php",
+      "new": "tests/thinkorm4/stored-programs-resultsets/IndependentSqlStatementsTest.php",
+      "framework": "thinkorm4",
+      "module": "stored-programs-resultsets",
+      "role": "stored-programs"
+    }
+  ],
+  "class_map": {
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\DriverLoadingTest": "tests/thinkorm4/framework-access/DriverLoadingTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ConnectionLifecycleTest": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ModeDetectionTest": "tests/thinkorm4/connection-session/ModeDetectionTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlAssociationSqlTest": "tests/thinkorm4/sql-generation-execution/MysqlAssociationSqlTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlAssociationOwnerModel": "tests/thinkorm4/sql-generation-execution/MysqlAssociationSqlTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlAssociationCommentModel": "tests/thinkorm4/sql-generation-execution/MysqlAssociationSqlTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleModelFieldNameTest": "tests/thinkorm4/sql-generation-execution/OracleModelFieldNameTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlsrvPaginationTest": "tests/thinkorm4/sql-generation-execution/SqlsrvPaginationTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlMetadataTest": "tests/thinkorm4/metadata-primary-key/MysqlMetadataTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleMetadataTest": "tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleSequenceReturnTest": "tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleSequenceGuardPdo": "tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleSequenceGuardStatement": "tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlsrvMetadataTest": "tests/thinkorm4/metadata-primary-key/SqlsrvMetadataTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\TransactionControlTest": "tests/thinkorm4/transaction-data-types/TransactionControlTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlBinaryFieldTest": "tests/thinkorm4/transaction-data-types/MysqlBinaryFieldTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlModelBooleanTest": "tests/thinkorm4/transaction-data-types/MysqlModelBooleanTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlUnsignedIntegerTest": "tests/thinkorm4/transaction-data-types/MysqlUnsignedIntegerTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ResultTypeCompatibilityTest": "tests/thinkorm4/transaction-data-types/ResultTypeCompatibilityTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\CustomFunctionTest": "tests/thinkorm4/stored-programs-resultsets/CustomFunctionTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MultiResultReadTest": "tests/thinkorm4/stored-programs-resultsets/MultiResultReadTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlAnonymousBlockBoundaryTest": "tests/thinkorm4/stored-programs-resultsets/MysqlAnonymousBlockBoundaryTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlJsonFunctionTest": "tests/thinkorm4/stored-programs-resultsets/MysqlJsonFunctionTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\OracleAnonymousBlockTest": "tests/thinkorm4/stored-programs-resultsets/OracleAnonymousBlockTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ProcedureCallTest": "tests/thinkorm4/stored-programs-resultsets/ProcedureCallTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ProcedureDmlTest": "tests/thinkorm4/stored-programs-resultsets/ProcedureDmlTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ProcedureErrorTest": "tests/thinkorm4/stored-programs-resultsets/ProcedureErrorTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ProcedureNestedCallTest": "tests/thinkorm4/stored-programs-resultsets/ProcedureNestedCallTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ProcedureParameterTest": "tests/thinkorm4/stored-programs-resultsets/ProcedureParameterTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ProcedureQueryTest": "tests/thinkorm4/stored-programs-resultsets/ProcedureQueryTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ProcedureTransactionTest": "tests/thinkorm4/stored-programs-resultsets/ProcedureTransactionTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ResultSetBoundaryTest": "tests/thinkorm4/stored-programs-resultsets/ResultSetBoundaryTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerJsonFunctionTest": "tests/thinkorm4/stored-programs-resultsets/SqlServerJsonFunctionTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerResultNoticeTest": "tests/thinkorm4/stored-programs-resultsets/SqlServerResultNoticeTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerStatementBatchTest": "tests/thinkorm4/stored-programs-resultsets/SqlServerStatementBatchTest.php",
+    "tests\\orm\\DbManagerTest": "tests/thinkorm4/connection-session/DbManagerTest.php",
+    "tests\\orm\\ConnectionTest": "tests/thinkorm4/connection-session/ConnectionTest.php",
+    "tests\\orm\\DatabaseConnectorsTest": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
+    "tests\\orm\\DbTest": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+    "tests\\orm\\QueryBuilderAdvancedTest": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+    "tests\\orm\\DbJsonFieldsTest": "tests/thinkorm4/transaction-data-types/DbJsonFieldsTest.php",
+    "tests\\orm\\DbTransactionTest": "tests/thinkorm4/transaction-data-types/DbTransactionTest.php",
+    "tests\\orm\\PaginatorTest": "tests/thinkorm4/sql-generation-execution/PaginatorTest.php",
+    "tests\\orm\\ModelTest": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+    "tests\\orm\\TestModel": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+    "tests\\orm\\Test2Model": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+    "tests\\orm\\TestProfileEntity": "tests/thinkorm4/auxiliary/EntityTest.php",
+    "tests\\orm\\TestProfileModel": "tests/thinkorm4/auxiliary/EntityTest.php",
+    "tests\\orm\\TestEntity": "tests/thinkorm4/auxiliary/EntityTest.php",
+    "tests\\orm\\TestEntityModel": "tests/thinkorm4/auxiliary/EntityTest.php",
+    "tests\\orm\\EntityTest": "tests/thinkorm4/auxiliary/EntityTest.php",
+    "tests\\orm\\ModelAccessorTest": "tests/thinkorm4/transaction-data-types/ModelAccessorTest.php",
+    "tests\\orm\\AccessorModel": "tests/thinkorm4/transaction-data-types/ModelAccessorTest.php",
+    "tests\\orm\\ModelAutoFieldTest": "tests/thinkorm4/transaction-data-types/ModelAutoFieldTest.php",
+    "tests\\orm\\TestAutoModel": "tests/thinkorm4/transaction-data-types/ModelAutoFieldTest.php",
+    "tests\\orm\\ModelEventTest": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
+    "tests\\orm\\EventModel": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
+    "tests\\orm\\ModelFieldMappingTest": "tests/thinkorm4/transaction-data-types/ModelFieldMappingTest.php",
+    "tests\\orm\\FieldMappingModel": "tests/thinkorm4/transaction-data-types/ModelFieldMappingTest.php",
+    "tests\\orm\\ModelFieldTypeTest": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTest.php",
+    "tests\\orm\\FieldTypeModel": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTest.php",
+    "tests\\orm\\ModelFieldTypeTransformTest": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTransformTest.php",
+    "tests\\orm\\Point": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTransformTest.php",
+    "tests\\orm\\TransformModel": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTransformTest.php",
+    "tests\\orm\\ModelJsonFieldTest": "tests/thinkorm4/transaction-data-types/ModelJsonFieldTest.php",
+    "tests\\orm\\JsonModel": "tests/thinkorm4/transaction-data-types/ModelJsonFieldTest.php",
+    "tests\\orm\\JsonObjectModel": "tests/thinkorm4/transaction-data-types/ModelJsonFieldTest.php",
+    "tests\\orm\\ModelSoftDeleteTest": "tests/thinkorm4/sql-generation-execution/ModelSoftDeleteTest.php",
+    "tests\\orm\\SoftDeleteModel": "tests/thinkorm4/sql-generation-execution/ModelSoftDeleteTest.php",
+    "tests\\orm\\UserProfileModel": "tests/thinkorm4/auxiliary/ModelViewTest.php",
+    "tests\\orm\\UserViewModel": "tests/thinkorm4/auxiliary/ModelViewTest.php",
+    "tests\\orm\\TestUserModel": "tests/thinkorm4/auxiliary/ModelViewTest.php",
+    "tests\\orm\\ModelViewTest": "tests/thinkorm4/auxiliary/ModelViewTest.php",
+    "tests\\orm\\VirtualModel": "tests/thinkorm4/auxiliary/ModelVirtualTest.php",
+    "tests\\orm\\ModelVirtualTest": "tests/thinkorm4/auxiliary/ModelVirtualTest.php",
+    "tests\\orm\\TimeFieldTest": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+    "tests\\orm\\TimeFieldModel": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+    "tests\\orm\\CustomTimeFieldModel": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+    "tests\\orm\\SoftDeleteTimeModel": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+    "tests\\orm\\CustomFormatTimeModel": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+    "tests\\orm\\IntegerTimeModel": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+    "tests\\orm\\DisabledTimeModel": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+    "tests\\orm\\DateTimeFieldModel": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+    "tests\\orm\\DateTimeFormatModel": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+    "tests\\orm\\ModelOneToOneTest": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+    "tests\\orm\\UserModel": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+    "tests\\orm\\ProfileModel": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+    "tests\\orm\\ModelOneToManyTest": "tests/thinkorm4/sql-generation-execution/ModelOneToManyTest.php",
+    "tests\\orm\\AuthorModel": "tests/thinkorm4/sql-generation-execution/ModelOneToManyTest.php",
+    "tests\\orm\\PostModel": "tests/thinkorm4/sql-generation-execution/ModelOneToManyTest.php",
+    "tests\\orm\\ModelManyToManyTest": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
+    "tests\\orm\\StudentModel": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
+    "tests\\orm\\CourseModel": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
+    "tests\\orm\\ModelMorphTest": "tests/thinkorm4/sql-generation-execution/ModelMorphTest.php",
+    "tests\\orm\\MorphPostModel": "tests/thinkorm4/sql-generation-execution/ModelMorphTest.php",
+    "tests\\orm\\VideoModel": "tests/thinkorm4/sql-generation-execution/ModelMorphTest.php",
+    "tests\\orm\\CommentModel": "tests/thinkorm4/sql-generation-execution/ModelMorphTest.php",
+    "tests\\orm\\ModelHasOneThroughTest": "tests/thinkorm4/sql-generation-execution/ModelHasOneThroughTest.php",
+    "tests\\orm\\User": "tests/thinkorm4/sql-generation-execution/ModelHasOneThroughTest.php",
+    "tests\\orm\\Account": "tests/thinkorm4/sql-generation-execution/ModelHasOneThroughTest.php",
+    "tests\\orm\\Profile": "tests/thinkorm4/sql-generation-execution/ModelHasOneThroughTest.php",
+    "tests\\orm\\ModelHasManyThroughTest": "tests/thinkorm4/sql-generation-execution/ModelHasManyThroughTest.php",
+    "tests\\orm\\Country": "tests/thinkorm4/sql-generation-execution/ModelHasManyThroughTest.php",
+    "tests\\orm\\Author": "tests/thinkorm4/sql-generation-execution/ModelHasManyThroughTest.php",
+    "tests\\orm\\Post": "tests/thinkorm4/sql-generation-execution/ModelHasManyThroughTest.php",
+    "tests\\orm\\ModelSelfRelationTest": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+    "tests\\orm\\Category": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+    "tests\\orm\\ModelRelationSoftDeleteTest": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+    "tests\\orm\\UserSoftModel": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+    "tests\\orm\\ProfileSoftModel": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+    "tests\\orm\\PostSoftModel": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+    "tests\\orm\\TagSoftModel": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+    "tests\\orm\\PostTagSoftModel": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+    "tests\\orm\\AccountSoftModel": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+    "tests\\orm\\InfoSoftModel": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+    "tests\\orm\\CommentSoftModel": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+    "tests\\orm\\LazyQueryTest": "tests/thinkorm4/sql-generation-execution/LazyQueryTest.php",
+    "tests\\orm\\StreamQueryTest": "tests/thinkorm4/sql-generation-execution/StreamQueryTest.php",
+    "tests\\orm\\StreamTestUser": "tests/thinkorm4/sql-generation-execution/StreamModelTest.php",
+    "tests\\orm\\StreamTestProfile": "tests/thinkorm4/sql-generation-execution/StreamModelTest.php",
+    "tests\\orm\\StreamTestArticle": "tests/thinkorm4/sql-generation-execution/StreamModelTest.php",
+    "tests\\orm\\StreamModelTest": "tests/thinkorm4/sql-generation-execution/StreamModelTest.php",
+    "tests\\orm\\StreamAdvancedTest": "tests/thinkorm4/sql-generation-execution/StreamAdvancedTest.php",
+    "tests\\orm\\StreamMemoryTest": "tests/thinkorm4/auxiliary/StreamMemoryTest.php",
+    "tests\\orm\\LazyCollectionTest": "tests/thinkorm4/auxiliary/LazyCollectionTest.php",
+    "tests\\orm\\LazyCollectionModelTest": "tests/thinkorm4/auxiliary/LazyCollectionModelTest.php",
+    "tests\\orm\\TestLazyModel": "tests/thinkorm4/auxiliary/LazyCollectionModelTest.php",
+    "tests\\orm\\TestLazyModelWithRelation": "tests/thinkorm4/auxiliary/LazyCollectionModelTest.php",
+    "tests\\orm\\CacheTest": "tests/thinkorm4/auxiliary/CacheTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ConnectionMetadataTest": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\PaginationTest": "tests/thinkorm4/sql-generation-execution/oracle/PaginationTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ModelBehaviorTest": "tests/thinkorm4/sql-generation-execution/oracle/ModelBehaviorTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleSupplementOwnerModel": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleSupplementChildModel": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleSupplementPivotModel": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleSupplementSelfModel": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SupplementParentModel": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SupplementChildModel": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SupplementRoleModel": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SupplementPivotModel": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SupplementTreeModel": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleNamePolicyControlTest": "tests/thinkorm4/metadata-primary-key/oracle/OracleNamePolicyControlTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleFieldCaseCompatibilityTest": "tests/thinkorm4/metadata-primary-key/oracle/OracleFieldCaseCompatibilityTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ModeConfigurationPriorityTest": "tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\ParameterBindingBoundaryTest": "tests/thinkorm4/sql-generation-execution/ParameterBindingBoundaryTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlProcedureInputBindingTest": "tests/thinkorm4/stored-programs-resultsets/MysqlProcedureInputBindingTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\OracleProcedureInputBindingTest": "tests/thinkorm4/stored-programs-resultsets/OracleProcedureInputBindingTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerProcedureInputBindingTest": "tests/thinkorm4/stored-programs-resultsets/SqlServerProcedureInputBindingTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MysqlJsonMemberQueryTest": "tests/thinkorm4/transaction-data-types/MysqlJsonMemberQueryTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlTransactionRecoveryTest": "tests/thinkorm4/transaction-data-types/MysqlTransactionRecoveryTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MysqlUnorderedResultsTest": "tests/thinkorm4/sql-generation-execution/MysqlUnorderedResultsTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\SqlServerAcceptedWritesTest": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerAcceptedWritesTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MysqlAcceptedPaginationTest": "tests/thinkorm4/sql-generation-execution/MysqlAcceptedPaginationTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MysqlAcceptedModelJsonTest": "tests/thinkorm4/transaction-data-types/MysqlAcceptedModelJsonTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MysqlBasicTypeRoundTripTest": "tests/thinkorm4/transaction-data-types/MysqlBasicTypeRoundTripTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\OracleBasicTypeRoundTripTest": "tests/thinkorm4/transaction-data-types/OracleBasicTypeRoundTripTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\SqlServerBasicTypeRoundTripTest": "tests/thinkorm4/transaction-data-types/SqlServerBasicTypeRoundTripTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\IndependentSqlStatementsTest": "tests/thinkorm4/stored-programs-resultsets/IndependentSqlStatementsTest.php"
+  }
+}

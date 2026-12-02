@@ -1,0 +1,25 @@
+{
+  "targets": {
+    "kingbase_mysql": {
+      "hostname": "127.0.0.1",
+      "hostport": 54321,
+      "database": "test_mysql",
+      "username": "test_user",
+      "password": ""
+    },
+    "kingbase_oracle": {
+      "hostname": "127.0.0.1",
+      "hostport": 54321,
+      "database": "test_oracle",
+      "username": "test_user",
+      "password": ""
+    },
+    "kingbase_sqlserver": {
+      "hostname": "127.0.0.1",
+      "hostport": 54321,
+      "database": "test_sqlserver",
+      "username": "test_user",
+      "password": ""
+    }
+  }
+}

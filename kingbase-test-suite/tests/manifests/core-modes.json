@@ -1,0 +1,3388 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ConnectionMetadataTest",
+      "method": "testConnectionCreation",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testConnectionCreation",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "建立Oracle连接",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ConnectionMetadataTest::testConnectionCreation",
+      "sha256": "de4f5189ba62564a049ca7bd026664f8b64090a7311894ddcd28995ca7a41e9d"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ConnectionMetadataTest",
+      "method": "testConnectionReuse",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testConnectionReuse",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "连续查询复用Oracle连接",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ConnectionMetadataTest::testConnectionReuse",
+      "sha256": "de4f5189ba62564a049ca7bd026664f8b64090a7311894ddcd28995ca7a41e9d"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ConnectionMetadataTest",
+      "method": "testReconnectAfterClose",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testClose",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "关闭后重新执行Oracle查询",
+      "scope_note": "不因原连接池允许复用就要求前后PDO对象不同。",
+      "id": "thinkorm4.oracle.ConnectionMetadataTest::testReconnectAfterClose",
+      "sha256": "de4f5189ba62564a049ca7bd026664f8b64090a7311894ddcd28995ca7a41e9d"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ConnectionMetadataTest",
+      "method": "testExecuteQuery",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testExecuteSelect",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "通过原公开接口查询记录",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ConnectionMetadataTest::testExecuteQuery",
+      "sha256": "de4f5189ba62564a049ca7bd026664f8b64090a7311894ddcd28995ca7a41e9d"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ConnectionMetadataTest",
+      "method": "testReadTableNames",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testGetTables",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "读取Oracle表名列表",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ConnectionMetadataTest::testReadTableNames",
+      "sha256": "de4f5189ba62564a049ca7bd026664f8b64090a7311894ddcd28995ca7a41e9d"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ConnectionMetadataTest",
+      "method": "testReadFieldNames",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testGetFields",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "读取Oracle字段名及类型",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ConnectionMetadataTest::testReadFieldNames",
+      "sha256": "de4f5189ba62564a049ca7bd026664f8b64090a7311894ddcd28995ca7a41e9d"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ConnectionMetadataTest",
+      "method": "testReadNullableFlags",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
+          "method": "testMysqlFieldsRetrieval",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "读取Oracle非空及可空标记",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ConnectionMetadataTest::testReadNullableFlags",
+      "sha256": "de4f5189ba62564a049ca7bd026664f8b64090a7311894ddcd28995ca7a41e9d"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ConnectionMetadataTest",
+      "method": "testReadPrimaryKey",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
+          "method": "testMysqlFieldsRetrieval",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "读取Oracle主键标记",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ConnectionMetadataTest::testReadPrimaryKey",
+      "sha256": "de4f5189ba62564a049ca7bd026664f8b64090a7311894ddcd28995ca7a41e9d"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/ConnectionMetadataTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ConnectionMetadataTest",
+      "method": "testModelFieldList",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testGetTableInfo",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "读取框架字段名称列表",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ConnectionMetadataTest::testModelFieldList",
+      "sha256": "de4f5189ba62564a049ca7bd026664f8b64090a7311894ddcd28995ca7a41e9d"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testFindByPrimaryKey",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testSave",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "按主键读取记录",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testFindByPrimaryKey",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testSelectProjection",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testFieldAlias",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "仅查询指定字段",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testSelectProjection",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testFieldAlias",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testFieldAlias",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "查询字段使用显式别名",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testFieldAlias",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testWhereEqual",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "等值条件查询",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testWhereEqual",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testWhereGreaterThan",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "年龄范围条件",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testWhereGreaterThan",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testWhereIn",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testWhereIn",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "IN列表条件",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testWhereIn",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testWhereNotIn",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testWhereIn",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "NOT IN列表条件",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testWhereNotIn",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testWhereBetween",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "BETWEEN区间条件",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testWhereBetween",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testWhereLike",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "LIKE匹配姓名",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testWhereLike",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testWhereNull",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "IS NULL条件查询",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testWhereNull",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testWhereNotNull",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "IS NOT NULL条件查询",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testWhereNotNull",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testWhereAnd",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "AND组合条件",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testWhereAnd",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testWhereOr",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "OR组合条件",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testWhereOr",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testRawExpression",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testRawExpressions",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "查询数值计算表达式",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testRawExpression",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/QueryExpressionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "method": "testNoMatchingRows",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/PaginatorTest.php",
+          "method": "testPaginationEdgeCases",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "无匹配记录返回",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.QueryExpressionTest::testNoMatchingRows",
+      "sha256": "c7ff3085ded98d78675c62a029a80bfe649962c86414c07d1e87b89164e0fc2c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testCount",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "统计记录数",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testCount",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testSum",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "统计年龄总和",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testSum",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testAverage",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "统计平均年龄",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testAverage",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testMinimum",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "统计最小年龄",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testMinimum",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testMaximum",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "统计最大年龄",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testMaximum",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testGroupHaving",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testAggregateQueries",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "分组聚合及HAVING过滤",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testGroupHaving",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testDistinct",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testDistinctQuery",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "去重查询分组编号",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testDistinct",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testInnerJoin",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testSimpleJoin",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "内连接读取分组名称",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testInnerJoin",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testLeftJoin",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testLeftJoin",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "左连接保留无匹配分组",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testLeftJoin",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testMultipleJoins",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testMultipleJoins",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "同时关联分组表与成绩表",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testMultipleJoins",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testSubQuery",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testSubQuery",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "生成并执行Oracle子查询",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testSubQuery",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/AggregateJoinTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\AggregateJoinTest",
+      "method": "testUnionAll",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testUnionQueries",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "执行Oracle UNION ALL查询",
+      "scope_note": "原Oracle模板未消费union选项；本方法只验证公开query执行Oracle UNION ALL，不宣称构造器union支持。",
+      "id": "thinkorm4.oracle.AggregateJoinTest::testUnionAll",
+      "sha256": "ef2b8e2361e6fcd012246d11893a5337043f8435ab0940653661892102c4247c"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/PaginationTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\PaginationTest",
+      "method": "testAscendingOrder",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "按主键升序读取",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.PaginationTest::testAscendingOrder",
+      "sha256": "7db35330b123201b74803b86bfdc3464cd19bd00dcc2d2aaa5e5fc29ae7b13fe"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/PaginationTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\PaginationTest",
+      "method": "testDescendingOrder",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "按年龄倒序读取",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.PaginationTest::testDescendingOrder",
+      "sha256": "7db35330b123201b74803b86bfdc3464cd19bd00dcc2d2aaa5e5fc29ae7b13fe"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/PaginationTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\PaginationTest",
+      "method": "testLimitOffset",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testLimitWithOffset",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "使用偏移和长度分页",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.PaginationTest::testLimitOffset",
+      "sha256": "7db35330b123201b74803b86bfdc3464cd19bd00dcc2d2aaa5e5fc29ae7b13fe"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/PaginationTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\PaginationTest",
+      "method": "testPageTwo",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "指定每页两条读取第二页",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.PaginationTest::testPageTwo",
+      "sha256": "7db35330b123201b74803b86bfdc3464cd19bd00dcc2d2aaa5e5fc29ae7b13fe"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testInsertExplicitPrimaryKey",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testCreate",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "显式主键新增记录",
+      "scope_note": "Oracle新增后主键读取异常由modeCall原样保留，失败时runner仍独立核查是否已落库。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testInsertExplicitPrimaryKey",
+      "oracle_pdo_case": "upper",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testUpdateByCondition",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testExecuteUpdate",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "按主键条件修改姓名",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testUpdateByCondition",
+      "oracle_pdo_case": "upper",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testDeleteByPrimaryKey",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testExecuteDelete",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "删除指定主键记录",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testDeleteByPrimaryKey",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testBatchInsertExplicitKeys",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testSaveAll",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "通过原批量接口写入两行",
+      "scope_note": "保留原批量生成模板，不在测试中补FROM dual或替换VALUES，执行限制归原生对照定位。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testBatchInsertExplicitKeys",
+      "oracle_pdo_case": "upper",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testExpressionUpdate",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testRawExpressions",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "使用原表达式规则修改数值",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testExpressionUpdate",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testCommit",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testTransactionCommit",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "事务提交保留修改",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testCommit",
+      "oracle_pdo_case": "upper",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testRollback",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testTransactionRollback",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "事务回滚撤销修改",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testRollback",
+      "oracle_pdo_case": "upper",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testRollbackOnDuplicateKey",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
+          "method": "testConnectorErrorHandling",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "事务内重复主键失败后回滚",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testRollbackOnDuplicateKey",
+      "oracle_pdo_case": "upper",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testFailureRecovery",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testInvalidExecute",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "执行失败后继续有效查询",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testFailureRecovery",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testInvalidQuery",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testInvalidQuery",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "查询不存在字段时报告失败",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testInvalidQuery",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testParameterBinding",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testParameterBinding",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "命名参数查询",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testParameterBinding",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testBindingFailure",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testParameterBindingErrors",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "缺少占位符绑定时报告失败",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.WriteTransactionTest::testBindingFailure",
+      "sha256": "06005c3a8cc823d5ab178d7bff0c91b5deb61cd45d6b9a6f7f62f3756cfcf5c7"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/ModelBehaviorTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ModelBehaviorTest",
+      "method": "testModelReadAndUpdate",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testUpdate",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "Model读取后修改原记录",
+      "scope_note": "ThinkPHP显式指定where更新，避免把读取结果键名归一化伪装成Model自身主键处理。",
+      "id": "thinkorm4.oracle.ModelBehaviorTest::testModelReadAndUpdate",
+      "oracle_pdo_case": "upper",
+      "sha256": "be07c85d1c7069841715118348c1b9714a175c152c840529521ddee5068e4a63"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/ModelBehaviorTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ModelBehaviorTest",
+      "method": "testModelFieldProjection",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testFieldAlias",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "Model限定查询字段",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ModelBehaviorTest::testModelFieldProjection",
+      "sha256": "be07c85d1c7069841715118348c1b9714a175c152c840529521ddee5068e4a63"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/ModelBehaviorTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ModelBehaviorTest",
+      "method": "testModelScalarWrite",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTest.php",
+          "method": "testBasicTypeConversion",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "模型标量类型写入",
+      "scope_note": "仅整数及小数共有能力，不移植MySQL TINYINT或JSON转换。",
+      "id": "thinkorm4.oracle.ModelBehaviorTest::testModelScalarWrite",
+      "sha256": "be07c85d1c7069841715118348c1b9714a175c152c840529521ddee5068e4a63"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/ModelBehaviorTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ModelBehaviorTest",
+      "method": "testModelAutoField",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/transaction-data-types/ModelAutoFieldTest.php",
+          "method": "testAutoField",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "模型自动完成字段写入",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ModelBehaviorTest::testModelAutoField",
+      "oracle_pdo_case": "upper",
+      "sha256": "be07c85d1c7069841715118348c1b9714a175c152c840529521ddee5068e4a63"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/ModelBehaviorTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ModelBehaviorTest",
+      "method": "testModelInsertEvents",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
+          "method": "testInsertEvents",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "新增模型事件",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ModelBehaviorTest::testModelInsertEvents",
+      "oracle_pdo_case": "upper",
+      "sha256": "be07c85d1c7069841715118348c1b9714a175c152c840529521ddee5068e4a63"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/ModelBehaviorTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ModelBehaviorTest",
+      "method": "testModelUpdateEvents",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
+          "method": "testUpdateEvents",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "更新模型事件",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ModelBehaviorTest::testModelUpdateEvents",
+      "oracle_pdo_case": "upper",
+      "sha256": "be07c85d1c7069841715118348c1b9714a175c152c840529521ddee5068e4a63"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/ModelBehaviorTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ModelBehaviorTest",
+      "method": "testModelDeleteEvents",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
+          "method": "testDeleteEvents",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "删除模型事件",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ModelBehaviorTest::testModelDeleteEvents",
+      "sha256": "be07c85d1c7069841715118348c1b9714a175c152c840529521ddee5068e4a63"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/ModelBehaviorTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\ModelBehaviorTest",
+      "method": "testRelatedRecords",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToManyTest.php",
+          "method": "testHasManyRelation",
+          "note": "仅相关业务参考，不代表完整复刻来源方法及其全部重载。",
+          "relationship": "PARTIAL_REFERENCE"
+        }
+      ],
+      "title": "读取模型一对多关联",
+      "scope_note": "Oracle语法迁移，保留框架原始接口返回并单独断言业务值；结果以实际三组执行报告为准。",
+      "id": "thinkorm4.oracle.ModelBehaviorTest::testRelatedRecords",
+      "oracle_pdo_case": "upper",
+      "sha256": "be07c85d1c7069841715118348c1b9714a175c152c840529521ddee5068e4a63"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testManyToManyByParent",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "按主记录读取多对多关联",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
+          "method": "testManyToManyRelation",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testManyToManyByParent",
+      "oracle_pdo_case": "upper",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testManyToManyPivotCondition",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "以中间表条件筛选关联",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
+          "method": "testWherePivot",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testManyToManyPivotCondition",
+      "oracle_pdo_case": "upper",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testHasManyIncludingEmpty",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "一对多读取含无关联记录",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToManyTest.php",
+          "method": "testHasManyRelation",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testHasManyIncludingEmpty",
+      "oracle_pdo_case": "upper",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testBindRelatedName",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "关联姓名展开为主记录字段",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+          "method": "testBindAttr",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testBindRelatedName",
+      "oracle_pdo_case": "upper",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testOneToOneRelation",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "读取一对一关联",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+          "method": "testBasicRelation",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testOneToOneRelation",
+      "oracle_pdo_case": "upper",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testMultipleParentsWithOneLevelRelation",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "多条主记录读取一层关联",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+          "method": "testEagerLoading",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testMultipleParentsWithOneLevelRelation",
+      "oracle_pdo_case": "upper",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testSelfChildren",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "自关联读取子节点",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+          "method": "testHasChildren",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testSelfChildren",
+      "oracle_pdo_case": "upper",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testSelfParent",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "自关联读取父节点",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+          "method": "testBelongsToParent",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testSelfParent",
+      "oracle_pdo_case": "upper",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testRootWithOneLevelChildren",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "根节点读取一层子节点",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+          "method": "testWithRelation",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "不把一层关联扩展成任意深度递归加载。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testRootWithOneLevelChildren",
+      "oracle_pdo_case": "upper",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testModelAggregate",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "通过Model统计年龄和记录数",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testAggregate",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testModelAggregate",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testRightJoin",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "右连接保留无匹配分组",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testRightJoin",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testRightJoin",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleRelationSupplementTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleRelationSupplementTest",
+      "method": "testJoinOnAndWhere",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "联表ON和WHERE条件组合",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexJoinWithConditions",
+          "relationship": "PARTIAL_REFERENCE",
+          "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "只使用本框架原有公开能力，原始返回由modeCall/modeRecord保留，业务断言与三组强类型比较分开。",
+      "id": "thinkorm4.oracle.OracleRelationSupplementTest::testJoinOnAndWhere",
+      "sha256": "fcd1ab299b44c63de7be8bae0aba58e8d08b3c5112d921430a39f875527ec8c6"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testConnectionReuse",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testConnectionReuse",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "连接复用及连续读取",
+      "section": "连接与会话",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testConnectionReuse",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testCloseReconnect",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testClose",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "关闭后重新查询",
+      "section": "连接与会话",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testCloseReconnect",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testGetTables",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testGetTables",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "表名列表包含本轮唯一表",
+      "section": "元数据与主键",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testGetTables",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testGetFields",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testGetFields",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "字段结构包含全部标准列",
+      "section": "元数据与主键",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testGetFields",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testDefaultMetadata",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
+          "method": "testMysqlFieldsRetrieval",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "默认值及可空字段元数据原始返回",
+      "section": "元数据与主键",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testDefaultMetadata",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testPrimaryMetadata",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testGetTableInfo",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "主键标记按各自原Sqlsrv接口返回",
+      "section": "元数据与主键",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testPrimaryMetadata",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testIdentityMetadata",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testGetFields",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "Identity列元数据保持原连接器规则",
+      "section": "元数据与主键",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testIdentityMetadata",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testInvalidQuery",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testInvalidQuery",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "不存在字段的查询须报告失败",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testInvalidQuery",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testSelectAll",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testExecuteSelect",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "按编号读取全部记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testSelectAll",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testFindByPrimaryKey",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testValue",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "按主键定位单条记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testFindByPrimaryKey",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testEqualCondition",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "等值条件筛选",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testEqualCondition",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testGreaterCondition",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "数值比较条件",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testGreaterCondition",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testInCondition",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testWhereIn",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "IN集合条件",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testInCondition",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testNotInCondition",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testWhereIn",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "NOT IN集合条件",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testNotInCondition",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testBetweenCondition",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "BETWEEN区间条件",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testBetweenCondition",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testLikeCondition",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "LIKE文本条件",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testLikeCondition",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testNullCondition",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "IS NULL条件",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testNullCondition",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testNotNullCondition",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "IS NOT NULL条件",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testNotNullCondition",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testOrCondition",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexWhere",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "AND及OR条件组合",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testOrCondition",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testFieldProjection",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testFieldAlias",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "指定投影列不混入其他字段",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testFieldProjection",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testFieldAlias",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testFieldAlias",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "字段别名返回",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testFieldAlias",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testDistinctField",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testDistinctQuery",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "DISTINCT去重",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testDistinctField",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testBoundCondition",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testParameterBinding",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "使用绑定参数查询",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testBoundCondition",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testOrderAscending",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testLimitWithOffset",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "数值字段升序",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testOrderAscending",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testOrderDescending",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testLimitWithOffset",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "数值字段降序",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testOrderDescending",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testLimitOffset",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testLimitWithOffset",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "有排序的偏移限量读取",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testLimitOffset",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testPage",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testPaginate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "第二页读取及记录总数",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testPage",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testCount",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "COUNT计数",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testCount",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testSum",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "SUM求和",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testSum",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testAverage",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "AVG平均值",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testAverage",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testMinimum",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "MIN最小值",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testMinimum",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testMaximum",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "MAX最大值",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testMaximum",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testGroupCount",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "GROUP BY分组统计",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testGroupCount",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testHaving",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+          "method": "testAggregate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "HAVING分组筛选",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testHaving",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testInnerJoin",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testSimpleJoin",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "INNER JOIN关联读取",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testInnerJoin",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testLeftJoin",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testLeftJoin",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "LEFT JOIN保留无关联行",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testLeftJoin",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testSubQuery",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testSubQuery",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "派生表子查询",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testSubQuery",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testUnion",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testUnionQueries",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "UNION ALL集合查询",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testUnion",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testMultipleJoins",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testMultipleJoins",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "两个关联表组合查询",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testMultipleJoins",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testInsert",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testExecuteInsert",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "执行单行INSERT及核验实际存值",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testInsert",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testBatchInsert",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testSaveAll",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "原框架批量新增两条普通主键记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testBatchInsert",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testUpdate",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testUpdate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "按主键更新一条记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testUpdate",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testDelete",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testDelete",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "按主键删除一条记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testDelete",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testExplicitPrimaryKey",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testGetLastInsertId",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "显式写入普通主键并记录新增接口返回",
+      "section": "元数据与主键",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testExplicitPrimaryKey",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testIdentityReturn",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testGetLastInsertId",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "Identity首列自动编号及新增接口返回",
+      "section": "元数据与主键",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testIdentityReturn",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testIncrement",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testIncrement",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "整数列原子增加",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testIncrement",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testDecrement",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testDecrement",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "整数列原子减少",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testDecrement",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testDuplicateFailure",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testInvalidQuery",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "重复主键写入必须报告失败",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testDuplicateFailure",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testCommit",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testTransactionCommit",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "事务提交后独立连接可见新增记录",
+      "section": "事务与数据类型",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testCommit",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testRollback",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testTransactionRollback",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "事务回滚撤销新增记录",
+      "section": "事务与数据类型",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testRollback",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testFailedWriteRollback",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testTransactionRollback",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "事务内写入失败后回滚全部未提交写入",
+      "section": "事务与数据类型",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testFailedWriteRollback",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testRecoveryAfterRollback",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
+          "method": "testTransactionRollback",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "失败回滚后同一连接仍可正常写入",
+      "section": "事务与数据类型",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testRecoveryAfterRollback",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testModelCreate",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testCreate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "模型接收数组并新增记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testModelCreate",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testModelUpdate",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testUpdate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "模型按条件更新字段",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testModelUpdate",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testModelDelete",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testDelete",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "模型删除已读取记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testModelDelete",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testModelDataObject",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testSave",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "修改模型已加载数据后保存",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testModelDataObject",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testModelFieldAllowList",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testCreate",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "模型字段白名单排除输入中的age",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testModelFieldAllowList",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testModelInsertEvents",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
+          "method": "testInsertEvents",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "模型新增前后事件及事件内字段修改",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testModelInsertEvents",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testModelUpdateEvents",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
+          "method": "testUpdateEvents",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "模型更新前后事件及事件内字段修改",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testModelUpdateEvents",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
+      "method": "testModelRelation",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+          "method": "testBasicRelation",
+          "relationship": "迁移对应接口的已测功能，不逐字照搬MySQL语法"
+        }
+      ],
+      "title": "模型一对一关联读取",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "id": "thinkorm4.sqlserver.SqlServerCoreTest::testModelRelation",
+      "sha256": "648bfad2b13017732ad5822ded5a1db73f078428d7c0eb27235381c689df396b"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testManyToManyByPrimaryRecord",
+      "title": "按两条主记录分别读取多对多关联",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
+          "method": "testManyToManyRelation"
+        }
+      ],
+      "scope_note": "",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testManyToManyByPrimaryRecord",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testManyToManyPivotCondition",
+      "title": "限定中间表条件读取多对多关联",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
+          "method": "testWherePivot"
+        }
+      ],
+      "scope_note": "ThinkPHP3.2.5使用RelationModel映射condition，不声称存在wherePivot接口。",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testManyToManyPivotCondition",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testOneToManyIncludesEmpty",
+      "title": "一对多关联保留没有子记录的主记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToManyTest.php",
+          "method": "testHasManyRelation"
+        }
+      ],
+      "scope_note": "仅对照第一层关联结果；ThinkPHP3.2.5的relation逐条读取不等同于ThinkORM的with批量预加载机制。",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testOneToManyIncludesEmpty",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testOneToOneNamesExpanded",
+      "title": "将关联记录姓名展开为主记录属性",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+          "method": "testBindAttr"
+        }
+      ],
+      "scope_note": "ThinkPHP3.2.5使用as_fields；ThinkORM4使用bindAttr。",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testOneToOneNamesExpanded",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testOneToOneSelectedRelation",
+      "title": "只加载指定的一对一关联",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+          "method": "testBasicRelation"
+        }
+      ],
+      "scope_note": "",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testOneToOneSelectedRelation",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testMultipleParentsFirstLevelRelation",
+      "title": "多条主记录同时返回第一层一对一关联",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+          "method": "testEagerLoading"
+        }
+      ],
+      "scope_note": "只断言第一层关联数据；不将ThinkPHP relation称为with的性能或多级能力。",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testMultipleParentsFirstLevelRelation",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testSelfChildren",
+      "title": "自关联分别取得根及分支的直接子记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+          "method": "testHasChildren"
+        }
+      ],
+      "scope_note": "",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testSelfChildren",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testSelfParent",
+      "title": "自关联取得叶子和分支的直接父记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+          "method": "testBelongsToParent"
+        }
+      ],
+      "scope_note": "ThinkPHP3.2.5对返回数组分别调用relation读取直接父记录；不冒充对象链式祖先读取。",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testSelfParent",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testSelfRootFirstLevelChildren",
+      "title": "筛选根记录并加载一层直接子记录",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+          "method": "testWithRelation"
+        }
+      ],
+      "scope_note": "本方法只验证一层；不声称覆盖来源children.children递归预加载。",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testSelfRootFirstLevelChildren",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testModelStatistics",
+      "title": "通过Model统计记录总数及年龄聚合",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+          "method": "testAggregate"
+        }
+      ],
+      "scope_note": "",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testModelStatistics",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testRightJoin",
+      "title": "RIGHT JOIN保留右表没有匹配主记录的行",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testRightJoin"
+        }
+      ],
+      "scope_note": "",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testRightJoin",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerRelationSupplementTest.php",
+      "framework": "thinkorm4",
+      "mode": "sqlserver",
+      "modes": [
+        "SQL Server"
+      ],
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerRelationSupplementTest",
+      "method": "testJoinOnAndWhere",
+      "title": "JOIN的ON条件与WHERE条件同时生效",
+      "section": "SQL生成与执行",
+      "group": "core-modes",
+      "kind": "migration",
+      "execution": "integration",
+      "state": "NOT_RUN",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+          "method": "testComplexJoinWithConditions"
+        }
+      ],
+      "scope_note": "",
+      "id": "thinkorm4.sqlserver.SqlServerRelationSupplementTest::testJoinOnAndWhere",
+      "sha256": "198e52bab509c49cef2179dd797efeb9cfac177084c862a94d458837d0c24297"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/OracleNamePolicyControlTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleNamePolicyControlTest",
+      "method": "testLowercaseQuotedModelUpdate",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "小写带引号字段及主键的Model读取与更新",
+      "source_references": [
+        {
+          "file": "tests/thinkorm4/sql-generation-execution/OracleModelFieldNameTest.php",
+          "method": "testModelUpdateWithDsnUpperNamesOff",
+          "note": "参考DSN关闭列名大写后的Model读取与更新场景，另按参数矩阵复测；不声称完整复刻来源方法。"
+        }
+      ],
+      "scope_note": "原始getFields和Model数据键完整记录；只对独立存值规范数字PHP类型，不改业务数据键。",
+      "id": "thinkorm4.oracle.OracleNamePolicyControlTest::testLowercaseQuotedModelUpdate",
+      "sha256": "24cb6f4cfc5ae941ae1b7521d795fd0365a494401109366578aeb16adee38017"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/OracleNamePolicyControlTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleNamePolicyControlTest",
+      "method": "testMixedCaseQuotedModelUpdate",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "混合大小写带引号字段及主键的Model读取与更新",
+      "source_references": [],
+      "scope_note": "反例控制：不能根据大写用例通过就推断一刀切CASE_UPPER适合小写和混合大小写业务。",
+      "id": "thinkorm4.oracle.OracleNamePolicyControlTest::testMixedCaseQuotedModelUpdate",
+      "sha256": "24cb6f4cfc5ae941ae1b7521d795fd0365a494401109366578aeb16adee38017"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/OracleFieldCaseCompatibilityTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleFieldCaseCompatibilityTest",
+      "method": "testLowercaseQuotedModelInsertAndUpdate",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "精确小写字段Model新增及更新",
+      "section": "元数据与SQL结果",
+      "id": "thinkorm4.oracle.OracleFieldCaseCompatibilityTest::testLowercaseQuotedModelInsertAndUpdate",
+      "sha256": "e887666fcf6cd5e3b93740c03c8831d4ce88a7630e13f1e323af603b8cea2f63"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/OracleFieldCaseCompatibilityTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleFieldCaseCompatibilityTest",
+      "method": "testMixedCaseQuotedModelInsertAndUpdate",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "精确混合大小写字段Model新增及更新",
+      "section": "元数据与SQL结果",
+      "id": "thinkorm4.oracle.OracleFieldCaseCompatibilityTest::testMixedCaseQuotedModelInsertAndUpdate",
+      "sha256": "e887666fcf6cd5e3b93740c03c8831d4ce88a7630e13f1e323af603b8cea2f63"
+    },
+    {
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/OracleFieldCaseCompatibilityTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleFieldCaseCompatibilityTest",
+      "method": "testExplicitAliasAndRawExpressionNamesArePreserved",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "title": "显式别名和表达式不被自动改名",
+      "section": "SQL生成与执行",
+      "id": "thinkorm4.oracle.OracleFieldCaseCompatibilityTest::testExplicitAliasAndRawExpressionNamesArePreserved",
+      "sha256": "e887666fcf6cd5e3b93740c03c8831d4ce88a7630e13f1e323af603b8cea2f63"
+    }
+  ]
+}

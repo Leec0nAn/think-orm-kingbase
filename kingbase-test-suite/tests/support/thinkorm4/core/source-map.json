@@ -1,0 +1,676 @@
+{
+  "source_commit": "d13ab1b282fe5a8c9d09c676193bed5891f7d1bd",
+  "source_root": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream",
+  "destination_root": "tests/thinkorm4",
+  "policy": "New independent copies; original namespaces, class names, methods and assertions preserved. No database tests executed.",
+  "test_files": 37,
+  "test_methods": 312,
+  "runtime_conditions": {
+    "php_minimum": "8.0",
+    "enum_fixture": "stubs/UserStatus.php is unchanged PHP 8.1 enum syntax; load lazily only on PHP >= 8.1",
+    "enum_source_test": "ModelFieldTypeTest::testEnumType retains the upstream PHP_VERSION_ID < 80100 skip",
+    "bootstrap": "Requires the unified suite runner to load its selected ThinkORM and isolated DB configuration first",
+    "test_isolation": "Run files or methods in dedicated processes; original fixed test_* DROP/TRUNCATE SQL is preserved"
+  },
+  "files": [
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/CacheTest.php",
+      "destination": "tests/thinkorm4/auxiliary/CacheTest.php",
+      "class": "tests\\orm\\CacheTest",
+      "methods": [
+        "testCacheItemBasicOperations",
+        "testCacheItemWithoutKey",
+        "testCacheItemTagOperations",
+        "testCacheItemExpirationWithInteger",
+        "testCacheItemExpirationWithDateTime",
+        "testCacheItemExpirationWithDateInterval",
+        "testCacheItemExpirationWithNull",
+        "testCacheItemExpiresAt",
+        "testCacheItemExpiresAfterWithInteger",
+        "testCacheItemExpiresAfterWithDateInterval",
+        "testCacheItemInvalidExpiration",
+        "testCacheItemInvalidExpiresAfter",
+        "testCacheItemComplexValues",
+        "testCacheItemChaining",
+        "testCacheItemDefaultState",
+        "testCacheItemOverwriteValues",
+        "testCacheItemBooleanAndNullValues"
+      ],
+      "sha256": "63e30c9b06f3dbd41342a0fdd9a4b884989790f8a6d5a68f694c2642c2c79bef",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php",
+      "destination": "tests/thinkorm4/connection-session/ConnectionTest.php",
+      "class": "tests\\orm\\ConnectionTest",
+      "methods": [
+        "testConnectionCreation",
+        "testGetConfig",
+        "testGetConfigSpecific",
+        "testSetCacheInterface",
+        "testExecuteSelect",
+        "testExecuteInsert",
+        "testExecuteUpdate",
+        "testExecuteDelete",
+        "testTransactionCommit",
+        "testTransactionRollback",
+        "testNestedTransactions",
+        "testParameterBinding",
+        "testGetLastInsertId",
+        "testGetNumRows",
+        "testGetFields",
+        "testGetTableInfo",
+        "testClose",
+        "testInvalidQuery",
+        "testInvalidExecute",
+        "testParameterBindingErrors",
+        "testConnectionReuse",
+        "testPreparedStatementReuse",
+        "testGetTables",
+        "testQueryStartTime"
+      ],
+      "sha256": "7b6ce8aa77d3b07b7e25d31d51d97720ad0712148e38af01607233e71b6897e9",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php",
+      "destination": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
+      "class": "tests\\orm\\DatabaseConnectorsTest",
+      "methods": [
+        "testMysqlConnector",
+        "testMysqlDsnGeneration",
+        "testSqliteConnector",
+        "testSqliteDsnFormats",
+        "testMysqlFieldsRetrieval",
+        "testMysqlTablesRetrieval",
+        "testMysqlTransactionSupport",
+        "testSqliteInMemoryOperations",
+        "testSqliteFieldsRetrieval",
+        "testConnectorConfigValidation",
+        "testConnectorConnectionPooling",
+        "testConnectorErrorHandling",
+        "testConnectorCharsetHandling",
+        "testConnectorParameterBinding"
+      ],
+      "sha256": "17c8d630599ab0b8160de036496be7fc224880e04a7ab4d634b8c39eb5677131",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbJsonFieldsTest.php",
+      "destination": "tests/thinkorm4/transaction-data-types/DbJsonFieldsTest.php",
+      "class": "tests\\orm\\DbJsonFieldsTest",
+      "methods": [
+        "testJsonFieldMemberNotExists",
+        "testJsonFieldMemberNotExistsOrNull",
+        "testJsonFieldMemberEqual",
+        "testJsonFieldMemberNotEqual"
+      ],
+      "sha256": "2c01f91179a5d5fbb500c3d60a42368ad6be4b1ca697317894cf38c652344bde",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php",
+      "destination": "tests/thinkorm4/connection-session/DbManagerTest.php",
+      "class": "tests\\orm\\DbManagerTest",
+      "methods": [
+        "testConstructor",
+        "testSetAndGetConfig",
+        "testConnectWithDefaultConnection",
+        "testConnectWithSpecificConnection",
+        "testConnectWithArrayConfig",
+        "testConnectWithForceReconnection",
+        "testConnectWithInvalidConnection",
+        "testConnectionCaching",
+        "testMultipleConnectionTypes",
+        "testSetCache",
+        "testSetLogWithLoggerInterface",
+        "testSetLogWithClosure",
+        "testLogWithDefaultType",
+        "testLogWithoutLogger",
+        "testGetDbLogDeprecated",
+        "testRawExpression",
+        "testMagicCallMethods",
+        "testTransactionMethods",
+        "testConnectionTypeResolution",
+        "testArrayConfigHashing",
+        "testTriggerSql"
+      ],
+      "sha256": "365fd745125f34741e16e4ccfe799ce860432b47a9a2e61d26a94974e42798cf",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+      "class": "tests\\orm\\DbTest",
+      "methods": [
+        "testColumn",
+        "testWhereIn",
+        "testException",
+        "testPaginate",
+        "testAggregate"
+      ],
+      "sha256": "d4902f15d89e3ccb75e8dcae3f9dffcbc2c532e465f0ac6944e6c7cadccee1ab",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbTransactionTest.php",
+      "destination": "tests/thinkorm4/transaction-data-types/DbTransactionTest.php",
+      "class": "tests\\orm\\DbTransactionTest",
+      "methods": [
+        "testTransaction",
+        "testBreakReconnect",
+        "testTransactionSavepoint",
+        "testTransactionSavepointBreakReconnect"
+      ],
+      "sha256": "94877df23474a696742dd2fceac32a00f7a4e2fcb0e74d44b53f1e7f5f6b2121",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/EntityTest.php",
+      "destination": "tests/thinkorm4/auxiliary/EntityTest.php",
+      "class": "tests\\orm\\EntityTest",
+      "methods": [
+        "testEntityConstruct",
+        "testEntityAttributes",
+        "testEntityArrayAccess",
+        "testEntityToArray",
+        "testEntityJson",
+        "testNewInstance",
+        "testEntityRelation",
+        "testEntityWithRelation",
+        "testEntityWithEmptyRelation",
+        "testEntityDataAccess",
+        "testEntityDataChanges",
+        "testEntityClone"
+      ],
+      "sha256": "c3a8d9cdc2846eed620c4362b7b92bfb495c4c5fcdf7916697f55546f62cb0ef",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/LazyCollectionModelTest.php",
+      "destination": "tests/thinkorm4/auxiliary/LazyCollectionModelTest.php",
+      "class": "tests\\orm\\LazyCollectionModelTest",
+      "methods": [
+        "testHidden",
+        "testVisible",
+        "testChaining",
+        "testAppend",
+        "testLoad",
+        "testLoadWithCache",
+        "testLoadChaining"
+      ],
+      "sha256": "23794da4738df25fcf80b16575426ea0908141100d74b3814f83e5a8a2309d5a",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/LazyCollectionTest.php",
+      "destination": "tests/thinkorm4/auxiliary/LazyCollectionTest.php",
+      "class": "tests\\orm\\LazyCollectionTest",
+      "methods": [
+        "testCreateFromGenerator",
+        "testMakeFromArray",
+        "testMap",
+        "testFilter",
+        "testTake",
+        "testSkip",
+        "testFlatten",
+        "testCount",
+        "testIsEmpty",
+        "testFirstAndLast",
+        "testGroup",
+        "testReduce",
+        "testReverse",
+        "testWhen",
+        "testJsonSerialize",
+        "testMemoryEfficiency",
+        "testChaining",
+        "testExceptions",
+        "testTakeLimitValidation",
+        "testEach",
+        "testSort",
+        "testOrder",
+        "testWhere",
+        "testWhereLike",
+        "testWhereNotLike",
+        "testWhereIn",
+        "testWhereNotIn",
+        "testWhereBetween",
+        "testWhereNotBetween",
+        "testSkipValidation",
+        "testEmptyGenerator",
+        "testFlattenVariousDepths",
+        "testWhenWithDefault",
+        "testMakeEdgeCases",
+        "testPage",
+        "testPageValidation",
+        "testPagePerPageValidation",
+        "testPageChaining",
+        "testPageLaziness"
+      ],
+      "sha256": "2837b3a7a8d9dcef902b98b3d46923dda156f9641a29e8a4e6ba1159dc8ad012",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/LazyQueryTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/LazyQueryTest.php",
+      "class": "tests\\orm\\LazyQueryTest",
+      "methods": [
+        "testLazyReturnsLazyCollection",
+        "testLazyIterableAsGenerator",
+        "testLazyCollectionMap",
+        "testLazyCollectionFilter",
+        "testLazyWithLimit",
+        "testLazyWithCustomColumn"
+      ],
+      "sha256": "de51e795ef9ede9192c19d3695c32e474634feaaee7ffef3ad6bd067f19769db",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelAccessorTest.php",
+      "destination": "tests/thinkorm4/transaction-data-types/ModelAccessorTest.php",
+      "class": "tests\\orm\\ModelAccessorTest",
+      "methods": [
+        "testBasicAccessor",
+        "testBasicMutator",
+        "testCombinedAccessorMutator",
+        "testJsonSerialization",
+        "testBasicSearcher",
+        "testSearcherWithParams",
+        "testCombinedSearcher"
+      ],
+      "sha256": "fffead583b277145f9566867e90e462ee42dfc30acb7b4cef2999c71a2937ee3",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelAutoFieldTest.php",
+      "destination": "tests/thinkorm4/transaction-data-types/ModelAutoFieldTest.php",
+      "class": "tests\\orm\\ModelAutoFieldTest",
+      "methods": [
+        "testAutoField"
+      ],
+      "sha256": "8332d781a03c121c4b907da6c41d17854fe9a5d703107e3907752954ba93f883",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelEventTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
+      "class": "tests\\orm\\ModelEventTest",
+      "methods": [
+        "testInsertEvents",
+        "testUpdateEvents",
+        "testDeleteEvents",
+        "testWriteEvents"
+      ],
+      "sha256": "07abb42e5c4d2938dd134105a3cc75912eed31ad917ef7d7e11b88eaef31e80c",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelFieldMappingTest.php",
+      "destination": "tests/thinkorm4/transaction-data-types/ModelFieldMappingTest.php",
+      "class": "tests\\orm\\ModelFieldMappingTest",
+      "methods": [
+        "testBasicFieldMapping"
+      ],
+      "sha256": "1e58e19e02c7d2c4618ce3714cd47f51b8673031d90f79fa7498040835c380af",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelFieldTypeTest.php",
+      "destination": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTest.php",
+      "class": "tests\\orm\\ModelFieldTypeTest",
+      "methods": [
+        "testFieldTypeSelect",
+        "testEnumTypeConversion",
+        "testBasicTypeConversion",
+        "testModelOutput"
+      ],
+      "sha256": "8302ba715e31dd9f283a925419166f03db2b7d44c067d191fcd02a021980b08d",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelFieldTypeTransformTest.php",
+      "destination": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTransformTest.php",
+      "class": "tests\\orm\\ModelFieldTypeTransformTest",
+      "methods": [
+        "testFieldTypeTransform"
+      ],
+      "sha256": "ddb076af21786a130e9471232fd4fc75b616e0caea51856fbde154ea28425427",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelHasManyThroughTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelHasManyThroughTest.php",
+      "class": "tests\\orm\\ModelHasManyThroughTest",
+      "methods": [
+        "testHasManyThrough",
+        "testHasAndHasWhere"
+      ],
+      "sha256": "09eeae0b6ee03504ccfb11ff3d3083b150e0aecc2f64a01257bfe345b71a0120",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelHasOneThroughTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelHasOneThroughTest.php",
+      "class": "tests\\orm\\ModelHasOneThroughTest",
+      "methods": [
+        "testHasOneThrough"
+      ],
+      "sha256": "25f6e7481946da919f077099406571a3ea5cf6def5d015ccaf8612d15bd15fcd",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelJsonFieldTest.php",
+      "destination": "tests/thinkorm4/transaction-data-types/ModelJsonFieldTest.php",
+      "class": "tests\\orm\\ModelJsonFieldTest",
+      "methods": [
+        "testJsonField",
+        "testJsonArrayOperations"
+      ],
+      "sha256": "2b34fdba7c0d6e14ec564b893e0e2733538fd6f54346c0885c052dae522e6d6a",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelManyToManyTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
+      "class": "tests\\orm\\ModelManyToManyTest",
+      "methods": [
+        "testManyToManySync",
+        "testWherePivot",
+        "testManyToManyRelation",
+        "testHasAndHasWhere"
+      ],
+      "sha256": "e64ef03e86fcd82278a084402d5c32bd758612018c621118862ea44b128d14a2",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelMorphTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelMorphTest.php",
+      "class": "tests\\orm\\ModelMorphTest",
+      "methods": [
+        "testMorphOne",
+        "testMorphMany",
+        "testMorphTo"
+      ],
+      "sha256": "b7506c4f0a0a0e934846cf9d9f91f4e9bb6db9aaaf8674bb59eb63e364123b55",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelOneToManyTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelOneToManyTest.php",
+      "class": "tests\\orm\\ModelOneToManyTest",
+      "methods": [
+        "testHasManyRelation",
+        "testHasAndHasWhereQuery",
+        "testHasNotQuery"
+      ],
+      "sha256": "54d0407d20f89c78fefd02109a3b2261d61b7faaa43c7dbaac9cedd773ffee06",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelOneToOneTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+      "class": "tests\\orm\\ModelOneToOneTest",
+      "methods": [
+        "testBindAttr",
+        "testBasicRelation",
+        "testEagerLoading",
+        "testRelationSave",
+        "testRelationDelete",
+        "testRelationCount",
+        "testHasQuery",
+        "testRelationAppend"
+      ],
+      "sha256": "e8ce8351319c8e821c256ec8c7fa0c68ac218825b3492aa388789e9fa3928e83",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelRelationSoftDeleteTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+      "class": "tests\\orm\\ModelRelationSoftDeleteTest",
+      "methods": [
+        "testHasOneWithSoftDelete",
+        "testHasManyWithSoftDelete",
+        "testBelongsToManyWithSoftDelete",
+        "testHasOneThroughWithSoftDelete",
+        "testMorphManyWithSoftDelete"
+      ],
+      "sha256": "2d25610fb0bb9b1c5fcf08aed4d1ce9af2f625d680c98686802f6f8063155e76",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelSelfRelationTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+      "class": "tests\\orm\\ModelSelfRelationTest",
+      "methods": [
+        "testHasChildren",
+        "testBelongsToParent",
+        "testDeleteWithChildren",
+        "testWithRelation",
+        "testWithCountRelation",
+        "testHasQuery",
+        "testHasWhereQuery"
+      ],
+      "sha256": "ff5b36731808eba8f92d26bbf7fd6eb893d5c70e6eaa68fb8d0eef7e217de914",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelSoftDeleteTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelSoftDeleteTest.php",
+      "class": "tests\\orm\\ModelSoftDeleteTest",
+      "methods": [
+        "testBasicSoftDelete",
+        "testSoftDeleteQuery",
+        "testSoftDeleteRestore",
+        "testSoftDeleteScope",
+        "testBatchSoftDelete"
+      ],
+      "sha256": "b7115230469c3ff42e855664495ff5868d0bdc76b7174f47fdd90a4c93e24b1e",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+      "class": "tests\\orm\\ModelTest",
+      "methods": [
+        "testCreate",
+        "testUpdate",
+        "testDelete",
+        "testChangeDetection",
+        "testSave",
+        "testGlobalScope",
+        "testLocalScope",
+        "testRemoveScope",
+        "testIncrement",
+        "testClone",
+        "testDecrement",
+        "testPaginate",
+        "testAggregate",
+        "testReadonlyField",
+        "testDeprecatedField",
+        "testSaveAll",
+        "testWithAttr",
+        "testValue",
+        "testColumn"
+      ],
+      "sha256": "00f3e8fecc8c94bcaa5d27ee9732de67991301fa4795cb4d87aee901328293db",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelViewTest.php",
+      "destination": "tests/thinkorm4/auxiliary/ModelViewTest.php",
+      "class": "tests\\orm\\ModelViewTest",
+      "methods": [
+        "testViewModelBasic",
+        "testViewModelRelation",
+        "testEmptyViewModel",
+        "testViewModelWithRelation",
+        "testViewModelWithoutRelation",
+        "testViewModelClone"
+      ],
+      "sha256": "ef5bfce204e86f9b9f995a153ba7868183ed190f2556499abf09d213b0ba28e3",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelVirtualTest.php",
+      "destination": "tests/thinkorm4/auxiliary/ModelVirtualTest.php",
+      "class": "tests\\orm\\ModelVirtualTest",
+      "methods": [
+        "testVirtualModelBasic",
+        "testVirtualDelete",
+        "testVirtualModelCreate"
+      ],
+      "sha256": "4e6d4f00539e630240f1633791759ae043e1094cd0764efdd52a94b8f4c9fa13",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/PaginatorTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/PaginatorTest.php",
+      "class": "tests\\orm\\PaginatorTest",
+      "methods": [
+        "testBasicPagination",
+        "testSimplePagination",
+        "testPaginationWithSpecificPage",
+        "testPaginationNavigation",
+        "testPaginationWithCustomOptions",
+        "testPaginationRangeCalculation",
+        "testPaginationRender",
+        "testPaginationArrayAccess",
+        "testPaginationIteration",
+        "testPaginationJsonSerialization",
+        "testPaginationWithComplexQuery",
+        "testPaginationEdgeCases",
+        "testPaginationWithLargeDataset",
+        "testPaginationUrls",
+        "testPaginationCollection",
+        "testPaginationWithCallback",
+        "testPaginationCaching",
+        "testPaginationAppends"
+      ],
+      "sha256": "8ee33fe683bbdc1ff151f387df7817ba7db48168c3d811726741cebfb7ec9f8b",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+      "class": "tests\\orm\\QueryBuilderAdvancedTest",
+      "methods": [
+        "testSimpleJoin",
+        "testLeftJoin",
+        "testRightJoin",
+        "testMultipleJoins",
+        "testSubQuery",
+        "testComplexWhere",
+        "testAggregateQueries",
+        "testWindowFunctions",
+        "testUnionQueries",
+        "testRawExpressions",
+        "testComplexJoinWithConditions",
+        "testLimitWithOffset",
+        "testDistinctQuery",
+        "testFieldAlias",
+        "testQueryWithJsonField",
+        "testBuildSqlMethod",
+        "testChunkProcessing",
+        "testTransactionWithQueryBuilder"
+      ],
+      "sha256": "a3877a390cde1c38ad4f8cf0c30d981b52b35d5f74c252b2e9489fca110de596",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/StreamAdvancedTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/StreamAdvancedTest.php",
+      "class": "tests\\orm\\StreamAdvancedTest",
+      "methods": [
+        "testStreamWithOrder",
+        "testStreamWithField",
+        "testStreamWithJoin",
+        "testCursorWithComplexQuery",
+        "testStreamVsCursorConsistency"
+      ],
+      "sha256": "1194586da11dbcf861136a8a15c22d9924733dcc047b6b5c556a820f2e2c1341",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/StreamMemoryTest.php",
+      "destination": "tests/thinkorm4/auxiliary/StreamMemoryTest.php",
+      "class": "tests\\orm\\StreamMemoryTest",
+      "methods": [
+        "testMemoryUsagePatterns",
+        "testLargeDataProcessing"
+      ],
+      "sha256": "44f00780413efc5bd4cc4556ca6bd278b07a43292bb35d69836571860a467667",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/StreamModelTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/StreamModelTest.php",
+      "class": "tests\\orm\\StreamModelTest",
+      "methods": [
+        "testModelStream",
+        "testModelCursor",
+        "testStreamWithWith",
+        "testStreamWithLazyLoad",
+        "testCursorReturnType",
+        "testLazyReturnType",
+        "testLazyWithPaging",
+        "testLazyCollectionLoad",
+        "testLazyCollectionLoadWithCache",
+        "testLazyCollectionPage",
+        "testPageWithRelations",
+        "testPageBoundaries",
+        "testPageChaining",
+        "testPageLazyEvaluation",
+        "testPageWithMap"
+      ],
+      "sha256": "00db3c56c405bf8e0b5ad47d36737fef996aec5f0e8abd4e1d883ddf19c7c1a3",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/StreamQueryTest.php",
+      "destination": "tests/thinkorm4/sql-generation-execution/StreamQueryTest.php",
+      "class": "tests\\orm\\StreamQueryTest",
+      "methods": [
+        "testBasicCursor",
+        "testUnbufferedCursor",
+        "testStreamMethod",
+        "testMySQLUnbufferedFeatures",
+        "testCursorWithConditions"
+      ],
+      "sha256": "13ec757220aa73665c78bd4669e4b235d8d5fa207113b1e3f64192b35b35249a",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/TimeFieldTest.php",
+      "destination": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+      "class": "tests\\orm\\TimeFieldTest",
+      "methods": [
+        "testAutoTimestamp",
+        "testDisableAutoTimestamp",
+        "testCustomTimeFieldNames",
+        "testDifferentTimeFormats",
+        "testDifferentTimeInputTypes",
+        "testTimeFieldQuery",
+        "testSoftDelete",
+        "testCustomTimeFormat",
+        "testIntegerTimestamp",
+        "testDateTimeField"
+      ],
+      "sha256": "c3eef0a500f0fac1583c3c44881ca095ad7b8f0a72cf8ecf80b3c5dadfd56de6",
+      "copy_identical": true
+    }
+  ],
+  "support_files": [
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/functions.php",
+      "destination": "tests/support/thinkorm4/core/functions.php",
+      "sha256": "111c0ac3079ff1a81ded3735ab3989bb96141492399c48b8f16ea57ccb9f4cd9",
+      "copy_identical": true
+    },
+    {
+      "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/stubs/UserStatus.php",
+      "destination": "tests/support/thinkorm4/core/stubs/UserStatus.php",
+      "sha256": "02f40ca8a354fdb911e0421488698c706f52f6b97497ce4d38b7ae948120509d",
+      "copy_identical": true
+    }
+  ]
+}

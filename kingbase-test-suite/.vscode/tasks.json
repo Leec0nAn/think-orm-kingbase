@@ -1,0 +1,111 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "金仓测试：运行全部交付用例",
+      "type": "process",
+      "command": "php",
+      "args": [
+        "runners/run_delivery_matrix.php"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "金仓测试：列出用例",
+      "type": "process",
+      "command": "php",
+      "args": [
+        "runners/run_phpunit.php",
+        "--list",
+        "--delivery",
+        "--framework",
+        "thinkorm4",
+        "--mode",
+        "${input:mode}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "金仓测试：运行指定测试类",
+      "type": "process",
+      "command": "php",
+      "args": [
+        "runners/run_phpunit.php",
+        "--run",
+        "--delivery",
+        "--framework",
+        "thinkorm4",
+        "--mode",
+        "${input:mode}",
+        "--class",
+        "${input:testClass}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "金仓测试：运行 ThinkORM 4 MySQL 原样测试类（新隔离库）",
+      "type": "process",
+      "command": "php",
+      "args": [
+        "runners/run_phpunit.php",
+        "--run",
+        "--delivery",
+        "--framework",
+        "thinkorm4",
+        "--mode",
+        "mysql",
+        "--class",
+        "${input:mysqlCoreClass}",
+        "--isolated-database",
+        "${input:isolatedDatabase}",
+        "--create-database"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "mode",
+      "type": "pickString",
+      "description": "选择金仓兼容模式",
+      "options": [
+        "mysql",
+        "oracle",
+        "sqlserver"
+      ],
+      "default": "sqlserver"
+    },
+    {
+      "id": "testClass",
+      "type": "promptString",
+      "description": "输入测试类名，不带 .php（ThinkORM 4 MySQL 原样类请选择新隔离库任务）",
+      "default": "DriverLoadingTest"
+    },
+    {
+      "id": "mysqlCoreClass",
+      "type": "promptString",
+      "description": "输入包含 ThinkORM 4 MySQL 原样方法的测试类名，不带 .php",
+      "default": "DbJsonFieldsTest"
+    },
+    {
+      "id": "isolatedDatabase",
+      "type": "promptString",
+      "description": "输入未创建的专用隔离库名称，以 ksuite_ 开头（如 ksuite_vscode_json01）"
+    }
+  ]
+}
