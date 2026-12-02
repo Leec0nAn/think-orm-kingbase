@@ -14,7 +14,7 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 
 模式使用 `mysql`、`oracle` 或 `sqlserver`。若只想核对清单，将 `--run` 改成 `--list`，不会访问数据库。
 
-方案中汇总列出的「原框架功能测试」，可用 `--list --delivery --group core` 查看完整方法清单。
+方案中汇总列出的「原框架功能测试」，可用 `--list --delivery --group core` 查看验收方法；去掉 `--delivery` 可查看包括单项验证在内的完整清单。
 
 ## 框架接入
 
