@@ -1166,7 +1166,31 @@
       "execution": "integration",
       "title": "统一入口新增一条记录并读回",
       "section": "框架接入",
-      "sha256": "66749dda0cbead93a38e7c33617e08e4c5c58f89953136ada62ef90190695a09",
+      "sha256": "446dd3e0951fba3bbdaf50ef871b401115a83595c3c2b1e85315fc9ea9f9e724",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.entry.value-option@thinkorm4",
+      "logical_id": "adapter.entry.value-option",
+      "file": "tests/thinkorm4/framework-access/KingbaseEntryOperationsTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\KingbaseEntryOperationsTest",
+      "method": "testValueOptionThroughUnifiedEntry",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "统一连接器 value 可选参数及查询层默认调用兼容",
+      "section": "框架接入",
+      "sha256": "446dd3e0951fba3bbdaf50ef871b401115a83595c3c2b1e85315fc9ea9f9e724",
       "original_id": null,
       "source_references": []
     },
@@ -1190,7 +1214,7 @@
       "execution": "integration",
       "title": "统一入口执行事务、关闭并重新连接",
       "section": "连接与会话",
-      "sha256": "66749dda0cbead93a38e7c33617e08e4c5c58f89953136ada62ef90190695a09",
+      "sha256": "446dd3e0951fba3bbdaf50ef871b401115a83595c3c2b1e85315fc9ea9f9e724",
       "original_id": null,
       "source_references": []
     },
@@ -1214,7 +1238,7 @@
       "execution": "integration",
       "title": "统一入口读取新增生成的主键",
       "section": "元数据与主键",
-      "sha256": "66749dda0cbead93a38e7c33617e08e4c5c58f89953136ada62ef90190695a09",
+      "sha256": "446dd3e0951fba3bbdaf50ef871b401115a83595c3c2b1e85315fc9ea9f9e724",
       "original_id": null,
       "source_references": []
     },

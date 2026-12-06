@@ -21,6 +21,7 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
 | `framework-access/` | [KingbaseEntryOperationsTest.php](tests/thinkorm4/framework-access/KingbaseEntryOperationsTest.php) | `testCrudThroughUnifiedEntry()` | mysql、oracle、sqlserver | `adapter.entry.crud@thinkorm4` | 验收 |
+| `framework-access/` | [KingbaseEntryOperationsTest.php](tests/thinkorm4/framework-access/KingbaseEntryOperationsTest.php) | `testValueOptionThroughUnifiedEntry()` | mysql、oracle、sqlserver | `adapter.entry.value-option@thinkorm4` | 验收（参数转发，不连接数据库） |
 | `framework-access/` | [KingbaseEntrySelectionTest.php](tests/thinkorm4/framework-access/KingbaseEntrySelectionTest.php) | `testResolvesModeSpecificComponent()` | mysql、oracle、sqlserver | `adapter.entry.component-selection@thinkorm4` | 验收 |
 
 ## 连接与会话

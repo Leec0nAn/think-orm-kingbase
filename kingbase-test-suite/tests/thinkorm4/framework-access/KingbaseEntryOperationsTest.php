@@ -6,10 +6,31 @@ namespace KingbaseTestSuite\ThinkORM4\AdapterPoints;
 use KingbaseTestSuite\Support\Context;
 use KingbaseTestSuite\Support\ThinkORM4TestCase;
 use PDO;
+use ReflectionClass;
 use RuntimeException;
 use think\db\BaseQuery;
+use think\db\Query;
 use think\db\Raw;
 use think\db\connector\Kingbase;
+use think\db\connector\KingbaseMysql;
+use think\db\connector\KingbaseOracle;
+use think\db\connector\KingbaseSqlsrv;
+
+trait ValueForwardingProbe
+{
+    public array $received = [];
+
+    public function __construct()
+    {
+        // 只记录框架参数，不创建数据库连接。
+    }
+
+    public function value(BaseQuery $query, string $field, $default = null, bool $one = true)
+    {
+        $this->received = [$query, $field, $default, $one];
+        return 'forwarded';
+    }
+}
 
 class KingbaseEntryOperationsTest extends ThinkORM4TestCase
 {
@@ -29,6 +50,35 @@ class KingbaseEntryOperationsTest extends ThinkORM4TestCase
         $this->assertCount(1, $rows);
         [$id, $label] = array_values($rows[0]);
         $this->assertSame($expected, [(int) $id, $label]);
+    }
+
+    public function testValueOptionThroughUnifiedEntry(): void
+    {
+        if ($this->backend() !== 'kingbase') {
+            $this->notApplicable('本用例验证 KingbaseES 统一连接器的参数转发。');
+        }
+
+        $connector = match ($this->mode()) {
+            'mysql' => new class extends KingbaseMysql { use ValueForwardingProbe; },
+            'oracle' => new class extends KingbaseOracle { use ValueForwardingProbe; },
+            'sqlserver' => new class extends KingbaseSqlsrv { use ValueForwardingProbe; },
+        };
+        // 保留真实统一连接器方法，只替换其委托目标，单独核对参数是否透传。
+        $entryClass = new ReflectionClass(Kingbase::class);
+        $entry = $entryClass->newInstanceWithoutConstructor();
+        $property = $entryClass->getProperty('connector');
+        $property->setAccessible(true);
+        $property->setValue($entry, $connector);
+        $query = new Query($entry);
+
+        $this->assertSame('forwarded', $entry->value($query, 'price', 'fallback'));
+        $this->assertSame([$query, 'price', 'fallback', true], $connector->received);
+        $this->assertSame('forwarded', $entry->value($query, 'price', 'fallback', false));
+        $this->assertSame([$query, 'price', 'fallback', false], $connector->received);
+        $this->assertSame('forwarded', $entry->value($query, 'price', 'fallback', one: false));
+        $this->assertSame([$query, 'price', 'fallback', false], $connector->received);
+        $this->assertSame('forwarded', $query->value('price', 'fallback'));
+        $this->assertSame([$query, 'price', 'fallback', true], $connector->received);
     }
 
     public function testTransactionAndReconnectThroughUnifiedEntry(): void
