@@ -784,6 +784,37 @@
     {
       "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
       "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
+      "method": "testBatchInsertByKeys",
+      "framework": "thinkorm4",
+      "mode": "oracle",
+      "oracle_pdo_case": "upper",
+      "modes": [
+        "Oracle"
+      ],
+      "group": "core-modes-reference",
+      "logical_id": "thinkorm4.oracle.WriteTransactionTest::testBatchInsertByKeys",
+      "title": "固定字段批量新增并核对 SQL、绑定和存值",
+      "section": "SQL生成与执行",
+      "scope_note": "仅金仓 Oracle 兼容模式；原生对照不纳入该适配点。",
+      "catalog": {
+        "kind": "正常",
+        "module_title": "SQL生成与执行",
+        "requirement_id": "write",
+        "requirement_title": "新增、修改、删除及批量写入",
+        "scenario": "按 ID、NAME 固定字段顺序一次提交两行，核对实际预处理的 SQL、占位符绑定及独立连接查得的记录。",
+        "expected": "批量 INSERT 使用两组 VALUES 而非 SELECT / UNION ALL，四个占位符按列绑定，且两行 ID 和 NAME 均正确落库。",
+        "apis": [
+          "Query::insertAllByKeys()"
+        ],
+        "test_origin": "适配点验证",
+        "backend_scope": "仅金仓 Oracle 兼容模式"
+      },
+      "id": "thinkorm4.oracle.WriteTransactionTest::testBatchInsertByKeys",
+      "sha256": "922f684ee1824eb2d7325e93d21e763426a9e9c94baa16dcff1097515f81e8b3"
+    },
+    {
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/WriteTransactionTest.php",
+      "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\WriteTransactionTest",
       "method": "testUpdateByCondition",
       "framework": "thinkorm4",
       "mode": "oracle",

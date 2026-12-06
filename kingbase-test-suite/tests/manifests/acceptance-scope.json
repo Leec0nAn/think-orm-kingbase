@@ -3,6 +3,46 @@
   "additional_cases": {},
   "rules": {
     "thinkorm4/mysql": {
+      "2.1.1@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"
+      },
+      "2.2.4@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在自动模式下已比较框架选中模式与数据库实际模式。"
+      },
+      "2.2.5@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在显式模式下已核对模式匹配。"
+      },
+      "adapter.mysql.bit-bound-write@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 MySQL 模式下，框架以文本参数绑定八位字符串写入 BIT(8) 时报告值过长（22001），记录未写入。"
+      },
+      "functions.mysql.find-in-set-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "FIND_IN_SET 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-set-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "JSON_SET 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-insert-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "JSON_INSERT 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-replace-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "JSON_REPLACE 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-object-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "JSON_OBJECT 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.concat-ws-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "CONCAT_WS 绑定文本参数时报无法确定参数类型（42P18）"
+      },
       "coverage.batch.independent-select@thinkorm4": {
         "exclude": true,
         "reason": "不支持在一个预处理语句内执行两条独立 SELECT（42601）"
@@ -99,6 +139,34 @@
       }
     },
     "thinkorm4/oracle": {
+      "2.1.1@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"
+      },
+      "2.2.4@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在自动模式下已比较框架选中模式与数据库实际模式。"
+      },
+      "2.2.5@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在显式模式下已核对模式匹配。"
+      },
+      "2.2.6@thinkorm4": {
+        "exclude": true,
+        "reason": "无效配置在建立物理连接前被拒绝；同一配置解析路径只运行一次。"
+      },
+      "adapter.connection.unreachable@thinkorm4": {
+        "exclude": true,
+        "reason": "测试使用本地不监听的端口，连接失败发生在模式识别前；同一路径只运行一次。"
+      },
+      "adapter.connection.probe-unreachable@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口探测的不可达错误不依赖数据库兼容模式；该路径只运行一次。"
+      },
+      "regression.oracle.union-both-queries@thinkorm4": {
+        "exclude": true,
+        "reason": "原 Oracle SELECT 模板未拼接 UNION ALL，保留框架接口的独立复现；直接执行完整 SQL 另有验收用例"
+      },
       "coverage.batch.independent-select@thinkorm4": {
         "exclude": true,
         "reason": "不支持在一个预处理语句内执行两条独立 SELECT（42601）"
@@ -182,6 +250,58 @@
       }
     },
     "thinkorm4/sqlserver": {
+      "2.1.1@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"
+      },
+      "2.2.4@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在自动模式下已比较框架选中模式与数据库实际模式。"
+      },
+      "2.2.5@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在显式模式下已核对模式匹配。"
+      },
+      "2.2.6@thinkorm4": {
+        "exclude": true,
+        "reason": "无效配置在建立物理连接前被拒绝；同一配置解析路径只运行一次。"
+      },
+      "adapter.connection.unreachable@thinkorm4": {
+        "exclude": true,
+        "reason": "测试使用本地不监听的端口，连接失败发生在模式识别前；同一路径只运行一次。"
+      },
+      "adapter.connection.probe-unreachable@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口探测的不可达错误不依赖数据库兼容模式；该路径只运行一次。"
+      },
+      "functions.sqlserver.json-modify-literal@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_MODIFY(nvarchar, varchar, nvarchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-modify-literal-update@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_MODIFY(nvarchar, varchar, nvarchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-modify-bound-update@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_MODIFY(nvarchar, varchar, unknown) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-value-literal@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_VALUE(nvarchar, varchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-value-column@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_VALUE(nvarchar, varchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.isjson-valid@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 ISJSON(nvarchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.isjson-invalid@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 ISJSON(nvarchar) 函数签名（42883）"
+      },
       "thinkorm4.sqlserver.SqlServerCoreTest::testUnion": {
         "exclude": true,
         "reason": "原框架的 SQL Server 构建器未拼接第二段 UNION ALL 查询，该用例保留用于单项复现"

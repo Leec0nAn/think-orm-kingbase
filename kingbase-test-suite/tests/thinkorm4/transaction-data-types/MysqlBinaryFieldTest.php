@@ -6,11 +6,12 @@ namespace KingbaseTestSuite\ThinkORM4\AdapterPoints;
  */
 class MysqlBinaryFieldTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
 {
-    protected function fixture()
+    protected function fixture($type = 'BLOB')
     {
         $context = $this->context();
-        $table = $context->uniqueName('binary');
-        $context->execute('CREATE TABLE ' . $context->quoteIdentifier($table) . ' (`id` INT PRIMARY KEY, `content` BLOB NULL)');
+        $table = $context->uniqueName($type === 'BLOB' ? 'binary' : strtolower($type));
+        $context->execute('CREATE TABLE ' . $context->quoteIdentifier($table)
+            . ' (`id` INT PRIMARY KEY, `content` ' . $type . ' NULL)');
         $context->trackObject('TABLE', $table);
         return $table;
     }
@@ -18,6 +19,63 @@ class MysqlBinaryFieldTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
     protected function bytes($value)
     {
         return is_resource($value) ? stream_get_contents($value) : $value;
+    }
+
+    public function testTinyBlobBoundRoundTrip()
+    {
+        $this->assertBlobBoundRoundTrip('TINYBLOB');
+    }
+
+    public function testMediumBlobBoundRoundTrip()
+    {
+        $this->assertBlobBoundRoundTrip('MEDIUMBLOB');
+    }
+
+    public function testLongBlobBoundRoundTrip()
+    {
+        $this->assertBlobBoundRoundTrip('LONGBLOB');
+    }
+
+    private function assertBlobBoundRoundTrip($type)
+    {
+        if ($this->backend() !== 'kingbase' || $this->mode() !== 'mysql') {
+            $this->notApplicable('本用例只验证 KingbaseES MySQL 模式的 BLOB 类型。');
+        }
+
+        $context = $this->context();
+        $table = $this->fixture($type);
+        $name = $context->quoteIdentifier($table);
+        $payload = "A\x00B\x00";
+        $expected = array($payload, null, '');
+        foreach ($expected as $index => $bytes) {
+            $result = $context->tableQuery($table)->insert(array('id' => $index + 1, 'content' => $bytes));
+            $this->assertTrue($result !== false, $type . ' 字段的绑定写入不应失败');
+        }
+
+        // 先以独立连接核对存值，避免把库中截断的数据误判成查询转换问题。
+        $stored = $context->observe('SELECT `id`, OCTET_LENGTH(`content`) AS len, HEX(`content`) AS hexv'
+            . ' FROM ' . $name . ' ORDER BY `id`');
+        $actual = array();
+        foreach ($stored as $row) {
+            $actual[] = array((int) $row['id'], $row['len'] === null ? null : (int) $row['len'], $row['hexv']);
+        }
+        $this->assertSame(array(array(1, 4, '41004200'), array(2, null, null), array(3, 0, '')), $actual,
+            $type . ' 应完整存放零字节，并区分 NULL 和空字节串');
+
+        $queryRows = $context->query('SELECT `content` FROM ' . $name . ' ORDER BY `id`');
+        $this->assertTrue(is_array($queryRows), $type . ' 的 query() 应取得结果集');
+        $this->assertSame($expected, array_column($queryRows, 'content'), $type . ' 的 query() 应返回原字节字符串或 NULL');
+
+        $found = $context->tableQuery($table)->where(array('id' => 1))->find();
+        $this->assertTrue(is_array($found), $type . ' 的 find() 应找到目标行');
+        $this->assertSame($payload, $found['content'], $type . ' 的 find() 应返回含零字节的完整字符串');
+
+        $selected = $context->tableQuery($table)->order('id')->select();
+        if (is_object($selected) && method_exists($selected, 'toArray')) {
+            $selected = $selected->toArray();
+        }
+        $this->assertTrue(is_array($selected), $type . ' 的 select() 应取得结果集');
+        $this->assertSame($expected, array_column($selected, 'content'), $type . ' 的 select() 应返回原字节字符串或 NULL');
     }
 
     public function testBinaryValueWrite()

@@ -32,15 +32,76 @@ class WriteTransactionTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         $this->assertSame(1,(int)$returned); $this->assertSame(array(1,3),$this->ids($this->modeStored($this->table)));
     }
 
-    /** 通过原批量接口写入两行。 */
+    /** 普通批量接口插入两行，兼顾金仓的 SQL 生成和实际存值。 */
     public function testBatchInsertExplicitKeys()
     {
         $q=$this->modeTable($this->table);
         $data=array($this->fieldData(array('id'=>4,'name'=>'batch-a')),$this->fieldData(array('id'=>5,'name'=>'batch-b')));
         $returned=$this->modeCall('batch_original_api',function() use($q,$data) { return $q->insertAll($data); });
         $this->assertTrue($returned!==false);
-        $this->assertSame(array(1,2,3,4,5),$this->ids($this->modeStored($this->table)));
-        $this->assertStoredName(5,'batch-b');
+        if ($this->backend() === 'kingbase') {
+            $this->assertKingbaseBatchValues(array(4, 'batch-a', 5, 'batch-b'));
+        }
+        $this->assertBatchStored(array('batch-a', 'batch-b'));
+    }
+
+    /** 固定字段批量接口按列顺序绑定参数并插入两行。 */
+    public function testBatchInsertByKeys()
+    {
+        if ($this->backend() !== 'kingbase') {
+            $this->notApplicable('此用例验证金仓 Oracle 兼容模式的固定字段批量写入。');
+        }
+
+        $q = $this->modeTable($this->table);
+        $keys = array($this->modeField('id'), $this->modeField('name'));
+        $names = array('fixed-a', "fixed-b's");
+        $values = array(array(4, $names[0]), array(5, $names[1]));
+        $returned = $this->modeCall('batch_fixed_fields_api', function () use ($q, $keys, $values) {
+            return $q->insertAllByKeys($keys, $values);
+        });
+
+        $this->assertSame(2, $returned);
+        $this->assertKingbaseBatchValues(array(4, $names[0], 5, $names[1]));
+        $this->assertBatchStored($names);
+    }
+
+    private function assertKingbaseBatchValues(array $expectedValues)
+    {
+        // 读取实际执行时的预处理语句，而不是 getLastSql() 中已替换占位符的显示文本。
+        $driver = $this->context()->driver();
+        $statementProperty = new \ReflectionProperty($driver, 'PDOStatement');
+        $statementProperty->setAccessible(true);
+        $statement = $statementProperty->getValue($driver);
+        $this->assertTrue($statement instanceof \PDOStatement, '批量新增应留下实际执行的 PDOStatement。');
+        $sql = $statement->queryString;
+
+        $bindProperty = new \ReflectionProperty($driver, 'bind');
+        $bindProperty->setAccessible(true);
+        $bind = $bindProperty->getValue($driver);
+        $this->log('ORACLE_BATCH_PREPARED', array('sql' => $sql, 'bindings' => $bind));
+
+        $placeholder = ':([A-Za-z_][A-Za-z0-9_]*)';
+        $row = '\(\s*' . $placeholder . '\s*,\s*' . $placeholder . '\s*\)';
+        $this->assertSame(0, preg_match('/\bSELECT\b|\bUNION\s+ALL\b/i', $sql),
+            '金仓 Oracle 批量新增不应生成 SELECT / UNION ALL。');
+        $this->assertSame(1, preg_match('/\A\s*INSERT\s+INTO\s+.+?\bVALUES\s*'
+            . $row . '\s*,\s*' . $row . '\s*\z/is', $sql, $matches),
+            '实际执行的 INSERT 应为两组 VALUES，每组两个命名占位符。');
+
+        $keys = array_slice($matches, 1);
+        $this->assertCount(4, array_unique($keys));
+        $this->assertCount(4, $bind);
+        $this->assertSame([], array_diff($keys, array_keys($bind)), '每个占位符都应具有对应的绑定项。');
+        $this->assertSame($expectedValues, array_map(function ($key) use ($bind) {
+            return $bind[$key][0];
+        }, $keys), '四个占位符应依次绑定两行的 ID 和文本。');
+    }
+
+    private function assertBatchStored(array $names)
+    {
+        $rows = $this->modeStored($this->table);
+        $this->assertSame(array(1, 2, 3, 4, 5), $this->ids($rows));
+        $this->assertSame($names, array_column(array_slice($rows, -2), 'name'));
     }
 
     /** 使用原表达式规则修改数值。 */

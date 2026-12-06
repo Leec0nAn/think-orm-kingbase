@@ -4,6 +4,1424 @@
   "policy": "本分支的金仓 PHPUnit 测试用例。",
   "tests": [
     {
+      "id": "adapter.mysql.bit-bound-write@thinkorm4",
+      "logical_id": "adapter.mysql.bit-bound-write",
+      "file": "tests/thinkorm4/transaction-data-types/MysqlNumericResultTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlNumericResultTest",
+      "method": "testBitBoundWriteRoundTrip",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "BIT(8) 绑定写入及实际存值",
+      "section": "事务与数据类型",
+      "sha256": "d74a35df743c6b0d34367cb305baa86dfbcc3029057d811577140a2f43a7bf2d",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.metadata.sqlsrv.qualified-table-name-variants@thinkorm4",
+      "logical_id": "adapter.metadata.sqlsrv.qualified-table-name-variants",
+      "file": "tests/thinkorm4/metadata-primary-key/SqlsrvMetadataTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlsrvMetadataTest",
+      "method": "testQualifiedSchemaTableNameVariants",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "按带引号或别名的限定表名读取字段",
+      "section": "元数据与主键",
+      "sha256": "6515d961726a977d1691c3c1455229bdffcc306f489af4093547fa937ccbfdd5",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "对两个 Schema 下的同名表，分别传普通方括号限定名、双引号限定名以及带别名的限定名。",
+        "expected": "返回目标表的字段属性和主键标记。",
+        "apis": [
+          "KingbaseSqlsrv::getFields()"
+        ],
+        "backend_scope": "仅金仓SQL Server；需要测试Schema创建权限"
+      }
+    },
+    {
+      "id": "adapter.mysql.tinyblob-roundtrip@thinkorm4",
+      "logical_id": "adapter.mysql.tinyblob-roundtrip",
+      "file": "tests/thinkorm4/transaction-data-types/MysqlBinaryFieldTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlBinaryFieldTest",
+      "method": "testTinyBlobBoundRoundTrip",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "TINYBLOB 绑定写入与查询",
+      "section": "事务与数据类型",
+      "sha256": "3ba659cf88379701a3738ff709a2f14381be22b6fcc49c319635e9bd72c1c682",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.mysql.mediumblob-roundtrip@thinkorm4",
+      "logical_id": "adapter.mysql.mediumblob-roundtrip",
+      "file": "tests/thinkorm4/transaction-data-types/MysqlBinaryFieldTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlBinaryFieldTest",
+      "method": "testMediumBlobBoundRoundTrip",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "MEDIUMBLOB 绑定写入与查询",
+      "section": "事务与数据类型",
+      "sha256": "3ba659cf88379701a3738ff709a2f14381be22b6fcc49c319635e9bd72c1c682",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.mysql.longblob-roundtrip@thinkorm4",
+      "logical_id": "adapter.mysql.longblob-roundtrip",
+      "file": "tests/thinkorm4/transaction-data-types/MysqlBinaryFieldTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlBinaryFieldTest",
+      "method": "testLongBlobBoundRoundTrip",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "LONGBLOB 绑定写入与查询",
+      "section": "事务与数据类型",
+      "sha256": "3ba659cf88379701a3738ff709a2f14381be22b6fcc49c319635e9bd72c1c682",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.sqlserver.json-modify-literal@thinkorm4",
+      "logical_id": "functions.sqlserver.json-modify-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/SqlServerJsonFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerJsonFunctionTest",
+      "method": "testJsonModifyLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_MODIFY：修改 JSON 文本",
+      "section": "内置函数调用",
+      "sha256": "09fe0a5046f0154deb086d877444b30e6bfb76214c57b8d08c67aa806e9b4bcc",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.sqlserver.json-modify-literal-update@thinkorm4",
+      "logical_id": "functions.sqlserver.json-modify-literal-update",
+      "file": "tests/thinkorm4/stored-programs-resultsets/SqlServerJsonFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerJsonFunctionTest",
+      "method": "testJsonModifyLiteralUpdate",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_MODIFY：更新 JSON 字段",
+      "section": "内置函数调用",
+      "sha256": "09fe0a5046f0154deb086d877444b30e6bfb76214c57b8d08c67aa806e9b4bcc",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.sqlserver.json-modify-bound-update@thinkorm4",
+      "logical_id": "functions.sqlserver.json-modify-bound-update",
+      "file": "tests/thinkorm4/stored-programs-resultsets/SqlServerJsonFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerJsonFunctionTest",
+      "method": "testJsonModifyBoundUpdate",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_MODIFY：绑定参数更新 JSON 字段",
+      "section": "内置函数调用",
+      "sha256": "09fe0a5046f0154deb086d877444b30e6bfb76214c57b8d08c67aa806e9b4bcc",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.sqlserver.json-value-literal@thinkorm4",
+      "logical_id": "functions.sqlserver.json-value-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/SqlServerJsonFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerJsonFunctionTest",
+      "method": "testJsonValueLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_VALUE：读取 JSON 文本的属性",
+      "section": "内置函数调用",
+      "sha256": "09fe0a5046f0154deb086d877444b30e6bfb76214c57b8d08c67aa806e9b4bcc",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.sqlserver.json-value-column@thinkorm4",
+      "logical_id": "functions.sqlserver.json-value-column",
+      "file": "tests/thinkorm4/stored-programs-resultsets/SqlServerJsonFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerJsonFunctionTest",
+      "method": "testJsonValueColumn",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_VALUE：读取 JSON 字段的属性",
+      "section": "内置函数调用",
+      "sha256": "09fe0a5046f0154deb086d877444b30e6bfb76214c57b8d08c67aa806e9b4bcc",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.sqlserver.isjson-valid@thinkorm4",
+      "logical_id": "functions.sqlserver.isjson-valid",
+      "file": "tests/thinkorm4/stored-programs-resultsets/SqlServerJsonFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerJsonFunctionTest",
+      "method": "testIsJsonValid",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "ISJSON：检测合法 JSON",
+      "section": "内置函数调用",
+      "sha256": "09fe0a5046f0154deb086d877444b30e6bfb76214c57b8d08c67aa806e9b4bcc",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.sqlserver.isjson-invalid@thinkorm4",
+      "logical_id": "functions.sqlserver.isjson-invalid",
+      "file": "tests/thinkorm4/stored-programs-resultsets/SqlServerJsonFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\SqlServerJsonFunctionTest",
+      "method": "testIsJsonInvalid",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "ISJSON：检测非法 JSON",
+      "section": "内置函数调用",
+      "sha256": "09fe0a5046f0154deb086d877444b30e6bfb76214c57b8d08c67aa806e9b4bcc",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.find-in-set-literal@thinkorm4",
+      "logical_id": "functions.mysql.find-in-set-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testFindInSetLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "FIND_IN_SET：直接传值",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.find-in-set-bound@thinkorm4",
+      "logical_id": "functions.mysql.find-in-set-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testFindInSetBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "FIND_IN_SET：绑定文本参数",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.json-set-literal@thinkorm4",
+      "logical_id": "functions.mysql.json-set-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testJsonSetLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_SET：直接传值",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.json-set-bound@thinkorm4",
+      "logical_id": "functions.mysql.json-set-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testJsonSetBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_SET：绑定文本参数",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.json-insert-bound@thinkorm4",
+      "logical_id": "functions.mysql.json-insert-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testJsonInsertBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_INSERT：绑定文本参数",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.json-replace-literal@thinkorm4",
+      "logical_id": "functions.mysql.json-replace-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testJsonReplaceLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_REPLACE：直接传值",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.json-replace-bound@thinkorm4",
+      "logical_id": "functions.mysql.json-replace-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testJsonReplaceBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_REPLACE：绑定文本参数",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.json-object-literal@thinkorm4",
+      "logical_id": "functions.mysql.json-object-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testJsonObjectLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_OBJECT：直接传值",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.json-object-bound@thinkorm4",
+      "logical_id": "functions.mysql.json-object-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testJsonObjectBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_OBJECT：绑定文本参数",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.json-array-literal@thinkorm4",
+      "logical_id": "functions.mysql.json-array-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testJsonArrayLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_ARRAY：直接传值",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.json-array-bound@thinkorm4",
+      "logical_id": "functions.mysql.json-array-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testJsonArrayBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_ARRAY：绑定文本参数",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.common.concat-literal@thinkorm4",
+      "logical_id": "functions.common.concat-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testConcatLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "CONCAT 直接传入文本",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "查询调用 CONCAT 并直接传入文本。",
+        "expected": "返回拼接后的字符串 prefix-blue。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.common.concat-bound@thinkorm4",
+      "logical_id": "functions.common.concat-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testConcatBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "CONCAT 绑定文本参数",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "查询调用 CONCAT 并绑定文本参数。",
+        "expected": "返回拼接后的字符串 prefix-blue。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.oracle.json-array-literal@thinkorm4",
+      "logical_id": "functions.oracle.json-array-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testJsonArrayLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_ARRAY 直接传入文本",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "查询调用 JSON_ARRAY 并直接传入文本。",
+        "expected": "返回仅包含字符串 blue 的 JSON 数组。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.oracle.json-array-bound@thinkorm4",
+      "logical_id": "functions.oracle.json-array-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testJsonArrayBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "JSON_ARRAY 绑定文本参数",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "查询调用 JSON_ARRAY 并绑定文本参数。",
+        "expected": "返回仅包含字符串 blue 的 JSON 数组。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.common.concat-ws-literal@thinkorm4",
+      "logical_id": "functions.common.concat-ws-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testConcatWsLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "CONCAT_WS 直接传入文本",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "直接传入分隔符 | 和两段文本 prefix、blue。",
+        "expected": "返回字符串 prefix|blue。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.oracle.concat-ws-bound@thinkorm4",
+      "logical_id": "functions.oracle.concat-ws-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testConcatWsBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "CONCAT_WS 绑定文本参数",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "传入分隔符 | 和文本 prefix，并通过参数绑定传入 blue。",
+        "expected": "返回字符串 prefix|blue。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.oracle.nvl@thinkorm4",
+      "logical_id": "functions.oracle.nvl",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testOracleNvl",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "NVL 空值替换",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "用 NVL 替换 VARCHAR2 类型的 NULL。",
+        "expected": "返回备用字符串 fallback。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.oracle.decode@thinkorm4",
+      "logical_id": "functions.oracle.decode",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testOracleDecode",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "DECODE 按值选择结果",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "比较数字 2 并为两个匹配条件设置不同结果。",
+        "expected": "返回与数字 2 对应的 second。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.oracle.to-char@thinkorm4",
+      "logical_id": "functions.oracle.to-char",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testOracleToChar",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "TO_CHAR 日期转文本",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "将 2024-02-29 按 DD/MM/YYYY 格式转换为文本。",
+        "expected": "返回字符串 29/02/2024。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.oracle.add-months@thinkorm4",
+      "logical_id": "functions.oracle.add-months",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testOracleAddMonths",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "ADD_MONTHS 月末进位",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "将 2024-01-31 增加一个月。",
+        "expected": "返回闰年二月的最后一天 2024-02-29。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.sqlserver.is-null@thinkorm4",
+      "logical_id": "functions.sqlserver.is-null",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testSqlServerIsNull",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "ISNULL 空值替换",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "用 ISNULL 替换 NVARCHAR 类型的 NULL。",
+        "expected": "返回备用字符串 fallback。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.sqlserver.len@thinkorm4",
+      "logical_id": "functions.sqlserver.len",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testSqlServerLen",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "LEN 字符串长度",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "计算 kingbase 加两个结尾空格的字符长度。",
+        "expected": "返回 8；不计末尾空格。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.sqlserver.date-add@thinkorm4",
+      "logical_id": "functions.sqlserver.date-add",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testSqlServerDateAdd",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "DATEADD 闰日计算",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "给日期 2024-02-28 增加一天。",
+        "expected": "返回日期 2024-02-29。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.sqlserver.date-diff@thinkorm4",
+      "logical_id": "functions.sqlserver.date-diff",
+      "file": "tests/thinkorm4/stored-programs-resultsets/BuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\BuiltinFunctionTest",
+      "method": "testSqlServerDateDiff",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "DATEDIFF 日期间隔",
+      "section": "存储程序与结果集",
+      "sha256": "d3367b68884a5fec6500b44589a556777172d4652980e3b2a2b2912a05573ac4",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "查询 2024-02-28 到 2024-03-01 的日边界数。",
+        "expected": "返回 2。",
+        "apis": [
+          "Connection::query()"
+        ]
+      }
+    },
+    {
+      "id": "functions.mysql.concat-literal@thinkorm4",
+      "logical_id": "functions.mysql.concat-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testConcatLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "CONCAT：直接传值",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.concat-bound@thinkorm4",
+      "logical_id": "functions.mysql.concat-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testConcatBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "CONCAT：绑定文本参数",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.concat-ws-literal@thinkorm4",
+      "logical_id": "functions.mysql.concat-ws-literal",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testConcatWsLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "CONCAT_WS：直接传值",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "functions.mysql.concat-ws-bound@thinkorm4",
+      "logical_id": "functions.mysql.concat-ws-bound",
+      "file": "tests/thinkorm4/stored-programs-resultsets/MysqlBuiltinFunctionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\MysqlBuiltinFunctionTest",
+      "method": "testConcatWsBound",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "CONCAT_WS：绑定文本参数",
+      "section": "内置函数调用",
+      "sha256": "fcfbf2cfbdfff76ead6ddff8cdbb94ee8a78b44f89abb3ef57ee823083f8ccb0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.metadata.mysql.full-field-structure@thinkorm4",
+      "logical_id": "adapter.metadata.mysql.full-field-structure",
+      "file": "tests/thinkorm4/metadata-primary-key/MysqlMetadataTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlMetadataTest",
+      "method": "testFullFieldTypesAndColumnComment",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "读取字段长度、精度和注释",
+      "section": "元数据与主键",
+      "sha256": "a3e12923e504a689b2cb9b1ffefa27c08e3e92de9c87e1b7998c5882adb475d0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.metadata.mysql.default-expressions@thinkorm4",
+      "logical_id": "adapter.metadata.mysql.default-expressions",
+      "file": "tests/thinkorm4/metadata-primary-key/MysqlMetadataTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlMetadataTest",
+      "method": "testQuotedAndExpressionDefaults",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "读取带引号的常量默认值和表达式默认值",
+      "section": "元数据与主键",
+      "sha256": "a3e12923e504a689b2cb9b1ffefa27c08e3e92de9c87e1b7998c5882adb475d0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.oracle.batch-insert-blob@thinkorm4",
+      "logical_id": "adapter.oracle.batch-insert-blob",
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleBlobBatchWriteTest",
+      "method": "testInsertAllBindsBlobBytes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "显式绑定 BLOB 参数的批量新增",
+      "section": "SQL生成与执行",
+      "sha256": "b054542cce4a25f9a5cfeeef620dc4be58abf1bb705bf8911f6d995ea13a2765",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.oracle.batch-insert-by-keys-blob@thinkorm4",
+      "logical_id": "adapter.oracle.batch-insert-by-keys-blob",
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleBlobBatchWriteTest",
+      "method": "testInsertAllByKeysBindsBlobBytes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "显式绑定 BLOB 参数的固定字段批量新增",
+      "section": "SQL生成与执行",
+      "sha256": "b054542cce4a25f9a5cfeeef620dc4be58abf1bb705bf8911f6d995ea13a2765",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.result.mysql.cursor-types@thinkorm4",
+      "logical_id": "adapter.result.mysql.cursor-types",
+      "file": "tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\CursorResultTypeTest",
+      "method": "testMysqlCursorPreservesBinaryAndFloatTypes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "游标读取 BLOB 字节与浮点类型",
+      "section": "SQL生成与执行",
+      "sha256": "5cd47dcd060d377cdc45c06834ec0c1cf428cefb39573db4cb81f5bd919de24d",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.result.sqlserver.cursor-types@thinkorm4",
+      "logical_id": "adapter.result.sqlserver.cursor-types",
+      "file": "tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\CursorResultTypeTest",
+      "method": "testSqlsrvCursorReturnsIntegerStrings",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "游标读取整数字符串及大整数精度",
+      "section": "SQL生成与执行",
+      "sha256": "5cd47dcd060d377cdc45c06834ec0c1cf428cefb39573db4cb81f5bd919de24d",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.entry.crud@thinkorm4",
+      "logical_id": "adapter.entry.crud",
+      "file": "tests/thinkorm4/framework-access/KingbaseEntryOperationsTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\KingbaseEntryOperationsTest",
+      "method": "testCrudThroughUnifiedEntry",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "统一入口新增一条记录并读回",
+      "section": "框架接入",
+      "sha256": "66749dda0cbead93a38e7c33617e08e4c5c58f89953136ada62ef90190695a09",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.entry.transaction-reconnect@thinkorm4",
+      "logical_id": "adapter.entry.transaction-reconnect",
+      "file": "tests/thinkorm4/framework-access/KingbaseEntryOperationsTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\KingbaseEntryOperationsTest",
+      "method": "testTransactionAndReconnectThroughUnifiedEntry",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "统一入口执行事务、关闭并重新连接",
+      "section": "连接与会话",
+      "sha256": "66749dda0cbead93a38e7c33617e08e4c5c58f89953136ada62ef90190695a09",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.entry.generated-id@thinkorm4",
+      "logical_id": "adapter.entry.generated-id",
+      "file": "tests/thinkorm4/framework-access/KingbaseEntryOperationsTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\KingbaseEntryOperationsTest",
+      "method": "testGeneratedIdThroughUnifiedEntry",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "统一入口读取新增生成的主键",
+      "section": "元数据与主键",
+      "sha256": "66749dda0cbead93a38e7c33617e08e4c5c58f89953136ada62ef90190695a09",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.result.mysql.value@thinkorm4",
+      "logical_id": "adapter.result.mysql.value",
+      "file": "tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ResultValueColumnTest",
+      "method": "testMysqlValueReturnTypes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "MySQL 单值查询的类型、空值与默认值",
+      "section": "事务与数据类型",
+      "sha256": "4534b29c504d42f52c88877912454d05957fbd2ebf93cae0e9b7cc04bef94c6b",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.result.mysql.column@thinkorm4",
+      "logical_id": "adapter.result.mysql.column",
+      "file": "tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ResultValueColumnTest",
+      "method": "testMysqlColumnReturnTypes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "MySQL 单列查询的类型与结果键",
+      "section": "事务与数据类型",
+      "sha256": "4534b29c504d42f52c88877912454d05957fbd2ebf93cae0e9b7cc04bef94c6b",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.result.sqlserver.value@thinkorm4",
+      "logical_id": "adapter.result.sqlserver.value",
+      "file": "tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ResultValueColumnTest",
+      "method": "testSqlsrvValueReturnTypes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "SQL Server 单值查询的类型、空值与默认值",
+      "section": "事务与数据类型",
+      "sha256": "4534b29c504d42f52c88877912454d05957fbd2ebf93cae0e9b7cc04bef94c6b",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.result.sqlserver.column@thinkorm4",
+      "logical_id": "adapter.result.sqlserver.column",
+      "file": "tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ResultValueColumnTest",
+      "method": "testSqlsrvColumnReturnTypes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "SQL Server 单列查询的类型与结果键",
+      "section": "事务与数据类型",
+      "sha256": "4534b29c504d42f52c88877912454d05957fbd2ebf93cae0e9b7cc04bef94c6b",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.result.value-column-cache@thinkorm4",
+      "logical_id": "adapter.result.value-column-cache",
+      "file": "tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ResultValueColumnTest",
+      "method": "testValueAndColumnCacheTypes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "单值与单列查询缓存保持返回类型",
+      "section": "事务与数据类型",
+      "sha256": "4534b29c504d42f52c88877912454d05957fbd2ebf93cae0e9b7cc04bef94c6b",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.transaction.mysql-failed-write-rollback@thinkorm4",
+      "logical_id": "adapter.transaction.mysql-failed-write-rollback",
+      "file": "tests/thinkorm4/transaction-data-types/TransactionControlTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\TransactionControlTest",
+      "method": "testMysqlFailedWriteRollback",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "重复主键写入失败后回滚",
+      "section": "事务与数据类型",
+      "sha256": "b5a65c18d0eb82a1a16d039052a5b50e4bc5a57a6653d537c890e00961376d28",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.transaction.callback-commit@thinkorm4",
+      "logical_id": "adapter.transaction.callback-commit",
+      "file": "tests/thinkorm4/transaction-data-types/TransactionControlTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\TransactionControlTest",
+      "method": "testTransactionCallbackCommit",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "事务回调正常结束后提交写入",
+      "section": "事务与数据类型",
+      "sha256": "b5a65c18d0eb82a1a16d039052a5b50e4bc5a57a6653d537c890e00961376d28",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.transaction.callback-rollback@thinkorm4",
+      "logical_id": "adapter.transaction.callback-rollback",
+      "file": "tests/thinkorm4/transaction-data-types/TransactionControlTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\TransactionControlTest",
+      "method": "testTransactionCallbackRollback",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "事务回调抛出异常后回滚写入",
+      "section": "事务与数据类型",
+      "sha256": "b5a65c18d0eb82a1a16d039052a5b50e4bc5a57a6653d537c890e00961376d28",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.transaction.oracle-savepoint-rollback@thinkorm4",
+      "logical_id": "adapter.transaction.oracle-savepoint-rollback",
+      "file": "tests/thinkorm4/transaction-data-types/TransactionControlTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\TransactionControlTest",
+      "method": "testOracleSavepointRollbackAndOuterCommit",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "Oracle 内层保存点回滚与外层提交",
+      "section": "事务与数据类型",
+      "sha256": "b5a65c18d0eb82a1a16d039052a5b50e4bc5a57a6653d537c890e00961376d28",
+      "original_id": null,
+      "source_references": []
+    },
+    {
       "id": "2.1.1@thinkorm4",
       "logical_id": "2.1.1",
       "file": "tests/thinkorm4/framework-access/DriverLoadingTest.php",
@@ -47,7 +1465,7 @@
       "execution": "integration",
       "title": "建立数据库连接",
       "section": "连接与会话",
-      "sha256": "347fceb981f7f9a0d755d696bd80adc242ce72b46efef6eb8958886a5420a2f2",
+      "sha256": "e19885c2f7cbfff9b155a8da7552b021a1c34d9fa32cc095791b102962112914",
       "original_id": "2.2.1",
       "source_references": []
     },
@@ -71,7 +1489,7 @@
       "execution": "integration",
       "title": "复用数据库连接",
       "section": "连接与会话",
-      "sha256": "347fceb981f7f9a0d755d696bd80adc242ce72b46efef6eb8958886a5420a2f2",
+      "sha256": "e19885c2f7cbfff9b155a8da7552b021a1c34d9fa32cc095791b102962112914",
       "original_id": "2.2.2",
       "source_references": []
     },
@@ -95,7 +1513,7 @@
       "execution": "integration",
       "title": "关闭后重新建立连接",
       "section": "连接与会话",
-      "sha256": "347fceb981f7f9a0d755d696bd80adc242ce72b46efef6eb8958886a5420a2f2",
+      "sha256": "e19885c2f7cbfff9b155a8da7552b021a1c34d9fa32cc095791b102962112914",
       "original_id": "2.2.3",
       "source_references": []
     },
@@ -301,7 +1719,7 @@
       "execution": "integration",
       "title": "字段名称与类型读取",
       "section": "元数据与主键",
-      "sha256": "157eebc33459c4b32abacaa0a5b886ef07e2da6cb6e4960b6b6f8603156dd0ed",
+      "sha256": "a3e12923e504a689b2cb9b1ffefa27c08e3e92de9c87e1b7998c5882adb475d0",
       "original_id": "2.4.1",
       "source_references": []
     },
@@ -323,7 +1741,7 @@
       "execution": "integration",
       "title": "非空与可空标记读取",
       "section": "元数据与主键",
-      "sha256": "157eebc33459c4b32abacaa0a5b886ef07e2da6cb6e4960b6b6f8603156dd0ed",
+      "sha256": "a3e12923e504a689b2cb9b1ffefa27c08e3e92de9c87e1b7998c5882adb475d0",
       "original_id": "2.4.2",
       "source_references": []
     },
@@ -345,7 +1763,7 @@
       "execution": "integration",
       "title": "字段默认值读取",
       "section": "元数据与主键",
-      "sha256": "157eebc33459c4b32abacaa0a5b886ef07e2da6cb6e4960b6b6f8603156dd0ed",
+      "sha256": "a3e12923e504a689b2cb9b1ffefa27c08e3e92de9c87e1b7998c5882adb475d0",
       "original_id": "2.4.3",
       "source_references": []
     },
@@ -367,7 +1785,7 @@
       "execution": "integration",
       "title": "主键及自增标记读取",
       "section": "元数据与主键",
-      "sha256": "157eebc33459c4b32abacaa0a5b886ef07e2da6cb6e4960b6b6f8603156dd0ed",
+      "sha256": "a3e12923e504a689b2cb9b1ffefa27c08e3e92de9c87e1b7998c5882adb475d0",
       "original_id": "2.4.4",
       "source_references": []
     },
@@ -389,7 +1807,7 @@
       "execution": "integration",
       "title": "Oracle非空标记读取",
       "section": "元数据与主键",
-      "sha256": "47a9791d149bb07f4515961ee7a2bebf41aece302bd6e17fcee8a1555e54c20a",
+      "sha256": "5c79545e13dec4e580f6908263215649460bba096c944c942a01ee81e931cc78",
       "original_id": "2.4.5",
       "source_references": []
     },
@@ -411,7 +1829,7 @@
       "execution": "integration",
       "title": "Oracle主键标记读取",
       "section": "元数据与主键",
-      "sha256": "47a9791d149bb07f4515961ee7a2bebf41aece302bd6e17fcee8a1555e54c20a",
+      "sha256": "5c79545e13dec4e580f6908263215649460bba096c944c942a01ee81e931cc78",
       "original_id": "2.4.6",
       "source_references": []
     },
@@ -433,7 +1851,7 @@
       "execution": "integration",
       "title": "序列主键新增返回值",
       "section": "元数据与主键",
-      "sha256": "67a0038c5ff8c4a23d1cacdb00e758e30b1cf9609299213944cb56f34959aeea",
+      "sha256": "95a6d32253aa4ed63b64f397dee93bc58b60aca44028d6552c09f8b31e37bb64",
       "original_id": "2.4.8",
       "source_references": []
     },
@@ -455,7 +1873,7 @@
       "execution": "integration",
       "title": "SQL Server字段结构读取",
       "section": "元数据与主键",
-      "sha256": "7730b13b54f416343ffece0a41ae48761df7fb7d380b7dfadb6f4cead1caa8fb",
+      "sha256": "6515d961726a977d1691c3c1455229bdffcc306f489af4093547fa937ccbfdd5",
       "original_id": "2.4.9",
       "source_references": []
     },
@@ -479,7 +1897,7 @@
       "execution": "integration",
       "title": "事务提交",
       "section": "事务与数据类型",
-      "sha256": "b128537526f16d67901c050ea81f7b69516ee0cf28377e5028c5e7121faf5927",
+      "sha256": "b5a65c18d0eb82a1a16d039052a5b50e4bc5a57a6653d537c890e00961376d28",
       "original_id": "2.5.1",
       "source_references": []
     },
@@ -503,7 +1921,7 @@
       "execution": "integration",
       "title": "事务回滚",
       "section": "事务与数据类型",
-      "sha256": "b128537526f16d67901c050ea81f7b69516ee0cf28377e5028c5e7121faf5927",
+      "sha256": "b5a65c18d0eb82a1a16d039052a5b50e4bc5a57a6653d537c890e00961376d28",
       "original_id": "2.5.2",
       "source_references": []
     },
@@ -525,7 +1943,7 @@
       "execution": "integration",
       "title": "BLOB字段完整保存数据",
       "section": "事务与数据类型",
-      "sha256": "e34372d7841f1b8424d4237ac280b848746963421f8d561c2c928f3c570d4beb",
+      "sha256": "3ba659cf88379701a3738ff709a2f14381be22b6fcc49c319635e9bd72c1c682",
       "original_id": "2.5.3",
       "source_references": []
     },
@@ -547,7 +1965,7 @@
       "execution": "integration",
       "title": "BLOB字段查询返回字符串",
       "section": "事务与数据类型",
-      "sha256": "e34372d7841f1b8424d4237ac280b848746963421f8d561c2c928f3c570d4beb",
+      "sha256": "3ba659cf88379701a3738ff709a2f14381be22b6fcc49c319635e9bd72c1c682",
       "original_id": "2.5.4",
       "source_references": []
     },
@@ -613,7 +2031,7 @@
       "execution": "integration",
       "title": "MySQL查询返回PHP类型",
       "section": "事务与数据类型",
-      "sha256": "d060d15b0b84fbadd4ed45a64f7383ed34b525da9ac6802254f03394d4bc201e",
+      "sha256": "95e41cc6ee2b64583941f6a9f6ec673658473bb9285f33d32d0b1ade3144c60a",
       "original_id": "2.5.7",
       "source_references": []
     },
@@ -635,7 +2053,7 @@
       "execution": "integration",
       "title": "Oracle 字段内容读取",
       "section": "事务与数据类型",
-      "sha256": "d060d15b0b84fbadd4ed45a64f7383ed34b525da9ac6802254f03394d4bc201e",
+      "sha256": "95e41cc6ee2b64583941f6a9f6ec673658473bb9285f33d32d0b1ade3144c60a",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -671,7 +2089,7 @@
       "execution": "integration",
       "title": "Oracle字段查询返回值",
       "section": "事务与数据类型",
-      "sha256": "d060d15b0b84fbadd4ed45a64f7383ed34b525da9ac6802254f03394d4bc201e",
+      "sha256": "95e41cc6ee2b64583941f6a9f6ec673658473bb9285f33d32d0b1ade3144c60a",
       "original_id": "2.5.8",
       "source_references": []
     },
@@ -693,7 +2111,7 @@
       "execution": "integration",
       "title": "SQL Server默认整数返回类型",
       "section": "事务与数据类型",
-      "sha256": "d060d15b0b84fbadd4ed45a64f7383ed34b525da9ac6802254f03394d4bc201e",
+      "sha256": "95e41cc6ee2b64583941f6a9f6ec673658473bb9285f33d32d0b1ade3144c60a",
       "original_id": "2.5.9",
       "source_references": []
     },
@@ -715,7 +2133,7 @@
       "execution": "integration",
       "title": "SQL Server显式数值返回配置",
       "section": "事务与数据类型",
-      "sha256": "d060d15b0b84fbadd4ed45a64f7383ed34b525da9ac6802254f03394d4bc201e",
+      "sha256": "95e41cc6ee2b64583941f6a9f6ec673658473bb9285f33d32d0b1ade3144c60a",
       "original_id": "2.5.10",
       "source_references": []
     },
@@ -737,7 +2155,7 @@
       "execution": "integration",
       "title": "显式限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "7730b13b54f416343ffece0a41ae48761df7fb7d380b7dfadb6f4cead1caa8fb",
+      "sha256": "6515d961726a977d1691c3c1455229bdffcc306f489af4093547fa937ccbfdd5",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -767,7 +2185,7 @@
       "execution": "integration",
       "title": "未限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "7730b13b54f416343ffece0a41ae48761df7fb7d380b7dfadb6f4cead1caa8fb",
+      "sha256": "6515d961726a977d1691c3c1455229bdffcc306f489af4093547fa937ccbfdd5",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -797,7 +2215,7 @@
       "execution": "integration",
       "title": "读取不存在的表返回空字段列表",
       "section": "元数据与主键",
-      "sha256": "7730b13b54f416343ffece0a41ae48761df7fb7d380b7dfadb6f4cead1caa8fb",
+      "sha256": "6515d961726a977d1691c3c1455229bdffcc306f489af4093547fa937ccbfdd5",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -1637,7 +3055,7 @@
       "execution": "integration",
       "title": "读取存储过程OUT参数",
       "section": "存储过程调用",
-      "sha256": "bda5cace09f35dace933bcfcc0c77ee690d6f86dab36891ebad199e3c72ac6eb",
+      "sha256": "76768224989191f874315797da8f46e0f178312c13d2403cfcb89f658a71ffab",
       "original_id": "3.1.8",
       "source_references": []
     },
@@ -1661,7 +3079,7 @@
       "execution": "integration",
       "title": "传入并读取存储过程INOUT参数",
       "section": "存储过程调用",
-      "sha256": "bda5cace09f35dace933bcfcc0c77ee690d6f86dab36891ebad199e3c72ac6eb",
+      "sha256": "76768224989191f874315797da8f46e0f178312c13d2403cfcb89f658a71ffab",
       "original_id": "3.1.9",
       "source_references": []
     },
@@ -1685,9 +3103,97 @@
       "execution": "integration",
       "title": "读取过程返回的一组查询数据",
       "section": "存储过程调用",
-      "sha256": "41cd17d4544be72adc50f17536618fd8f30ab603515cc04acee47122a95d4051",
+      "sha256": "734efbea118e0d8cc3b3b568ebfae8060a8259ca967fd799a525f9c400d8912b",
       "original_id": "3.1.7",
       "source_references": []
+    },
+    {
+      "id": "coverage.procedure.read-then-write@thinkorm4",
+      "logical_id": "coverage.procedure.read-then-write",
+      "file": "tests/thinkorm4/stored-programs-resultsets/ProcedureQueryTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ProcedureQueryTest",
+      "method": "testProcedureReadsAndWritesResult",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "过程内查询并写入结果",
+      "section": "存储过程调用",
+      "sha256": "734efbea118e0d8cc3b3b568ebfae8060a8259ca967fd799a525f9c400d8912b",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "调用从表中读取已有数据并写入查询结果的存储过程，使用独立连接核对。",
+        "expected": "原记录保留，新记录保存从已有记录查出的值。",
+        "apis": [
+          "Connection::execute()"
+        ]
+      }
+    },
+    {
+      "id": "coverage.procedure.sqlserver-output-value-stored@thinkorm4",
+      "logical_id": "coverage.procedure.sqlserver-output-value-stored",
+      "file": "tests/thinkorm4/stored-programs-resultsets/ProcedureParameterTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ProcedureParameterTest",
+      "method": "testSqlServerOutputValueStored",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "SQL Server 过程 OUTPUT 参数接收和使用",
+      "section": "存储过程调用",
+      "sha256": "76768224989191f874315797da8f46e0f178312c13d2403cfcb89f658a71ffab",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "通过 SQL 局部变量接收 EXEC 的 OUTPUT 参数并写表，再使用独立连接读取。",
+        "expected": "独立连接读回保存的整数 7。",
+        "apis": [
+          "Connection::execute()"
+        ]
+      }
+    },
+    {
+      "id": "coverage.procedure.sqlserver-inout-value-stored@thinkorm4",
+      "logical_id": "coverage.procedure.sqlserver-inout-value-stored",
+      "file": "tests/thinkorm4/stored-programs-resultsets/ProcedureParameterTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\StoredPrograms\\ProcedureParameterTest",
+      "method": "testSqlServerInOutValueStored",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "stored-programs",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "SQL Server 过程 OUTPUT 参数传入初值并接收修改值",
+      "section": "存储过程调用",
+      "sha256": "76768224989191f874315797da8f46e0f178312c13d2403cfcb89f658a71ffab",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "将初值为 5 的局部变量作为 OUTPUT 参数传入并接收运算结果，写表后使用独立连接读取。",
+        "expected": "独立连接读回运算后的 7。",
+        "apis": [
+          "Connection::execute()"
+        ]
+      }
     },
     {
       "id": "3.1.12@thinkorm4",
@@ -1799,7 +3305,7 @@
       "execution": "integration",
       "title": "调用SQL Server JSON函数",
       "section": "内置函数调用",
-      "sha256": "91714e556aa918f765ce2e017817da31a56198f1c0c8bae6cb90d5d0a0dac57e",
+      "sha256": "09fe0a5046f0154deb086d877444b30e6bfb76214c57b8d08c67aa806e9b4bcc",
       "original_id": "3.2.4",
       "source_references": []
     },
@@ -2713,7 +4219,7 @@
       "execution": "integration",
       "title": "按名绑定不依赖参数数组顺序",
       "section": "SQL生成与执行",
-      "sha256": "83a8034dbc1c53a5ae14efead6cbb2b06bf26745c9125e2c65ba76a2b51270c2",
+      "sha256": "87795c68532d3df726280778c7d4a231524d26783ddec0d105942c13702a8c5f",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2751,7 +4257,7 @@
       "execution": "integration",
       "title": "参数名大小写区分",
       "section": "SQL生成与执行",
-      "sha256": "83a8034dbc1c53a5ae14efead6cbb2b06bf26745c9125e2c65ba76a2b51270c2",
+      "sha256": "87795c68532d3df726280778c7d4a231524d26783ddec0d105942c13702a8c5f",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2789,7 +4295,7 @@
       "execution": "integration",
       "title": "字符串中的占位符样式保持原样",
       "section": "SQL生成与执行",
-      "sha256": "83a8034dbc1c53a5ae14efead6cbb2b06bf26745c9125e2c65ba76a2b51270c2",
+      "sha256": "87795c68532d3df726280778c7d4a231524d26783ddec0d105942c13702a8c5f",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2827,7 +4333,7 @@
       "execution": "integration",
       "title": "行注释中的占位符样式不参与绑定",
       "section": "SQL生成与执行",
-      "sha256": "83a8034dbc1c53a5ae14efead6cbb2b06bf26745c9125e2c65ba76a2b51270c2",
+      "sha256": "87795c68532d3df726280778c7d4a231524d26783ddec0d105942c13702a8c5f",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2865,7 +4371,7 @@
       "execution": "integration",
       "title": "块注释中的占位符样式不参与绑定",
       "section": "SQL生成与执行",
-      "sha256": "83a8034dbc1c53a5ae14efead6cbb2b06bf26745c9125e2c65ba76a2b51270c2",
+      "sha256": "87795c68532d3df726280778c7d4a231524d26783ddec0d105942c13702a8c5f",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2901,7 +4407,7 @@
       "execution": "integration",
       "title": "MySQL # 注释中的占位符样式不参与绑定",
       "section": "SQL生成与执行",
-      "sha256": "83a8034dbc1c53a5ae14efead6cbb2b06bf26745c9125e2c65ba76a2b51270c2",
+      "sha256": "87795c68532d3df726280778c7d4a231524d26783ddec0d105942c13702a8c5f",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2939,7 +4445,7 @@
       "execution": "integration",
       "title": "算术表达式中的两个绑定参数",
       "section": "SQL生成与执行",
-      "sha256": "83a8034dbc1c53a5ae14efead6cbb2b06bf26745c9125e2c65ba76a2b51270c2",
+      "sha256": "87795c68532d3df726280778c7d4a231524d26783ddec0d105942c13702a8c5f",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -9850,12 +11356,491 @@
       "section": "数据库核心功能",
       "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/CacheTest.php",
       "sha256": "63e30c9b06f3dbd41342a0fdd9a4b884989790f8a6d5a68f694c2642c2c79bef"
+    },
+    {
+      "id": "adapter.mysql.bit-unsigned-return@thinkorm4",
+      "logical_id": "adapter.mysql.bit-unsigned-return",
+      "file": "tests/thinkorm4/transaction-data-types/MysqlNumericResultTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlNumericResultTest",
+      "method": "testBitAndUnsignedQueryResultTypes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "BIT 和无符号大整数的查询返回类型",
+      "section": "事务与数据类型",
+      "sha256": "d74a35df743c6b0d34367cb305baa86dfbcc3029057d811577140a2f43a7bf2d",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.mysql.float-column-rounding@thinkorm4",
+      "logical_id": "adapter.mysql.float-column-rounding",
+      "file": "tests/thinkorm4/transaction-data-types/MysqlNumericResultTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlNumericResultTest",
+      "method": "testSinglePrecisionColumnRounding",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "单精度和固定小数位浮点列的查询返回",
+      "section": "事务与数据类型",
+      "sha256": "d74a35df743c6b0d34367cb305baa86dfbcc3029057d811577140a2f43a7bf2d",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.entry.component-selection@thinkorm4",
+      "logical_id": "adapter.entry.component-selection",
+      "file": "tests/thinkorm4/framework-access/KingbaseEntrySelectionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\KingbaseEntrySelectionTest",
+      "method": "testResolvesModeSpecificComponent",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "统一入口按模式装载连接器和构建器",
+      "section": "框架接入",
+      "sha256": "d4c410c39a8af3f56b75fb995062c83750aa8b5e26eb90e93e56cd9b813a9021",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.connection.dsn@thinkorm4",
+      "logical_id": "adapter.connection.dsn",
+      "file": "tests/thinkorm4/connection-session/KingbaseDsnGenerationTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\KingbaseDsnGenerationTest",
+      "method": "testActualKdbDsnGeneration",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "实际 PDO_KDB DSN 生成与显式配置优先级",
+      "section": "连接与会话",
+      "sha256": "ffeaf7c4097f9b46d7eb3ad5d2e11e75245cc1563220209ae7e25a59989e4259",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.connection.unreachable@thinkorm4",
+      "logical_id": "adapter.connection.unreachable",
+      "file": "tests/thinkorm4/connection-session/KingbaseConnectionFailureTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\KingbaseConnectionFailureTest",
+      "method": "testConnectorReportsUnreachableEndpoint",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "物理连接不可达时报告失败",
+      "section": "连接与会话",
+      "sha256": "a80d3f9a30f66875982ca0e8ee14451709b8dbd38c17b15d25e149c1002f3f88",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.connection.probe-unreachable@thinkorm4",
+      "logical_id": "adapter.connection.probe-unreachable",
+      "file": "tests/thinkorm4/connection-session/KingbaseConnectionFailureTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\KingbaseConnectionFailureTest",
+      "method": "testProbeReportsUnreachableEndpoint",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "模式识别无法连接时报告失败",
+      "section": "连接与会话",
+      "sha256": "a80d3f9a30f66875982ca0e8ee14451709b8dbd38c17b15d25e149c1002f3f88",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.metadata.qualified-schema@thinkorm4",
+      "logical_id": "adapter.metadata.qualified-schema",
+      "file": "tests/thinkorm4/metadata-primary-key/SchemaMetadataTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SchemaMetadataTest",
+      "method": "testQualifiedSchemaSameNameTables",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "显式 Schema 的同名表字段和主键隔离",
+      "section": "元数据与主键",
+      "sha256": "c7bc1761307915743518854695dbad0dff0e976dcc2bbff86e76b55c94a4002e",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.metadata.current-schema@thinkorm4",
+      "logical_id": "adapter.metadata.current-schema",
+      "file": "tests/thinkorm4/metadata-primary-key/SchemaMetadataTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SchemaMetadataTest",
+      "method": "testDefaultSchemaSameNameTable",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "未指定 Schema 时的同名表字段和主键隔离",
+      "section": "元数据与主键",
+      "sha256": "c7bc1761307915743518854695dbad0dff0e976dcc2bbff86e76b55c94a4002e",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "regression.cursor.ordered-rows@thinkorm4",
+      "logical_id": "regression.cursor.ordered-rows",
+      "file": "tests/thinkorm4/sql-generation-execution/ModeCursorReadTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\ModeCursorReadTest",
+      "method": "testCursorReadsOrderedRows",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "游标逐行读取带条件和排序的记录",
+      "section": "SQL生成与执行",
+      "sha256": "54d6dc652f7a47a9646c3716f0bec0cec5f74b382dd7122b9d765bb2db90ddcc",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "regression.cursor.early-stop@thinkorm4",
+      "logical_id": "regression.cursor.early-stop",
+      "file": "tests/thinkorm4/sql-generation-execution/ModeCursorReadTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\ModeCursorReadTest",
+      "method": "testCursorCanStopEarly",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "提前结束游标后继续查询",
+      "section": "SQL生成与执行",
+      "sha256": "54d6dc652f7a47a9646c3716f0bec0cec5f74b382dd7122b9d765bb2db90ddcc",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "regression.batch.fixed-columns@thinkorm4",
+      "logical_id": "regression.batch.fixed-columns",
+      "file": "tests/thinkorm4/sql-generation-execution/ModeFixedFieldsBatchTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\ModeFixedFieldsBatchTest",
+      "method": "testInsertAllByKeysPreservesColumnOrder",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "SQL Server"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "固定字段批量新增的列和值对应",
+      "section": "SQL生成与执行",
+      "sha256": "8a38291086b1ee9769f86c45f4d18c6d5d55cfcb3d3e184fb621be14225301e9",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.metadata.oracle-explicit-default@thinkorm4",
+      "logical_id": "adapter.metadata.oracle-explicit-default",
+      "file": "tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleMetadataTest",
+      "method": "testExplicitDefaultMetadata",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "Oracle 字段显式数值与字符默认值",
+      "section": "元数据与主键",
+      "sha256": "5c79545e13dec4e580f6908263215649460bba096c944c942a01ee81e931cc78",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.key.oracle-currval-failure@thinkorm4",
+      "logical_id": "adapter.key.oracle-currval-failure",
+      "file": "tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleSequenceReturnTest",
+      "method": "testReadCurrvalFailureAfterSuccessfulInsert",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "写入成功后保留 Oracle 序列读取异常",
+      "section": "元数据与主键",
+      "sha256": "95a6d32253aa4ed63b64f397dee93bc58b60aca44028d6552c09f8b31e37bb64",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "regression.metadata.mysql-tables@thinkorm4",
+      "logical_id": "regression.metadata.mysql-tables",
+      "file": "tests/thinkorm4/metadata-primary-key/MysqlMetadataTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlMetadataTest",
+      "method": "testReadTableNames",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "MySQL 模式表名列表包含测试表",
+      "section": "元数据与主键",
+      "sha256": "a3e12923e504a689b2cb9b1ffefa27c08e3e92de9c87e1b7998c5882adb475d0",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.sqlsrv.scalar-return@thinkorm4",
+      "logical_id": "adapter.sqlsrv.scalar-return",
+      "file": "tests/thinkorm4/transaction-data-types/ResultTypeCompatibilityTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ResultTypeCompatibilityTest",
+      "method": "testSqlsrvScalarReturnTypes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "SQL Server 整数、文本和空值的查询返回",
+      "section": "事务与数据类型",
+      "sha256": "95e41cc6ee2b64583941f6a9f6ec673658473bb9285f33d32d0b1ade3144c60a",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "regression.binding.missing-named@thinkorm4",
+      "logical_id": "regression.binding.missing-named",
+      "file": "tests/thinkorm4/sql-generation-execution/ParameterBindingBoundaryTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\ParameterBindingBoundaryTest",
+      "method": "testRejectMissingNamedBinding",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "缺少命名参数时报告绑定错误",
+      "section": "SQL生成与执行",
+      "sha256": "87795c68532d3df726280778c7d4a231524d26783ddec0d105942c13702a8c5f",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "regression.mysql.ordered-offset-page@thinkorm4",
+      "logical_id": "regression.mysql.ordered-offset-page",
+      "file": "tests/thinkorm4/sql-generation-execution/MysqlQueryRegressionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MysqlQueryRegressionTest",
+      "method": "testOrderedOffsetAndPage",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "按确定顺序核对偏移和分页命中记录",
+      "section": "SQL生成与执行",
+      "sha256": "9c23493c8afa1738c8f8f25655864c3b72c743873266ca6c235fb2e9a34bf104",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "regression.mysql.union-both-queries@thinkorm4",
+      "logical_id": "regression.mysql.union-both-queries",
+      "file": "tests/thinkorm4/sql-generation-execution/MysqlQueryRegressionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MysqlQueryRegressionTest",
+      "method": "testUnionAllIncludesBothQueries",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "合并查询包含两段记录",
+      "section": "SQL生成与执行",
+      "sha256": "9c23493c8afa1738c8f8f25655864c3b72c743873266ca6c235fb2e9a34bf104",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "regression.mysql.insert-all@thinkorm4",
+      "logical_id": "regression.mysql.insert-all",
+      "file": "tests/thinkorm4/sql-generation-execution/MysqlQueryRegressionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MysqlQueryRegressionTest",
+      "method": "testInsertAllWritesEveryRow",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "批量新增逐行核对写入数据",
+      "section": "SQL生成与执行",
+      "sha256": "9c23493c8afa1738c8f8f25655864c3b72c743873266ca6c235fb2e9a34bf104",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "regression.oracle.union-both-queries@thinkorm4",
+      "logical_id": "regression.oracle.union-both-queries",
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleUnionBuilderTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleUnionBuilderTest",
+      "method": "testUnionAllIncludesBothQueries",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "通过框架构建 Oracle UNION ALL",
+      "section": "SQL生成与执行",
+      "sha256": "11f26861236e6b442676bd87e2d2f59801105c6304f09898693920bc1391f2a9",
+      "original_id": null,
+      "source_references": []
+    },
+    {
+      "id": "adapter.connection.reconnect-mode-mismatch@thinkorm4",
+      "logical_id": "adapter.connection.reconnect-mode-mismatch",
+      "file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ConnectionLifecycleTest",
+      "method": "testReconnectRejectsMismatchedServerMode",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "重建物理连接时拒绝服务端模式错配",
+      "section": "连接与会话",
+      "sha256": "e19885c2f7cbfff9b155a8da7552b021a1c34d9fa32cc095791b102962112914",
+      "original_id": null,
+      "source_references": []
     }
   ],
   "counts": {
-    "adapter-points": 38,
-    "stored-programs": 47,
-    "framework-regression": 30,
+    "adapter-points": 73,
+    "stored-programs": 76,
+    "framework-regression": 39,
     "core": 312
   }
 }

@@ -81,6 +81,18 @@ class ResultTypeCompatibilityTest extends \KingbaseTestSuite\Support\ThinkORM4Te
         $this->log('sqlserver_default_integer_types', array('values' => $rows[0], 'types' => array_map('gettype', $rows[0])));
     }
 
+    public function testSqlsrvScalarReturnTypes()
+    {
+        $context = $this->context();
+        $table = $this->createTable('scalar_types', '[intv] INT NOT NULL,[textv] NVARCHAR(30) NOT NULL,[nullv] NVARCHAR(30) NULL');
+        $quotedTable = $context->quoteIdentifier($table);
+        $context->execute("INSERT INTO " . $quotedTable . " ([intv],[textv],[nullv]) VALUES (42,N'00123',NULL)");
+        $rows = $context->query('SELECT [intv],[textv],[nullv] FROM ' . $quotedTable);
+        $this->assertSame(array(
+            array('intv' => '42', 'textv' => '00123', 'nullv' => null),
+        ), $rows);
+    }
+
     public function testSqlsrvExplicitNumericFetch()
     {
         $context = $this->context();

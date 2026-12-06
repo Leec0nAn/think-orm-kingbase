@@ -21,6 +21,20 @@ class ParameterBindingBoundaryTest extends \KingbaseTestSuite\Support\ThinkORM4T
         $this->assertOnlyFirstRow($rows);
     }
 
+    public function testRejectMissingNamedBinding()
+    {
+        $condition = 'left_code = :left_code AND right_code = :right_code';
+        $complete = array('left_code' => 17, 'right_code' => 29);
+        $this->assertOnlyFirstRow($this->selectBinding($condition, $complete));
+
+        $error = $this->assertThrows(\think\db\exception\PDOException::class, function () use ($condition) {
+            $this->selectBinding($condition, array('left_code' => 17));
+        });
+        $this->assertTrue((bool) preg_match('/(?:HY093|08P01|\bparameter\b)/i', $error->getMessage()),
+            '诊断应指向命名参数绑定。');
+        $this->assertOnlyFirstRow($this->selectBinding($condition, $complete));
+    }
+
     public function testQuestionNamedAndDollarMarkersInString()
     {
         $rows = $this->selectBinding('left_code = :wanted AND right_code = 29', array('wanted' => 17),

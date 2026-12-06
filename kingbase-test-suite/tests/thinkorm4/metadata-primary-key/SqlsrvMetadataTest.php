@@ -44,6 +44,44 @@ class SqlsrvMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         $this->assertSame($expected, $actual, 'Explicit Schema must scope both field metadata and key-column flags');
     }
 
+    public function testQualifiedSchemaTableNameVariants(): void
+    {
+        list(, $expected) = $this->createSameNameTables();
+        $context = $this->context();
+        $connection = $context->connection();
+
+        foreach ($expected as $qualified => $expectedPrimaryFlags) {
+            $brackets = $context->quoteIdentifier($qualified);
+            $doubleQuotes = implode('.', array_map(static function ($identifier) {
+                return '"' . str_replace('"', '""', $identifier) . '"';
+            }, explode('.', $qualified, 2)));
+            $expectedPk = array_search(true, $expectedPrimaryFlags, true);
+
+            try {
+                // 先用普通限定名校验已知字段和主键，再逐一对照各写法返回的完整字段信息。
+                $baseline = $connection->getFields($qualified);
+                $primaryFlags = array_column($baseline, 'primary', 'name');
+                ksort($primaryFlags);
+                $this->assertSame($expectedPrimaryFlags, $primaryFlags);
+
+                foreach (array($brackets, $doubleQuotes, $qualified . ' src_alias',
+                    $qualified . ' AS src_alias', $brackets . ' AS [src_alias]') as $reference) {
+                    $fields = $connection->getFields($reference);
+                    $pk = $connection->getPk($reference);
+                    $tableFields = $connection->getTableFields($reference);
+                    $this->log('SQLSERVER_QUALIFIED_METADATA_VARIANT', array(
+                        'reference' => $reference, 'fields' => $fields, 'primary_key' => $pk, 'field_names' => $tableFields,
+                    ));
+                    $this->assertSame($baseline, $fields, '字段信息必须与普通限定名一致：' . $reference);
+                    $this->assertSame($expectedPk, $pk, '主键必须属于所指定的 Schema：' . $reference);
+                    $this->assertSame(array_keys($baseline), $tableFields, '字段列表必须属于所指定的 Schema：' . $reference);
+                }
+            } finally {
+                $context->releaseStatement();
+            }
+        }
+    }
+
     public function testDefaultSchemaSameNameTable()
     {
         list($table, $expected) = $this->createSameNameTables();

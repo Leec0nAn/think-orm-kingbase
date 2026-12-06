@@ -1,9 +1,13 @@
 <?php
 namespace KingbaseTestSuite\ThinkORM4\StoredPrograms;
 
+require_once dirname(dirname(__DIR__)) . '/support/ProgramFixtures.php';
+
 /** ThinkORM 4的独立测试类；仅复用SQL准备辅助，不继承共享测试方法。 */
 class ProcedureQueryTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
 {
+    use \KingbaseTestSuite\StoredPrograms\ProgramFixtures;
+
     public function testProcedureSingleResultSet()
     {
         if ($this->mode() === 'oracle') {
@@ -16,5 +20,15 @@ class ProcedureQueryTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         }
         $ids = $this->mode() === 'mysql' ? array('query-one','query-many','query-empty') : array('select-one','select-many','select-empty');
         $this->runRoutineCases('basics',$ids);
+    }
+
+    public function testProcedureReadsAndWritesResult(): void
+    {
+        $this->programRequireMode(['mysql', 'sqlserver']);
+        if ($this->mode() === 'mysql') {
+            $this->runRoutineCase('basics', 'select-then-insert');
+        } else {
+            $this->runRoutineCase('review', 'review-procedure-select-then-insert');
+        }
     }
 }

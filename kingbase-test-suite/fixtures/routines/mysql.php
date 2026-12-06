@@ -182,5 +182,13 @@ function routine_cases_mysql($backend, $prefix)
     $c['reason'] = 'Original MySQL has no Oracle-style top-level BEGIN...END anonymous block; do not substitute a stored routine or multi-statement batch.';
     $cases[] = $c;
 
+    list($c, $t, $p) = $base('select-then-insert', 'procedure_query_dml', '过程查出已有记录的文本并写入新记录', true);
+    $c['setup'][] = array('sql' => 'INSERT INTO `' . $t . '` (`id`,`label`) VALUES (1,\'查询源\')');
+    $procedure($c, $p, '', 'DECLARE v_label VARCHAR(100); SELECT `label` INTO v_label FROM `' . $t
+        . '` WHERE `id`=1; INSERT INTO `' . $t . '` (`id`,`label`) VALUES (2,v_label);');
+    $c['steps'][] = $call($p, '', 'execute');
+    $c['expected_rows'] = array(array('1', '查询源', null, null), array('2', '查询源', null, null));
+    $cases[] = $c;
+
     return $cases;
 }
