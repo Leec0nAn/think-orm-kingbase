@@ -155,9 +155,9 @@ class Kingbase implements ConnectionInterface
     }
 
     /** {@inheritdoc} 将单个字段值查询转交模式专用连接器。 */
-    public function value(BaseQuery $query, string $field, $default = null)
+    public function value(BaseQuery $query, string $field, $default = null, bool $one = true)
     {
-        return $this->connector->value($query, $field, $default);
+        return $this->connector->value($query, $field, $default, $one);
     }
 
     /** {@inheritdoc} 将指定列数据查询转交模式专用连接器。 */

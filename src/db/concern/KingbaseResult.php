@@ -103,8 +103,11 @@ trait KingbaseResult
                 default => '',
             };
         }
-        if ('sqlserver' === $mode && in_array($type,
-            ['tinyint', 'smallint', 'int', 'integer', 'bigint', 'int2', 'int4', 'int8'], true)) {
+        if ('sqlserver' === $mode && in_array(
+            $type,
+            ['tinyint', 'smallint', 'int', 'integer', 'bigint', 'int2', 'int4', 'int8'],
+            true
+        )) {
             $params = $this->config['params'] ?? [];
             if (defined('PDO::SQLSRV_ATTR_FETCHES_NUMERIC_TYPE')
                 && !empty($params[constant('PDO::SQLSRV_ATTR_FETCHES_NUMERIC_TYPE')])) {
@@ -387,7 +390,7 @@ trait KingbaseResult
             $query->removeOption('field');
         }
 
-        $pdo       = $this->getPDOStatement($sql, $query->getBind(), $options['master']);
+        $pdo = $this->getPDOStatement($sql, $query->getBind(), $options['master']);
         $resultSet = $pdo->fetchAll(PDO::FETCH_ASSOC);
         $resultSet = $this->normalizeKingbaseRows($resultSet, $pdo);
 
@@ -431,8 +434,11 @@ trait KingbaseResult
     /** 仅识别 PDO_KDB 报告的 BLOB/bytea 列，不将其他资源强制转为字符串。 */
     protected function isMysqlBlobColumn($meta): bool
     {
-        return is_array($meta) && in_array(strtolower((string) ($meta['native_type'] ?? '')),
-            ['bytea', 'tinyblob', 'blob', 'mediumblob', 'longblob'], true);
+        return is_array($meta) && in_array(
+            strtolower((string) ($meta['native_type'] ?? '')),
+            ['bytea', 'tinyblob', 'blob', 'mediumblob', 'longblob'],
+            true
+        );
     }
 
     protected function readMysqlBlobStream($stream): string
@@ -446,4 +452,3 @@ trait KingbaseResult
     }
 
 }
-
