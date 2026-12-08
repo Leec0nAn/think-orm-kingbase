@@ -24,10 +24,17 @@
 * `JSON`及枚举类支持
 * `PSR-16`缓存及`PSR-3`日志规范
 
-## 安装
+## 安装原版 ThinkORM
 ~~~
 composer require topthink/think-orm
 ~~~
+
+## KingbaseES 快速上手
+
+本仓库的 `feat/kingbase` 分支已包含金仓连接器，通过 PDO_KDB 支持 KingbaseES 的 MySQL、Oracle 和 SQL Server 兼容模式，无需另装适配包。
+
+- [KingbaseES 连接配置指南](docs/KingbaseES连接配置指南.md)：准备 PDO_KDB、配置连接与兼容模式、验证连接。
+- [KingbaseES 访问示例](docs/KingbaseES访问示例.md)：使用 ThinkORM 的查询构造器和 Model，执行增删改查、参数绑定及事务。
 
 ## 文档
 
