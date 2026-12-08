@@ -1,0 +1,25 @@
+{
+  "targets": {
+    "kingbase_mysql": {
+      "hostname": "",
+      "hostport": 54321,
+      "database": "",
+      "username": "",
+      "password": ""
+    },
+    "kingbase_oracle": {
+      "hostname": "",
+      "hostport": 54321,
+      "database": "",
+      "username": "",
+      "password": ""
+    },
+    "kingbase_sqlserver": {
+      "hostname": "",
+      "hostport": 54321,
+      "database": "",
+      "username": "",
+      "password": ""
+    }
+  }
+}

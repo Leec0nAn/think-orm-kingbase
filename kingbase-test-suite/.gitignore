@@ -1,6 +1,4 @@
-/config/local.json
 /config/private/
-/config/source-paths.json
 /results/
 /runtime/
 /baselines/

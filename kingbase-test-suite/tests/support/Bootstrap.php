@@ -15,10 +15,25 @@ class Bootstrap
     public static function root() { return dirname(dirname(__DIR__)); }
     public static function localConfig()
     {
-        $file = self::root() . '/config/local.json';
-        if (!is_readable($file)) throw new EnvironmentException('Missing private targets configuration');
+        $dir = self::root() . '/config';
+        $private = $dir . '/private/local.json';
+        $file = is_file($private) || is_link($private) ? $private : $dir . '/local.json';
+        if (!is_readable($file)) throw new EnvironmentException('Cannot read test database configuration: ' . $file);
         $config = json_decode(file_get_contents($file), true);
-        if (!is_array($config) || !isset($config['targets']) || !is_array($config['targets'])) throw new EnvironmentException('Invalid private targets configuration');
+        if (!is_array($config) || !isset($config['targets']) || !is_array($config['targets'])) throw new EnvironmentException('Invalid test database configuration: ' . $file);
+        // Blank entries are unconfigured; a checkout must not try to connect using placeholders.
+        foreach ($config['targets'] as $key => $target) {
+            if (!is_array($target)) throw new EnvironmentException('Invalid test target: ' . $key);
+            if (empty($target['dsn'])) {
+                foreach (array('hostname', 'database', 'username') as $field) {
+                    if (!isset($target[$field]) || !is_string($target[$field]) || trim($target[$field]) === '') {
+                        unset($config['targets'][$key]);
+                        break;
+                    }
+                }
+            }
+        }
+        if (!$config['targets']) throw new EnvironmentException('Configure a dedicated test database in ' . $file);
         return $config;
     }
     public static function sanitize($value)
@@ -78,10 +93,12 @@ class Bootstrap
             'thinkorm' => dirname(self::root()),
             'deps' => dirname(self::root()) . '/vendor',
         );
-        $file = self::root() . '/config/source-paths.json';
-        if (is_file($file)) {
+        $dir = self::root() . '/config';
+        foreach (array($dir . '/source-paths.json', $dir . '/private/source-paths.json') as $file) {
+            if (!is_file($file) && !is_link($file)) continue;
+            if (!is_readable($file)) throw new EnvironmentException('Cannot read source paths: ' . $file);
             $overrides = json_decode(file_get_contents($file), true);
-            if (!is_array($overrides)) throw new EnvironmentException('Invalid source-paths.json');
+            if (!is_array($overrides)) throw new EnvironmentException('Invalid source paths: ' . $file);
             foreach ($overrides as $key => $path) {
                 if (!isset($paths[$key]) || !is_string($path) || $path === '') {
                     throw new EnvironmentException('Invalid source path: ' . $key);
