@@ -2,29 +2,34 @@
 
 本目录为 ThinkORM 4 的独立测试工程，测试代码不替换正式源码。默认加载上一级 Git 仓库中的适配源码，分别访问 KingbaseES 的 MySQL、Oracle、SQL Server 兼容实例。
 
-## 环境准备
+## 运行环境
 
-- Linux，PHP 8.0 NTS，以及本项目指定版本的 PDO_KDB 和匹配客户端库。
-- PHPUnit 9.6.34，以及对应 PHP 的 DOM、XML、XMLWriter、mbstring、Tokenizer、Phar 扩展。
-- GNU `timeout`，专用测试数据库及创建、读写、清理测试对象所需权限。
+本测试工程使用 Linux 和 PHP 8.0 NTS。按[正式分支的安装指南](https://github.com/Leec0nAn/think-orm-kingbase/blob/feat/kingbase/docs/KingbaseES%E8%BF%9E%E6%8E%A5%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97.md)准备匹配的 PDO_KDB 扩展及客户端库，并在所用 PHP 的配置中启用扩展。执行入口还需要 GNU `timeout`。
 
-不要向业务数据库执行本工程用例。部分用例会创建、清空和删除测试表；完整执行由下述入口选择隔离测试范围。
+## 准备 PHPUnit
+
+使用 PHPUnit 9.6.34。确认该 PHP 已启用 DOM、XML、XMLWriter、mbstring、Tokenizer 和 Phar 扩展。在 `kingbase-test-suite/` 目录执行以下命令；下载前先确认 `runtime/installed/phpunit/` 目录已存在，如未创建，可在 VS Code 文件树中新建该目录。
+
+```bash
+curl -fL https://phar.phpunit.de/phpunit-9.6.34.phar \
+  -o runtime/installed/phpunit/phpunit-9.6.34.phar
+```
+
+下载后，执行 `runners/php80 runtime/installed/phpunit/phpunit-9.6.34.phar --version`，确认 PHPUnit 版本。
+
+已有同版本的 PHAR 时，可以用 `KS_PHPUNIT9_PHAR` 指定文件路径。测试默认调用 `php8.0`；如需指定 PHP 的安装路径，设置 `KS_TEST_PHP80_BIN`。仅在需要单独指定 ini 和动态库时，设置 `KS_TEST_RUNTIME_PATH`，其下应包含 `ini/php80/` 与 `installed/php80/`。
+
+## 配置测试工程
 
 在仓库根目录执行 `composer install` 安装依赖。测试直接使用仓库里的源码；如果依赖装在默认的 `vendor/` 下，不需要修改 `config/source-paths.json`。只有将依赖装到其他目录时，才需要设置里面的 `deps`。
 
-完整运行 MySQL 用例时，测试账号还需具备创建隔离测试库的权限。批量运行任务会自动创建独立的 `ksuite_*` 测试库。
-
-## 配置测试环境
+`config/source-paths.json` 支持绝对路径；相对路径以 `kingbase-test-suite/` 为起点。
 
 按 `config/local.jsonc` 中的行尾注释填写专用测试库的主机、端口、库名、账号和密码。三组连接分别是 `kingbase_mysql`、`kingbase_oracle` 和 `kingbase_sqlserver`；执行全部交付用例前应配齐。直接编辑文件，不需要复制或改名。
 
-源码和依赖路径在 `config/source-paths.json` 中配置。支持绝对路径；相对路径以 `kingbase-test-suite/` 为起点。
+仅使用具有创建、读写和清理测试对象权限的专用测试库，勿连接业务数据库。
 
-测试默认调用 `php8.0`，并使用该 PHP 的 ini 配置。如需指定其他安装路径，设置 `KS_TEST_PHP80_BIN`。
-
-PHPUnit 默认位置为 `runtime/installed/phpunit/phpunit-9.6.34.phar`；也可用 `KS_PHPUNIT9_PHAR` 指向已安装的 PHAR。
-
-如需使用单独的 ini 和驱动库目录，设置 `KS_TEST_RUNTIME_PATH`。其下应包含 `ini/php80/` 与 `installed/php80/`，分别存放 ini 和匹配 PHP 8.0 的 PDO_KDB、客户端库。
+完整运行 MySQL 用例时，测试账号还需具备创建隔离测试库的权限。批量运行任务会自动创建独立的 `ksuite_*` 测试库。
 
 ## 执行测试
 
