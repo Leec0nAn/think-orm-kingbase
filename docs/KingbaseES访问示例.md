@@ -1,6 +1,6 @@
 # ThinkORM 4 KingbaseES 访问示例
 
-请先按 [KingbaseES 连接配置指南](KingbaseES连接配置指南.md) 准备运行环境并验证连接。以下示例只使用测试库和示例表。切换 KingbaseES 兼容模式时，修改连接配置即可；普通增删改查仍使用 ThinkORM 原有接口。
+请先按 [KingbaseES 连接配置指南](KingbaseES连接配置指南.md) 准备运行环境并验证连接。以下示例只使用测试库和示例表。要使用另一种兼容模式，请将连接配置指向已启用所需模式的 KingbaseES 实例；配置不会改变实例本身的模式。普通增删改查仍使用 ThinkORM 原有接口。
 
 ## 1. 获取连接并准备示例表
 
@@ -130,4 +130,4 @@ $connection->transaction(function ($conn) {
 - Oracle 模式：字段名大小写应与业务模型保持一致。连接设置参见 [README 中的 Oracle 字段名称说明](../README.md#oracle-兼容模式的字段名称)。
 - MySQL 模式：如果实例不识别 `utf8mb4_unicode_ci`，且业务不要求该排序规则，可省略 DDL 中的 `COLLATE utf8mb4_unicode_ci`，使用实例默认规则。若业务依赖该规则的比较和排序行为，应先验证替代规则是否符合要求。
 - MySQL 模式：如果实例不提供 `CONNECTION_ID()`，可用 `SELECT pg_backend_pid() AS pid` 获取当前数据库连接的会话标识。框架不会自动替换原生 SQL 中的函数。
-- SQL Server 模式：如现有表定义使用 `DATETIMEOFFSET`，请先确认目标实例是否支持该类型；本项目验证的实例不识别该声明。
+- SQL Server 模式：迁移包含 `DATETIMEOFFSET` 的表之前，先确认目标实例能否创建该类型的列。如果不支持，应先调整列定义；需要保留时区偏移时，可将日期时间和偏移量分别存储。

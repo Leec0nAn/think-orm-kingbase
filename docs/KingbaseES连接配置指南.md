@@ -13,7 +13,7 @@ php -i | grep -E 'Thread Safety|extension_dir'
 uname -m
 ```
 
-从[电科金仓下载中心](https://www.kingbase.com.cn/download.html#drive)获取匹配的驱动包。解压后，按驱动包的安装说明安装对应的客户端动态库（如 `libkci.so.5`），并将 `pdo_kdb.so` 安装到当前 PHP 的扩展目录。在 `php --ini` 显示的配置文件或扩展配置目录中启用扩展：
+从[电科金仓下载中心](https://www.kingbase.com.cn/download.html#drive)获取匹配的驱动包。解压后，按驱动包的安装说明安装对应的客户端动态库（如 `libkci.so.5`），并将 `pdo_kdb.so` 安装到应用所用 PHP 的扩展目录。在 `php --ini` 显示的配置文件或扩展配置目录中启用扩展：
 
 ```ini
 extension=pdo_kdb.so
@@ -85,10 +85,10 @@ return [
 未配置 `dsn` 时，框架使用主机、库名和端口生成 `kdb:` 连接串。需要设置会话选项时，可在连接配置中提供完整的 `dsn`。例如，指定会话优先查找的 Schema：
 
 ```php
-'dsn' => "kdb:host=127.0.0.1;port=54321;dbname=test;options='-c search_path=app_schema'",
+'dsn' => "kdb:host=<主机>;port=<端口>;dbname=<数据库>;options='-c search_path=<Schema>'",
 ```
 
-显式连接串仍使用 `kdb:` 前缀，账号和口令仍由各自的配置项传入。配置中的 `params` 用于传递 PDO 连接选项。只填写 `schema` 不会改变会话的搜索路径；访问某个明确的表时，也可用 `table('app_schema.demo_user')`。
+将占位值替换成目标库的连接信息和 Schema 名称。显式连接串仍使用 `kdb:` 前缀，账号和口令由各自的配置项传入。配置中的 `params` 用于传递 PDO 连接选项。只填写 `schema` 不会改变会话的搜索路径；访问某个明确的表时，也可用 `table('app_schema.demo_user')`。
 
 ## 4. 验证连接
 

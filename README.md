@@ -24,17 +24,18 @@
 * `JSON`及枚举类支持
 * `PSR-16`缓存及`PSR-3`日志规范
 
-## 安装原版 ThinkORM
-~~~
-composer require topthink/think-orm
-~~~
-
 ## KingbaseES 快速上手
 
-本仓库的 `feat/kingbase` 分支已包含金仓连接器，通过 PDO_KDB 支持 KingbaseES 的 MySQL、Oracle 和 SQL Server 兼容模式，无需另装适配包。
+使用 KingbaseES 时，请使用本仓库的 `feat/kingbase` 分支。该分支已包含金仓连接器，通过 PDO_KDB 连接 MySQL、Oracle 或 SQL Server 兼容实例，不需要额外安装适配包。
 
 - [KingbaseES 连接配置指南](docs/KingbaseES连接配置指南.md)：准备 PDO_KDB、配置连接与兼容模式、验证连接。
 - [KingbaseES 访问示例](docs/KingbaseES访问示例.md)：使用 ThinkORM 的查询构造器和 Model，执行增删改查、参数绑定及事务。
+
+## 不使用 KingbaseES 时安装原版 ThinkORM
+
+```bash
+composer require topthink/think-orm
+```
 
 ## 文档
 
@@ -58,7 +59,7 @@ ThinkPHP 生态服务由[顶想云](https://www.topthink.com)（TOPThink Cloud�
 业务统一使用 `ID`、`NAME` 等大写字段键时，在连接配置的 `params` 中设置 `PDO::ATTR_CASE => PDO::CASE_UPPER`。原框架按该配置处理元数据字段键，PDO 按该配置处理查询结果列名，无需修改业务代码或自定义 Query 的父类。例如，以下为连接配置片段：
 
 ```php
-'dsn' => "kdb:host=127.0.0.1;port=15422;dbname=oracle;options='-c enable_upper_colname=off'",
+'dsn' => "kdb:host=<主机>;port=<端口>;dbname=<数据库>;options='-c enable_upper_colname=off'",
 'params' => [
     PDO::ATTR_CASE => PDO::CASE_UPPER,
 ],
@@ -74,4 +75,4 @@ ThinkPHP 生态服务由[顶想云](https://www.topthink.com)（TOPThink Cloud�
 
 对于部分`has()`、`hasWhere()`生成的等值内连接查询，金仓构造器会在原关联外键分组后补充主表主键。适配前先读取物理目录，确认普通表、有效单列整数主键及同类型非空关联列，保留原WHERE、HAVING、软删除及参数绑定规则。
 
-该处理仅覆盖已验证的简单小写物理表名、主表字段投影及单个内连接结构。复杂连接、外连接、继承／分区表、其他主键类型和分布式连接继续沿用原流程，不自动猜测改写。`fetchSql()`等只生成SQL的调用也沿用原分组规则，不为此适配额外访问数据库。
+自动补充分组主键仅适用于简单小写物理表名、主表字段投影及单个内连接结构。复杂连接、外连接、继承／分区表、其他主键类型和分布式连接沿用原查询规则。`fetchSql()` 等只生成 SQL 的接口也沿用原分组规则，不额外访问数据库。
