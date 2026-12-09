@@ -17,13 +17,15 @@ function suiteUsage()
     echo "  [--class 类名] [--method 方法名] [--case 用例编号] [--backend kingbase|native]\n";
     echo "  --delivery：只执行金仓三种兼容模式的验收用例和子场景。\n";
     echo "  [--timeout 秒数] [--keep-objects]\n";
+    echo "  --auto-isolated-database：按类运行交付用例时，为选中的 MySQL 原样用例新建隔离库。\n";
     echo "  ThinkORM MySQL 原样核心：--isolated-database ksuite_名称 [--create-database]\n";
     echo "  ThinkORM MySQL CacheTest：--offline（不访问数据库）\n";
 }
 
 function suiteOptions(array $arguments)
 {
-    $flags = array('list', 'run', 'help', 'create-database', 'offline', 'keep-objects', 'delivery');
+    $flags = array('list', 'run', 'help', 'create-database', 'offline', 'keep-objects', 'delivery',
+        'auto-isolated-database');
     $values = array('framework', 'mode', 'group', 'class', 'method', 'case', 'backend',
         'isolated-database', 'timeout');
     $options = array();
@@ -433,6 +435,10 @@ function suiteMain(array $argv)
     if (isset($options['offline']) && isset($options['isolated-database'])) {
         throw new InvalidArgumentException('--offline 不接受隔离数据库参数');
     }
+    if (isset($options['auto-isolated-database']) && (!isset($options['run'], $options['delivery'], $options['class'])
+        || isset($options['isolated-database']) || isset($options['create-database']) || isset($options['offline']))) {
+        throw new InvalidArgumentException('--auto-isolated-database 仅用于按类运行交付用例，且不能与手工隔离库参数或 --offline 同用');
+    }
     $root = Bootstrap::root();
     $rows = suiteRows($root, $modes, $frameworks);
     if (isset($options['delivery'])) {
@@ -450,9 +456,15 @@ function suiteMain(array $argv)
         echo '用例方法数：', count($rows), '（仅列清单，未访问数据库）', PHP_EOL;
         return 0;
     }
-    if (isset($options['create-database'])) {
+    if (isset($options['auto-isolated-database']) || isset($options['create-database'])) {
         $official = array_filter($rows, function ($row) { return $row['execution'] === 'phpunit_source'; });
-        if (!$official) throw new InvalidArgumentException('当前筛选不包含需要隔离库的原样核心用例');
+        if (isset($options['auto-isolated-database']) && $options['mode'] === 'mysql' && $official) {
+            $tag = date('Ymd_His') . '_' . substr(hash('sha256', uniqid((string) getmypid(), true)), 0, 12);
+            $options['isolated-database'] = 'ksuite_class_' . $tag;
+            $options['create-database'] = true;
+        } elseif (isset($options['create-database']) && !$official) {
+            throw new InvalidArgumentException('当前筛选不包含需要隔离库的原样核心用例');
+        }
     }
     return suiteRun($root, $rows, $options);
 }
