@@ -1,6 +1,15 @@
 /config/local.json
 /config/private/
 /results/
-/runtime/
+# 仅保留 Composer 和 PHPUnit 的安装目录，不跟踪运行时文件。
+/runtime/*
+!/runtime/installed/
+/runtime/installed/*
+!/runtime/installed/composer/
+!/runtime/installed/phpunit/
+/runtime/installed/composer/*
+/runtime/installed/phpunit/*
+!/runtime/installed/composer/.gitkeep
+!/runtime/installed/phpunit/.gitkeep
 /baselines/
 /.env
