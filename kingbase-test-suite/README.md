@@ -4,7 +4,69 @@
 
 ## 运行环境
 
-本测试工程使用 Linux 和 PHP 8.0 NTS。按[正式分支的安装指南](https://github.com/Leec0nAn/think-orm-kingbase/blob/feat/kingbase/docs/KingbaseES%E8%BF%9E%E6%8E%A5%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97.md)准备匹配的 PDO_KDB 扩展及客户端库，并在所用 PHP 的配置中启用扩展。执行入口还需要 GNU `timeout`。
+本测试工程使用 **Linux x86_64 和 PHP 8.0 NTS**。以下命令用于准备测试所用的 PHP 命令行环境。
+
+### 1. 安装 PHP 命令行环境
+
+安装 PHP 8.0 CLI 及 PHPUnit 所需的 PHP 扩展。如果使用 Debian 或 Ubuntu，且已配置提供 PHP 8.0 的软件源，可执行：
+
+```bash
+sudo apt update
+sudo apt install php8.0-cli php8.0-xml php8.0-mbstring coreutils curl
+```
+
+如软件源不提供该版本，请使用适合测试环境的软件源，或参考 [PHP 的 Linux 安装说明](https://www.php.net/manual/zh/install.unix.php)安装对应版本，不要改用其他 PHP 版本。将 `PHP_BIN` 设置为测试使用的 PHP 命令或可执行文件路径，后续安装和检查使用同一个终端：
+
+```bash
+PHP_BIN=php8.0
+"$PHP_BIN" -v
+"$PHP_BIN" -i | grep '^Thread Safety'
+uname -m
+timeout --version
+```
+
+PHP 主次版本应为 8.0，`Thread Safety` 应为 `disabled`（NTS），CPU 架构应为 `x86_64`。
+
+### 2. 安装 PDO_KDB 扩展和客户端库
+
+从[电科金仓驱动下载中心](https://www.kingbase.com.cn/download.html#drive)获取与目标环境匹配的 PDO_KDB 驱动。交付用例会校验驱动和客户端库的文件指纹，使用 `KingbaseES_V9_X64_Linux_PHP_NTS_8.0.tar`，并确认解压后的文件与下列校验值一致。同名包若校验不符，需向驱动提供方获取匹配构建。
+
+```bash
+tar -xf KingbaseES_V9_X64_Linux_PHP_NTS_8.0.tar
+cd KingbaseES_V9_X64_Linux_PHP_NTS_8.0
+sha256sum -c <<'CHECKSUMS'
+ff3fcc51bb3f28e4ca63a9064b87aa237e5a954e8e8556d5defe3b1b4f55b255  pdo_kdb.so
+0a242ddc4fe55728ddd5966d3d158aa9b1bc5db4d36a9ca651d13177e503a3ff  libkci.so.5
+CHECKSUMS
+```
+
+将校验通过的两个文件放入测试工程的独立运行时，不替换系统 PHP 的扩展或客户端库。回到 `kingbase-test-suite/` 目录执行以下命令，将 `DRIVER_DIR` 换成驱动包解压后的绝对路径：
+
+```bash
+DRIVER_DIR='<驱动包解压后的目录>'
+install -d runtime/installed/php80
+install -m 0644 "$DRIVER_DIR/pdo_kdb.so" "$DRIVER_DIR/libkci.so.5" runtime/installed/php80/
+ldd runtime/installed/php80/pdo_kdb.so
+```
+
+`ldd` 应将 `libkci.so.5` 解析到上面安装的同目录文件，且不应出现 `not found`。如果加载了其他客户端库，或找不到依赖，请先核对选用的 PHP、驱动包和动态库配置。
+
+### 3. 启用扩展并检查
+
+测试分支已提供 `config/php.ini`，不需要新建配置文件，也不需要修改系统的 `php.ini`。默认配置适用于第 1 步的 Debian 或 Ubuntu 软件包。若使用的 PHP 已内置某项扩展（可用 `"$PHP_BIN" -n -m` 核对），在 `config/php.ini` 中对应的 `extension=` 行前加分号。
+
+安装驱动后，`runners/php80` 和 VS Code 测试任务会自动读取 `config/php.ini`，并加载工程 `runtime/installed/php80/` 下的驱动和客户端库。如果使用的 PHP 命令名不是 `php8.0`，在启动 VS Code 或执行测试命令前设置 `KS_TEST_PHP80_BIN` 指向该可执行文件。
+
+在 `kingbase-test-suite/` 目录执行以下命令，确认测试入口使用的 PHP 版本、PDO_KDB 及客户端库。此检查不连接数据库：
+
+```bash
+runners/php80 -v
+runners/php80 --ini
+runners/php80 --ri pdo_kdb
+runners/php80 -r 'require "tests/support/bootstrap.php"; \KingbaseTestSuite\Support\Bootstrap::driverGuard(); echo "驱动及客户端库校验通过\n";'
+```
+
+`--ini` 应显示当前测试工程的 `config/php.ini`。
 
 ## 准备 PHPUnit
 
@@ -17,15 +79,15 @@ curl -fL https://phar.phpunit.de/phpunit-9.6.34.phar \
 
 下载后，执行 `runners/php80 runtime/installed/phpunit/phpunit-9.6.34.phar --version`，确认 PHPUnit 版本。
 
-已有同版本的 PHAR 时，可以用 `KS_PHPUNIT9_PHAR` 指定文件路径。测试默认调用 `php8.0`；如需指定 PHP 的安装路径，设置 `KS_TEST_PHP80_BIN`。仅在需要单独指定 ini 和动态库时，设置 `KS_TEST_RUNTIME_PATH`，其下应包含 `ini/php80/` 与 `installed/php80/`。
+已有同版本的 PHAR 时，可以复制到上述默认位置，无需重新下载。
 
 ## 配置测试工程
 
-在仓库根目录执行 `composer install` 安装依赖。测试直接使用仓库里的源码；如果依赖装在默认的 `vendor/` 下，不需要修改 `config/source-paths.json`。只有将依赖装到其他目录时，才需要设置里面的 `deps`。
+在仓库根目录用 PHP 8.0 执行 `composer install` 安装依赖。如果有多个 PHP 版本，可显式执行 `php8.0 /path/to/composer.phar install`，将 PHAR 路径换成实际路径。测试直接使用仓库里的源码；如果依赖装在默认的 `vendor/` 下，不需要修改 `config/source-paths.json`。只有将依赖装到其他目录时，才需要设置里面的 `deps`。
 
 `config/source-paths.json` 支持绝对路径；相对路径以 `kingbase-test-suite/` 为起点。
 
-按 `config/local.jsonc` 中的行尾注释填写专用测试库的主机、端口、库名、账号和密码。三组连接分别是 `kingbase_mysql`、`kingbase_oracle` 和 `kingbase_sqlserver`；执行全部交付用例前应配齐。直接编辑文件，不需要复制或改名。
+按 `config/local.jsonc` 中的行尾注释填写专用测试库的主机、端口、库名、账号和密码。直接编辑文件，不需要复制或改名。执行全部交付用例前，确认 `kingbase_mysql`、`kingbase_oracle` 和 `kingbase_sqlserver` 对应的三套金仓测试实例已启动，且各自的端口可连接。
 
 仅使用具有创建、读写和清理测试对象权限的专用测试库，勿连接业务数据库。
 
@@ -73,7 +135,7 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --class
 
 ## VS Code
 
-在 VS Code 中打开仓库下的 `kingbase-test-suite/`，选择「终端 → 运行任务」。「金仓测试：运行全部交付用例」执行三种兼容模式；要运行某个测试类，选择「金仓测试：运行指定测试类」，按提示选择模式并填写类名。不需要启动 Web 服务。
+在 VS Code 中打开仓库下的 `kingbase-test-suite/`，确认集成终端中的 `php -v` 可运行，再选择「终端 → 运行任务」。初次配置后，可先用「金仓测试：运行指定测试类」选择模式，运行默认的 `ConnectionLifecycleTest` 检查连接。需要运行其他类时，填写类名，不带 `.php`。「金仓测试：运行全部交付用例」执行三种兼容模式。不需要启动 Web 服务。
 
 ## 文件边界
 

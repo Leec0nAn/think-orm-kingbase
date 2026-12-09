@@ -1,28 +1,35 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 默认使用本机 PHP ini；仅显式指定独立运行时后才沿用旧包装方式。
+# 默认使用随测试工程交付的配置和工程内的驱动。
 branch_php_bin="${KS_TEST_PHP80_BIN:-php8.0}"
 if ! command -v "$branch_php_bin" >/dev/null 2>&1; then
     printf '%s\n' '未找到 PHP 8.0，请设置 KS_TEST_PHP80_BIN。' >&2
     exit 2
 fi
 
-branch_runtime_root="${KS_TEST_RUNTIME_PATH:-}"
-if [[ -n "$branch_runtime_root" ]]; then
-    if [[ ! -d "$branch_runtime_root/ini/php80" || ! -d "$branch_runtime_root/installed/php80" ]]; then
-        printf '%s\n' 'KS_TEST_RUNTIME_PATH 需包含 ini/php80 和 installed/php80。' >&2
-        exit 2
-    fi
-    branch_runtime_root="$(cd -- "$branch_runtime_root" && pwd -P)"
-    export KS_TEST_RUNTIME_PATH="$branch_runtime_root"
-    export PHP_INI_SCAN_DIR="$branch_runtime_root/ini/php80"
-    branch_lib_paths="$branch_runtime_root/installed/php80"
-    if [[ -d "$branch_runtime_root/installed/oci-lib" ]]; then
-        branch_lib_paths="$branch_lib_paths:$branch_runtime_root/installed/oci-lib"
-    fi
-    export LD_LIBRARY_PATH="$branch_lib_paths${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-    exec "$branch_php_bin" -c /dev/null "$@"
+suite_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+branch_runtime_override="${KS_TEST_RUNTIME_PATH:-}"
+branch_runtime_root="${branch_runtime_override:-$suite_root/runtime}"
+branch_lib_paths="$branch_runtime_root/installed/php80"
+if [[ ! -f "$branch_lib_paths/pdo_kdb.so" || ! -f "$branch_lib_paths/libkci.so.5" ]]; then
+    printf '请按 README 将 pdo_kdb.so 和 libkci.so.5 安装到 %s。\n' "$branch_lib_paths" >&2
+    exit 2
 fi
 
-exec "$branch_php_bin" "$@"
+branch_runtime_root="$(cd -- "$branch_runtime_root" && pwd -P)"
+export KS_TEST_RUNTIME_PATH="$branch_runtime_root"
+branch_lib_paths="$branch_runtime_root/installed/php80"
+if [[ -d "$branch_runtime_root/installed/oci-lib" ]]; then
+    branch_lib_paths="$branch_lib_paths:$branch_runtime_root/installed/oci-lib"
+fi
+export LD_LIBRARY_PATH="$branch_lib_paths${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+branch_ini="$suite_root/config/php.ini"
+export PHP_INI_SCAN_DIR=
+# 显式指定外部运行时的旧流程仍可使用其自带配置。
+if [[ -n "$branch_runtime_override" && "$branch_runtime_root" != "$suite_root/runtime" && -d "$branch_runtime_root/ini/php80" ]]; then
+    branch_ini=/dev/null
+    export PHP_INI_SCAN_DIR="$branch_runtime_root/ini/php80"
+fi
+exec "$branch_php_bin" -c "$branch_ini" "$@"

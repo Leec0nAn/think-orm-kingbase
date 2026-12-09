@@ -94,7 +94,7 @@
       "id": "testClass",
       "type": "promptString",
       "description": "输入测试类名，不带 .php（ThinkORM 4 MySQL 原样类请选择新隔离库任务）",
-      "default": "DriverLoadingTest"
+      "default": "ConnectionLifecycleTest"
     },
     {
       "id": "mysqlCoreClass",
