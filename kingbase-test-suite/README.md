@@ -10,19 +10,21 @@
 
 不要向业务数据库执行本工程用例。部分用例会创建、清空和删除测试表；完整执行由下述入口选择隔离测试范围。
 
-在父仓库执行 `composer install` 准备依赖。测试从父仓库读取 `src/` 和 `stubs/`；`config/source-paths.json` 中的 `deps` 默认指向父仓库的 `vendor/`。只有依赖放在别处时才需要修改 `deps`。MySQL 原样核心用例使用本轮独有的 `ksuite_*` 隔离库；三模式批量入口会自动创建该库并保留。
+在仓库根目录执行 `composer install` 安装依赖。测试直接使用仓库里的源码；如果依赖装在默认的 `vendor/` 下，不需要修改 `config/source-paths.json`。只有将依赖装到其他目录时，才需要设置里面的 `deps`。
 
-## 本地配置
+完整运行 MySQL 用例时，测试账号还需具备创建隔离测试库的权限。批量运行任务会自动创建独立的 `ksuite_*` 测试库。
 
-在 `config/local.json` 中填写要运行的模式所对应的测试库：`kingbase_mysql`、`kingbase_oracle`、`kingbase_sqlserver`。配置主机（`hostname`）、端口（`hostport`）、库名（`database`）、账号（`username`）及口令（`password`）。完整执行前应配齐三组专用测试库。
+## 配置测试环境
 
-`source-paths.json` 支持绝对路径；相对路径从 `kingbase-test-suite/` 算起。要避免把本机路径和真实连接参数写入 Git，可在忽略的 `config/private/` 下保存同名文件：私有 `local.json` 替换整份数据库配置，私有 `source-paths.json` 只覆盖其中列出的路径项。
+按 `config/local.jsonc` 中的行尾注释填写专用测试库的主机、端口、库名、账号和密码。三组连接分别是 `kingbase_mysql`、`kingbase_oracle` 和 `kingbase_sqlserver`；执行全部交付用例前应配齐。直接编辑文件，不需要复制或改名。
 
-默认使用本机 PHP 8.0 的 ini 配置。PHP 可执行文件不在默认命令 `php8.0` 时，通过 `KS_TEST_PHP80_BIN` 指定其路径。
+源码和依赖路径在 `config/source-paths.json` 中配置。支持绝对路径；相对路径以 `kingbase-test-suite/` 为起点。
+
+测试默认调用 `php8.0`，并使用该 PHP 的 ini 配置。如需指定其他安装路径，设置 `KS_TEST_PHP80_BIN`。
 
 PHPUnit 默认位置为 `runtime/installed/phpunit/phpunit-9.6.34.phar`；也可用 `KS_PHPUNIT9_PHAR` 指向已安装的 PHAR。
 
-已有独立运行时时，可设置 `KS_TEST_RUNTIME_PATH`。该目录需包含 `ini/php80/` 与 `installed/php80/`，其中保存适用于 PHP 8.0 的 ini、PDO_KDB 和客户端库。只有显式设置此变量，包装脚本才切换到独立 ini 和动态库目录；未设置时继续使用本机配置。
+如需使用单独的 ini 和驱动库目录，设置 `KS_TEST_RUNTIME_PATH`。其下应包含 `ini/php80/` 与 `installed/php80/`，分别存放 ini 和匹配 PHP 8.0 的 PDO_KDB、客户端库。
 
 ## 执行测试
 
@@ -66,10 +68,10 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --class
 
 ## VS Code
 
-打开当前仓库中的 `kingbase-test-suite/` 子目录，从“终端 → 运行任务”选择相应任务。任务与上述命令使用相同入口；不需要启动 Web 服务。远程环境下，先连接测试机再打开该目录。
+在 VS Code 中打开仓库下的 `kingbase-test-suite/`，选择「终端 → 运行任务」。「金仓测试：运行全部交付用例」执行三种兼容模式；要运行某个测试类，选择「金仓测试：运行指定测试类」，按提示选择模式并填写类名。不需要启动 Web 服务。
 
 ## 文件边界
 
 本框架用例位于 `tests/thinkorm4/`；`tests/support/`、`fixtures/` 和清单提供运行辅助。正式源码来自父仓库，框架基础代码及依赖的路径按前文配置。
 
-Git 中的配置文件不填个人路径和真实连接信息。带口令的配置放在 `config/private/`；不要提交本地运行时、测试结果、数据库数据或驱动安装包。
+不要将填写后的数据库连接信息、个人绝对路径、运行时文件、测试结果、数据库数据或驱动安装包提交到 Git。

@@ -15,11 +15,13 @@ class Bootstrap
     public static function root() { return dirname(dirname(__DIR__)); }
     public static function localConfig()
     {
-        $dir = self::root() . '/config';
-        $private = $dir . '/private/local.json';
-        $file = is_file($private) || is_link($private) ? $private : $dir . '/local.json';
+        $file = self::root() . '/config/local.jsonc';
         if (!is_readable($file)) throw new EnvironmentException('Cannot read test database configuration: ' . $file);
-        $config = json_decode(file_get_contents($file), true);
+        // Treat quoted JSON strings as single tokens so comment markers inside a value stay intact.
+        $json = preg_replace_callback('~"(?:[^"\\\\]++|\\\\.)*"|//[^\r\n]*|/\*.*?\*/~s', function ($token) {
+            return $token[0][0] === '/' ? ' ' : $token[0];
+        }, file_get_contents($file));
+        $config = is_string($json) ? json_decode($json, true) : null;
         if (!is_array($config) || !isset($config['targets']) || !is_array($config['targets'])) throw new EnvironmentException('Invalid test database configuration: ' . $file);
         // Blank entries are unconfigured; a checkout must not try to connect using placeholders.
         foreach ($config['targets'] as $key => $target) {
@@ -30,6 +32,11 @@ class Bootstrap
                         unset($config['targets'][$key]);
                         break;
                     }
+                }
+                if (!isset($target['hostport']) || filter_var($target['hostport'], FILTER_VALIDATE_INT, array(
+                    'options' => array('min_range' => 1, 'max_range' => 65535),
+                )) === false) {
+                    unset($config['targets'][$key]);
                 }
             }
         }
@@ -93,9 +100,8 @@ class Bootstrap
             'thinkorm' => dirname(self::root()),
             'deps' => dirname(self::root()) . '/vendor',
         );
-        $dir = self::root() . '/config';
-        foreach (array($dir . '/source-paths.json', $dir . '/private/source-paths.json') as $file) {
-            if (!is_file($file) && !is_link($file)) continue;
+        $file = self::root() . '/config/source-paths.json';
+        if (is_file($file) || is_link($file)) {
             if (!is_readable($file)) throw new EnvironmentException('Cannot read source paths: ' . $file);
             $overrides = json_decode(file_get_contents($file), true);
             if (!is_array($overrides)) throw new EnvironmentException('Invalid source paths: ' . $file);

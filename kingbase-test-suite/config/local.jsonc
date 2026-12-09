@@ -1,0 +1,25 @@
+{
+  "targets": {
+    "kingbase_mysql": { // MySQL 兼容模式
+      "hostname": "", // 数据库主机
+      "hostport": null, // 数据库端口（填数字）
+      "database": "", // 数据库名称
+      "username": "", // 数据库账号
+      "password": "" // 数据库密码
+    },
+    "kingbase_oracle": { // Oracle 兼容模式
+      "hostname": "", // 数据库主机
+      "hostport": null, // 数据库端口（填数字）
+      "database": "", // 数据库名称
+      "username": "", // 数据库账号
+      "password": "" // 数据库密码
+    },
+    "kingbase_sqlserver": { // SQL Server 兼容模式
+      "hostname": "", // 数据库主机
+      "hostport": null, // 数据库端口（填数字）
+      "database": "", // 数据库名称
+      "username": "", // 数据库账号
+      "password": "" // 数据库密码
+    }
+  }
+}
