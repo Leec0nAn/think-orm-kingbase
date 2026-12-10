@@ -25,8 +25,7 @@ trait ProgramFixtures
         $text = $this->mode() === 'oracle' ? 'VARCHAR2(80)' : ($this->mode() === 'sqlserver' ? 'NVARCHAR(80)' : 'VARCHAR(80)');
         $sql = 'CREATE TABLE ' . $ctx->quoteIdentifier($name) . ' ('
             . $ctx->quoteIdentifier('id') . ' INT PRIMARY KEY,' . $ctx->quoteIdentifier('label') . ' ' . $text . ')';
-        $ctx->execute($sql);
-        $ctx->trackObject('TABLE', $name);
+        $ctx->executeTrackedDdl('TABLE', $name, $sql);
         return $name;
     }
 
@@ -44,8 +43,7 @@ trait ProgramFixtures
             $sql = 'CREATE PROCEDURE ' . $q . ($parameters === '' ? '' : ' ' . $parameters)
                 . ' AS BEGIN SET NOCOUNT ' . ($noCount ? 'ON' : 'OFF') . '; ' . $body . ' END;';
         }
-        $ctx->execute($sql);
-        $ctx->trackObject('PROCEDURE', $name);
+        $ctx->executeTrackedDdl('PROCEDURE', $name, $sql);
         return $name;
     }
 
@@ -178,6 +176,36 @@ trait ProgramFixtures
         }
         $procedure = $this->programCreateProcedure('multi_' . $kind, $body, '', $declarations, $noCount);
         return array($procedure,$expected,$table);
+    }
+
+    /** 读回结果组；读取失败时仍由 programReadSets 核对后续操作和限制。 */
+    protected function programCheckMultiFixture($kind, callable $after = null)
+    {
+        list($procedure, $expected, $table) = $this->programMultiFixture($kind);
+        $verifyAfter = $after === null ? null : function () use ($after, $table) {
+            $after($table);
+        };
+        $sets = $this->programReadSets($this->programCall($procedure), $verifyAfter);
+        if ($sets !== null) $this->assertSame($expected, $this->programNonEmptySets($sets));
+        return $sets;
+    }
+
+    /** 仅列各模式的服务端输出见证；PHP 变量回写由框架用例单独选择。 */
+    protected function programOutputFixtureIds($direction)
+    {
+        $ids = array(
+            'out' => array(
+                'mysql' => array('out-integer', 'out-string', 'out-null'),
+                'oracle' => array('out-int-witness', 'out-string-witness', 'out-null-witness'),
+                'sqlserver' => array('out-int-sql', 'out-string-sql', 'out-null-sql'),
+            ),
+            'inout' => array(
+                'mysql' => array('inout-integer', 'inout-string'),
+                'oracle' => array('inout-int-witness', 'inout-string-witness'),
+                'sqlserver' => array('inout-int-sql', 'inout-string-sql'),
+            ),
+        );
+        return $ids[$direction][$this->mode()];
     }
 
     protected function programAssertWritten($table)

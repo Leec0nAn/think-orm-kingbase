@@ -155,6 +155,14 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --class
 
 ## 文件边界
 
-本框架用例位于 `tests/thinkorm4/`；`tests/support/`、`fixtures/` 和清单提供运行辅助。正式源码来自父仓库，框架基础代码及依赖的路径按前文配置。
+本框架用例位于 `tests/thinkorm4/`。五个适配目录仅保留项目适配断言；原框架功能回归位于 `framework-regression/{mysql,oracle,sqlserver,shared}/`；存储程序、结果集与兼容边界位于 `non-requirement/`。混合项目类按测试方法拆分为独立类；方法体与断言未改写。37 个上游来源文件完整迁入 MySQL 回归目录，保持原样。
+
+`--group adapter-points`、`framework-regression`、`non-requirement` 按物理分类筛选；`core`、`core-modes-reference`、`stored-programs` 仍兼容原分组。用例编号和验收范围不变，原类名和方法名仍可作为命令行筛选条件。
+
+自编测试的文件名与类名一致。单模式测试用 `MySql`、`Oracle` 或 `SqlServer` 作前缀，覆盖多种模式的共用测试按功能命名；仅在需要区分适配专项或边界时使用 `Adapter` 或 `Boundary`。查找测试时以 [用例索引](PLAN-INDEX.md) 中的现行名称为准，上游原样测试保留原名。
+
+新增场景时，在对应的测试类中直接定义公开的测试方法。多个模式重复的建表、清理登记和核对步骤可放进 `tests/support/` 的抽象基类或辅助类；不同模式的 SQL、所测框架接口和预期结果保留在对应测试中。辅助代码不登记为用例。
+
+`tests/support/`、`fixtures/` 和清单提供运行辅助。正式源码来自父仓库，框架基础代码及依赖的路径按前文配置。
 
 不要将填写后的数据库连接信息、个人绝对路径、运行时文件、测试结果、数据库数据或驱动安装包提交到 Git。

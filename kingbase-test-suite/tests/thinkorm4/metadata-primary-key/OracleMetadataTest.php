@@ -1,17 +1,18 @@
 <?php
 namespace KingbaseTestSuite\ThinkORM4\AdapterPoints;
 
+use KingbaseTestSuite\Support\thinkorm4\fixtures\MetadataFixtures;
+
 /**
  * ThinkORM 4独立适配点测试：本类固定框架，模式与数据库目标由运行参数指定。
  */
 class OracleMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
 {
+    use MetadataFixtures;
+
     protected function fixture($suffix)
     {
-        $context = $this->context();
-        $table = $context->uniqueName($suffix);
-        $context->execute('CREATE TABLE ' . $context->quoteIdentifier($table) . ' ("id" NUMBER(10) PRIMARY KEY, "name" VARCHAR2(40) NULL)');
-        $context->trackObject('TABLE', $table);
+        [$table] = $this->createMetadataTable($suffix, '"id" NUMBER(10) PRIMARY KEY, "name" VARCHAR2(40) NULL');
         return $table;
     }
 
@@ -41,11 +42,8 @@ class OracleMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         }
 
         $context = $this->context();
-        $table = $context->uniqueName('explicit_defaults');
-        $quoted = $context->quoteIdentifier($table);
-        $context->execute('CREATE TABLE ' . $quoted
-            . ' ("id" NUMBER(10) PRIMARY KEY, "numv" NUMBER(10) DEFAULT 17, "textv" VARCHAR2(40) DEFAULT \'ready\')');
-        $context->trackObject('TABLE', $table);
+        [$table, $quoted] = $this->createMetadataTable('explicit_defaults',
+            '"id" NUMBER(10) PRIMARY KEY, "numv" NUMBER(10) DEFAULT 17, "textv" VARCHAR2(40) DEFAULT \'ready\'');
         $fields = array_change_key_case($context->connection()->getFields($table), CASE_LOWER);
         $catalog = $context->observe(
             'SELECT column_name, column_default FROM information_schema.columns'

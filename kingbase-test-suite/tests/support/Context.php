@@ -89,10 +89,16 @@ class Context
         if ($this->modeName === 'oracle') return 'oci:dbname=//' . $cfg['hostname'] . ':' . $cfg['hostport'] . '/' . $cfg['database'] . ';charset=AL32UTF8';
         return 'sqlsrv:Server=' . $cfg['hostname'] . ',' . $cfg['hostport'] . ';Database=' . $cfg['database'] . ';TrustServerCertificate=1;LoginTimeout=5';
     }
+    private function expectedPdoDriver()
+    {
+        if ($this->backendName === 'kingbase') return 'kdb';
+        $drivers = array('mysql' => 'mysql', 'oracle' => 'oci', 'sqlserver' => 'sqlsrv');
+        return $drivers[$this->modeName];
+    }
     private function connectFramework()
     {
         if ($this->api) return;
-        $required=$this->backendName==='kingbase'?'kdb':array('mysql'=>'mysql','oracle'=>'oci','sqlserver'=>'sqlsrv')[$this->modeName];
+        $required=$this->expectedPdoDriver();
         if (!in_array($required,PDO::getAvailableDrivers(),true)) throw new EnvironmentException('Required PDO_'.$required.' is missing from this PHP runtime');
         Bootstrap::loadFramework($this->frameworkName);
         if ($this->frameworkName === 'thinkphp3.2.5') {
@@ -119,7 +125,7 @@ class Context
         $this->connectFramework();
         if (!$this->pdo) {
             $this->pdo = $this->driverObject->connect();
-            $expected = $this->backendName==='kingbase' ? 'kdb' : array('mysql'=>'mysql','oracle'=>'oci','sqlserver'=>'sqlsrv')[$this->modeName];
+            $expected = $this->expectedPdoDriver();
             if ($this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME)!==$expected) throw new \RuntimeException('Unexpected actual PDO driver');
             $oracleCase=getenv('KS_TEST_ORACLE_PDO_CASE');
             if ($this->frameworkName==='thinkorm4' && $this->modeName==='oracle' && $oracleCase!==false && $oracleCase!=='') {
@@ -148,23 +154,28 @@ class Context
     }
     public function execute($sql, $bind = array())
     {
-        $api=$this->connection(); $this->rawPDO(); Bootstrap::log('EXECUTE',array('sql'=>$sql,'bindings'=>$bind));
-        if ($this->frameworkName==='thinkphp3.2.5') {
-            if ($bind) throw new NotApplicableException('ThinkPHP 3.2.5 raw execute() has no binding-array argument');
-            $api=clone $api; $result=$api->execute($sql);
-        } else $result=$api->execute($sql,$bind);
-        Bootstrap::log('EXECUTE_RETURN',$result);
-        $this->releaseStatement();
-        return $result;
+        return $this->runFrameworkSql('execute', $sql, $bind);
     }
     public function query($sql, $bind = array())
     {
-        $api=$this->connection(); $this->rawPDO(); Bootstrap::log('QUERY',array('sql'=>$sql,'bindings'=>$bind));
+        return $this->runFrameworkSql('query', $sql, $bind);
+    }
+    private function runFrameworkSql($operation, $sql, $bind)
+    {
+        $api = $this->connection();
+        $this->rawPDO();
+        $event = strtoupper($operation);
+        Bootstrap::log($event, array('sql' => $sql, 'bindings' => $bind));
         if ($this->frameworkName==='thinkphp3.2.5') {
-            if ($bind) throw new NotApplicableException('ThinkPHP 3.2.5 raw query() has no binding-array argument');
-            $api=clone $api; $result=$api->query($sql);
-        } else $result=$api->query($sql,$bind,true);
-        Bootstrap::log('QUERY_RETURN',$result);
+            if ($bind) throw new NotApplicableException('ThinkPHP 3.2.5 raw ' . $operation . '() has no binding-array argument');
+            $api = clone $api;
+            $result = $api->$operation($sql);
+        } elseif ($operation === 'query') {
+            $result = $api->query($sql, $bind, true);
+        } else {
+            $result = $api->execute($sql, $bind);
+        }
+        Bootstrap::log($event . '_RETURN', $result);
         $this->releaseStatement();
         return $result;
     }
@@ -244,6 +255,18 @@ class Context
         if (stripos($last,'ks')!==0 && !preg_match('/^RP[A-F0-9]{10}/iD',$last)) throw new \InvalidArgumentException('Only uniquely named suite objects may be tracked');
         $this->quoteIdentifier($name);
         $this->objects[]=array(strtoupper($kind),$name);
+    }
+    public function executeTrackedDdl($kind, $name, $sql)
+    {
+        $result = $this->execute($sql);
+        $this->trackObject($kind, $name);
+        return $result;
+    }
+    public function execTrackedDdlOnObserver($kind, $name, $sql)
+    {
+        $result = $this->observerPDO()->exec($sql);
+        $this->trackObject($kind, $name);
+        return $result;
     }
     public function setSession($name,$value)
     {

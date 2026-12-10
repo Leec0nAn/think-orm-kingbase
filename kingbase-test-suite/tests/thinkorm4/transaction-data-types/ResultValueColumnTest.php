@@ -35,7 +35,7 @@ class ResultValueColumnTest extends ThinkORM4TestCase
         return $table;
     }
 
-    public function testMysqlValueReturnTypes(): void
+    public function testMySqlValueReturnTypes(): void
     {
         $context = $this->context();
         $table = $this->mysqlFixture();
@@ -51,7 +51,7 @@ class ResultValueColumnTest extends ThinkORM4TestCase
         $this->assertSame("A\x00B", $value(3, 'payload'));
     }
 
-    public function testMysqlColumnReturnTypes(): void
+    public function testMySqlColumnReturnTypes(): void
     {
         $context = $this->context();
         $table = $this->mysqlFixture();
@@ -67,7 +67,7 @@ class ResultValueColumnTest extends ThinkORM4TestCase
         $this->assertSame([], $query()->where('id', 99)->column('score'));
     }
 
-    public function testSqlsrvValueReturnTypes(): void
+    public function testSqlServerValueReturnTypes(): void
     {
         $context = $this->context();
         $table = $this->sqlsrvFixture();
@@ -81,7 +81,7 @@ class ResultValueColumnTest extends ThinkORM4TestCase
         $this->assertSame('missing', $value(99, 'stored_text'));
     }
 
-    public function testSqlsrvColumnReturnTypes(): void
+    public function testSqlServerColumnReturnTypes(): void
     {
         $context = $this->context();
         $table = $this->sqlsrvFixture();

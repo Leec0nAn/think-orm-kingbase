@@ -80,8 +80,12 @@ abstract class IntegrationTestCase
     }
     public function context()
     {
-        if (!$this->testContext) $this->testContext=new Context($this->frameworkName,$this->modeName,$this->backendName,array(),$this->keep);
+        if (!$this->testContext) $this->testContext=$this->newFixtureContext();
         return $this->testContext;
+    }
+    private function newFixtureContext()
+    {
+        return new Context($this->frameworkName, $this->modeName, $this->backendName, array(), $this->keep);
     }
     public function log($tag,$value) { Bootstrap::log($tag,$value); }
     public function notApplicable($reason) { throw new NotApplicableException($reason); }
@@ -163,7 +167,7 @@ abstract class IntegrationTestCase
         foreach ($ids as $id) {
             if (!$this->acceptsRoutineFixture($set,$id)) continue;
             // Provider rows are isolated even when an earlier row fails.
-            $this->testContext=new Context($this->frameworkName,$this->modeName,$this->backendName,array(),$this->keep);
+            $this->testContext=$this->newFixtureContext();
             $environment=null;
             try { $this->runRoutineCase($set,$id); }
             catch (NotApplicableException $e) { $this->log('SUBCASE_NOT_APPLICABLE',array('id'=>$id,'reason'=>$e->getMessage())); }
@@ -223,8 +227,7 @@ abstract class IntegrationTestCase
                 // Factory-generated names are unique; never replace an existing object.
                 $exists=$this->fixtureObjectExists($c,$object);
                 $this->assertFalse($exists,'Unique routine fixture collides with existing object');
-                $c->execute($setup['sql']);
-                $c->trackObject($object['kind'],$name);
+                $c->executeTrackedDdl($object['kind'], $name, $setup['sql']);
                 $this->assertTrue($this->fixtureObjectExists($c,$object),'DDL must create the requested object');
             } else {
                 $this->log('FIXTURE_SEED_SQL',$setup['sql']);

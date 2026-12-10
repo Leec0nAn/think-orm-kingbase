@@ -2,6 +2,7 @@
 namespace KingbaseTestSuite\ThinkORM4\AdapterPoints;
 
 use KingbaseTestSuite\Support\PostgresqlModeTarget;
+use KingbaseTestSuite\Support\thinkorm4\fixtures\ConnectionModeFixtures;
 use KingbaseTestSuite\Support\ThinkORM4TestCase;
 use PDO;
 use think\DbManager;
@@ -9,6 +10,8 @@ use think\DbManager;
 /** 通过 ThinkORM 数据库管理器验证金仓统一连接器的模式配置优先级。 */
 final class ModeConfigurationPriorityTest extends ThinkORM4TestCase
 {
+    use ConnectionModeFixtures;
+
     public function testCanonicalModeOverridesAlias()
     {
         $this->requireKingbase();
@@ -78,7 +81,7 @@ final class ModeConfigurationPriorityTest extends ThinkORM4TestCase
 
     private function differentMode()
     {
-        return $this->mode() === 'mysql' ? 'oracle' : 'mysql';
+        return $this->alternateConfiguredMode($this->mode());
     }
 
     private function requireKingbase()

@@ -1,8 +1,8 @@
 {
   "source_commit": "d13ab1b282fe5a8c9d09c676193bed5891f7d1bd",
   "source_root": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream",
-  "destination_root": "tests/thinkorm4",
-  "policy": "New independent copies; original namespaces, class names, methods and assertions preserved. No database tests executed.",
+  "destination_root": "tests/thinkorm4/framework-regression/mysql",
+  "policy": "Original upstream files remain byte-identical in framework-regression/mysql; no adaptation assertions were extracted from or added to them. Project-specific adapter tests are separate runnable classes.",
   "test_files": 37,
   "test_methods": 312,
   "runtime_conditions": {
@@ -15,7 +15,7 @@
   "files": [
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/CacheTest.php",
-      "destination": "tests/thinkorm4/auxiliary/CacheTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/CacheTest.php",
       "class": "tests\\orm\\CacheTest",
       "methods": [
         "testCacheItemBasicOperations",
@@ -41,7 +41,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php",
-      "destination": "tests/thinkorm4/connection-session/ConnectionTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ConnectionTest.php",
       "class": "tests\\orm\\ConnectionTest",
       "methods": [
         "testConnectionCreation",
@@ -74,7 +74,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php",
-      "destination": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/DatabaseConnectorsTest.php",
       "class": "tests\\orm\\DatabaseConnectorsTest",
       "methods": [
         "testMysqlConnector",
@@ -97,7 +97,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbJsonFieldsTest.php",
-      "destination": "tests/thinkorm4/transaction-data-types/DbJsonFieldsTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/DbJsonFieldsTest.php",
       "class": "tests\\orm\\DbJsonFieldsTest",
       "methods": [
         "testJsonFieldMemberNotExists",
@@ -110,7 +110,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php",
-      "destination": "tests/thinkorm4/connection-session/DbManagerTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/DbManagerTest.php",
       "class": "tests\\orm\\DbManagerTest",
       "methods": [
         "testConstructor",
@@ -140,7 +140,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/DbTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/DbTest.php",
       "class": "tests\\orm\\DbTest",
       "methods": [
         "testColumn",
@@ -154,7 +154,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbTransactionTest.php",
-      "destination": "tests/thinkorm4/transaction-data-types/DbTransactionTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/DbTransactionTest.php",
       "class": "tests\\orm\\DbTransactionTest",
       "methods": [
         "testTransaction",
@@ -167,7 +167,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/EntityTest.php",
-      "destination": "tests/thinkorm4/auxiliary/EntityTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/EntityTest.php",
       "class": "tests\\orm\\EntityTest",
       "methods": [
         "testEntityConstruct",
@@ -188,7 +188,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/LazyCollectionModelTest.php",
-      "destination": "tests/thinkorm4/auxiliary/LazyCollectionModelTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/LazyCollectionModelTest.php",
       "class": "tests\\orm\\LazyCollectionModelTest",
       "methods": [
         "testHidden",
@@ -204,7 +204,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/LazyCollectionTest.php",
-      "destination": "tests/thinkorm4/auxiliary/LazyCollectionTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/LazyCollectionTest.php",
       "class": "tests\\orm\\LazyCollectionTest",
       "methods": [
         "testCreateFromGenerator",
@@ -252,7 +252,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/LazyQueryTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/LazyQueryTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/LazyQueryTest.php",
       "class": "tests\\orm\\LazyQueryTest",
       "methods": [
         "testLazyReturnsLazyCollection",
@@ -267,7 +267,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelAccessorTest.php",
-      "destination": "tests/thinkorm4/transaction-data-types/ModelAccessorTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelAccessorTest.php",
       "class": "tests\\orm\\ModelAccessorTest",
       "methods": [
         "testBasicAccessor",
@@ -283,7 +283,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelAutoFieldTest.php",
-      "destination": "tests/thinkorm4/transaction-data-types/ModelAutoFieldTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelAutoFieldTest.php",
       "class": "tests\\orm\\ModelAutoFieldTest",
       "methods": [
         "testAutoField"
@@ -293,7 +293,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelEventTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelEventTest.php",
       "class": "tests\\orm\\ModelEventTest",
       "methods": [
         "testInsertEvents",
@@ -306,7 +306,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelFieldMappingTest.php",
-      "destination": "tests/thinkorm4/transaction-data-types/ModelFieldMappingTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelFieldMappingTest.php",
       "class": "tests\\orm\\ModelFieldMappingTest",
       "methods": [
         "testBasicFieldMapping"
@@ -316,7 +316,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelFieldTypeTest.php",
-      "destination": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelFieldTypeTest.php",
       "class": "tests\\orm\\ModelFieldTypeTest",
       "methods": [
         "testFieldTypeSelect",
@@ -329,7 +329,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelFieldTypeTransformTest.php",
-      "destination": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTransformTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelFieldTypeTransformTest.php",
       "class": "tests\\orm\\ModelFieldTypeTransformTest",
       "methods": [
         "testFieldTypeTransform"
@@ -339,7 +339,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelHasManyThroughTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelHasManyThroughTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelHasManyThroughTest.php",
       "class": "tests\\orm\\ModelHasManyThroughTest",
       "methods": [
         "testHasManyThrough",
@@ -350,7 +350,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelHasOneThroughTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelHasOneThroughTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelHasOneThroughTest.php",
       "class": "tests\\orm\\ModelHasOneThroughTest",
       "methods": [
         "testHasOneThrough"
@@ -360,7 +360,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelJsonFieldTest.php",
-      "destination": "tests/thinkorm4/transaction-data-types/ModelJsonFieldTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelJsonFieldTest.php",
       "class": "tests\\orm\\ModelJsonFieldTest",
       "methods": [
         "testJsonField",
@@ -371,7 +371,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelManyToManyTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelManyToManyTest.php",
       "class": "tests\\orm\\ModelManyToManyTest",
       "methods": [
         "testManyToManySync",
@@ -384,7 +384,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelMorphTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelMorphTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelMorphTest.php",
       "class": "tests\\orm\\ModelMorphTest",
       "methods": [
         "testMorphOne",
@@ -396,7 +396,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelOneToManyTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelOneToManyTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelOneToManyTest.php",
       "class": "tests\\orm\\ModelOneToManyTest",
       "methods": [
         "testHasManyRelation",
@@ -408,7 +408,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelOneToOneTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelOneToOneTest.php",
       "class": "tests\\orm\\ModelOneToOneTest",
       "methods": [
         "testBindAttr",
@@ -425,7 +425,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelRelationSoftDeleteTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelRelationSoftDeleteTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelRelationSoftDeleteTest.php",
       "class": "tests\\orm\\ModelRelationSoftDeleteTest",
       "methods": [
         "testHasOneWithSoftDelete",
@@ -439,7 +439,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelSelfRelationTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelSelfRelationTest.php",
       "class": "tests\\orm\\ModelSelfRelationTest",
       "methods": [
         "testHasChildren",
@@ -455,7 +455,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelSoftDeleteTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelSoftDeleteTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelSoftDeleteTest.php",
       "class": "tests\\orm\\ModelSoftDeleteTest",
       "methods": [
         "testBasicSoftDelete",
@@ -469,7 +469,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelTest.php",
       "class": "tests\\orm\\ModelTest",
       "methods": [
         "testCreate",
@@ -497,7 +497,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelViewTest.php",
-      "destination": "tests/thinkorm4/auxiliary/ModelViewTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelViewTest.php",
       "class": "tests\\orm\\ModelViewTest",
       "methods": [
         "testViewModelBasic",
@@ -512,7 +512,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelVirtualTest.php",
-      "destination": "tests/thinkorm4/auxiliary/ModelVirtualTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/ModelVirtualTest.php",
       "class": "tests\\orm\\ModelVirtualTest",
       "methods": [
         "testVirtualModelBasic",
@@ -524,7 +524,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/PaginatorTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/PaginatorTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/PaginatorTest.php",
       "class": "tests\\orm\\PaginatorTest",
       "methods": [
         "testBasicPagination",
@@ -551,7 +551,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/QueryBuilderAdvancedTest.php",
       "class": "tests\\orm\\QueryBuilderAdvancedTest",
       "methods": [
         "testSimpleJoin",
@@ -578,7 +578,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/StreamAdvancedTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/StreamAdvancedTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/StreamAdvancedTest.php",
       "class": "tests\\orm\\StreamAdvancedTest",
       "methods": [
         "testStreamWithOrder",
@@ -592,7 +592,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/StreamMemoryTest.php",
-      "destination": "tests/thinkorm4/auxiliary/StreamMemoryTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/StreamMemoryTest.php",
       "class": "tests\\orm\\StreamMemoryTest",
       "methods": [
         "testMemoryUsagePatterns",
@@ -603,7 +603,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/StreamModelTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/StreamModelTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/StreamModelTest.php",
       "class": "tests\\orm\\StreamModelTest",
       "methods": [
         "testModelStream",
@@ -627,7 +627,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/StreamQueryTest.php",
-      "destination": "tests/thinkorm4/sql-generation-execution/StreamQueryTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/StreamQueryTest.php",
       "class": "tests\\orm\\StreamQueryTest",
       "methods": [
         "testBasicCursor",
@@ -641,7 +641,7 @@
     },
     {
       "source": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/TimeFieldTest.php",
-      "destination": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
+      "destination": "tests/thinkorm4/framework-regression/mysql/TimeFieldTest.php",
       "class": "tests\\orm\\TimeFieldTest",
       "methods": [
         "testAutoTimestamp",

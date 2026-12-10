@@ -1,11 +1,15 @@
 <?php
 namespace KingbaseTestSuite\ThinkORM4\AdapterPoints;
 
+use KingbaseTestSuite\Support\thinkorm4\fixtures\ConnectionModeFixtures;
+
 /**
  * ThinkORM 4独立适配点测试：本类固定框架，模式与数据库目标由运行参数指定。
  */
 class ModeDetectionTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
 {
+    use ConnectionModeFixtures;
+
     protected function requireKingbase()
     {
         if ($this->context()->backend() !== 'kingbase') {
@@ -65,7 +69,7 @@ class ModeDetectionTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
     {
         if (!$this->requireKingbase()) return;
         $context = $this->context();
-        $wrong = $context->mode() === 'mysql' ? 'oracle' : 'mysql';
+        $wrong = $this->alternateConfiguredMode($context->mode());
         $overrides = $this->overrides($wrong);
         $this->assertThrows('UnexpectedValueException', function () use ($context, $overrides) {
             $probe = $context->newContext($overrides);

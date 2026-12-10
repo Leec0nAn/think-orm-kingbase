@@ -1,0 +1,40 @@
+<?php
+namespace KingbaseTestSuite\ThinkORM4\StoredPrograms;
+
+require_once dirname(dirname(__DIR__)) . '/support/ProgramFixtures.php';
+
+/** ThinkORM 4的独立测试类；仅复用SQL准备辅助，不继承共享测试方法。 */
+class ProcedureParameterTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
+{
+    use \KingbaseTestSuite\StoredPrograms\ProgramFixtures;
+
+    public function testProcedureOutParameter()
+    {
+        $selected = $this->programOutputFixtureIds('out');
+        $phpIds = array('mysql'=>array('out-bind-integer'), 'oracle'=>array('out-int-php','out-string-php','out-null-php'),
+            'sqlserver'=>array('out-int-php','out-string-php','out-null-php'));
+        $selected = array_merge($selected, $phpIds[$this->mode()]);
+        $this->runRoutineCases('basics', $selected);
+    }
+
+    public function testProcedureInOutParameter()
+    {
+        $selected = $this->programOutputFixtureIds('inout');
+        $phpIds = array('mysql'=>array('inout-bind-integer'), 'oracle'=>array('inout-int-php','inout-string-php'),
+            'sqlserver'=>array('inout-int-php','inout-string-php'));
+        $selected = array_merge($selected, $phpIds[$this->mode()]);
+        $this->runRoutineCases('basics', $selected);
+    }
+
+    public function testSqlServerOutputValueStored(): void
+    {
+        $this->programRequireMode('sqlserver');
+        $this->runRoutineCase('basics', 'out-int-witness');
+    }
+
+    public function testSqlServerInOutValueStored(): void
+    {
+        $this->programRequireMode('sqlserver');
+        $this->runRoutineCase('basics', 'inout-int-witness');
+    }
+}

@@ -13,7 +13,7 @@ function suiteUsage()
 {
     echo "用法：php runners/run_phpunit.php (--list|--run)\n";
     echo "  --framework thinkphp3.2.5|thinkorm4 --mode mysql|oracle|sqlserver\n";
-    echo "  [--group all|core|supplemental|adapter-points|framework-regression|stored-programs|core-modes-reference]\n";
+    echo "  [--group all|core|supplemental|adapter-points|framework-regression|stored-programs|non-requirement|core-modes-reference]\n";
     echo "  [--class 类名] [--method 方法名] [--case 用例编号] [--backend kingbase|native]\n";
     echo "  --delivery：只执行金仓三种兼容模式的验收用例和子场景。\n";
     echo "  [--timeout 秒数] [--keep-objects]\n";
@@ -96,14 +96,25 @@ function suiteMatches(array $row, array $options, array $modes)
         && (!isset($row['replaces_official']) || ($options['case'] !== $row['replaces_official']
             && $options['case'] . '@' . $row['framework'] !== $row['replaces_official']))) return false;
     if (isset($options['class']) && $options['class'] !== pathinfo($row['file'], PATHINFO_FILENAME)
-        && ltrim($options['class'], '\\') !== $row['klass']) return false;
-    if (isset($options['method']) && $options['method'] !== $row['method']) return false;
+        && ltrim($options['class'], '\\') !== $row['klass']
+        && (!isset($row['legacy_class']) || ltrim($options['class'], '\\') !== $row['legacy_class'])
+        && (!isset($row['legacy_file']) || $options['class'] !== pathinfo($row['legacy_file'], PATHINFO_FILENAME))) {
+        $previousClass = isset($row['previous_class']) ? $row['previous_class'] : '';
+        $previousName = substr(strrchr('\\' . $previousClass, '\\'), 1);
+        if (ltrim($options['class'], '\\') !== $previousClass && $options['class'] !== $previousName) return false;
+    }
+    if (isset($options['method']) && $options['method'] !== $row['method']
+        && (!isset($row['previous_method']) || $options['method'] !== $row['previous_method'])) return false;
     if (isset($options['offline']) && ($row['execution'] !== 'phpunit_source'
         || basename($row['file']) !== 'CacheTest.php')) return false;
     switch ($options['group']) {
         case 'all': return true;
         case 'core': return $row['kind'] === 'core';
         case 'supplemental': return $row['kind'] !== 'core';
+        case 'adapter-points':
+        case 'framework-regression':
+        case 'non-requirement':
+            return $options['group'] === (isset($row['package_group']) ? $row['package_group'] : $row['group']);
         default: return $options['group'] === $row['group'];
     }
 }
@@ -403,7 +414,7 @@ function suiteMain(array $argv)
     $modes = array('mysql' => 'MySQL', 'oracle' => 'Oracle', 'sqlserver' => 'SQL Server', 'pg' => 'PostgreSQL');
     $frameworks = array('thinkphp3.2.5' => 'ThinkPHP 3.2.5', 'thinkorm4' => 'ThinkORM 4');
     foreach (array('framework' => array_keys($frameworks), 'mode' => array_keys($modes),
-        'group' => array('all', 'core', 'supplemental', 'adapter-points', 'framework-regression', 'stored-programs', 'core-modes-reference'),
+        'group' => array('all', 'core', 'supplemental', 'adapter-points', 'framework-regression', 'stored-programs', 'non-requirement', 'core-modes-reference'),
         'backend' => array('kingbase', 'native')) as $key => $valid) {
         if (isset($options[$key]) && !in_array($options[$key], $valid, true)) {
             throw new InvalidArgumentException('无效参数值：--' . $key);

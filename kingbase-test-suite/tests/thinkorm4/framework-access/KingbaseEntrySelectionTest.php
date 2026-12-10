@@ -1,6 +1,7 @@
 <?php
 namespace KingbaseTestSuite\ThinkORM4\AdapterPoints;
 
+use KingbaseTestSuite\Support\thinkorm4\fixtures\ConnectionModeFixtures;
 use KingbaseTestSuite\Support\ThinkORM4TestCase;
 use PDO;
 use think\db\builder;
@@ -8,17 +9,14 @@ use think\db\connector;
 
 class KingbaseEntrySelectionTest extends ThinkORM4TestCase
 {
+    use ConnectionModeFixtures;
+
     public function testResolvesModeSpecificComponent(): void
     {
         if ($this->backend() !== 'kingbase') {
             $this->notApplicable('本用例验证 KingbaseES 连接器与构建器装载。');
         }
 
-        $connectors = [
-            'mysql' => connector\KingbaseMysql::class,
-            'oracle' => connector\KingbaseOracle::class,
-            'sqlserver' => connector\KingbaseSqlsrv::class,
-        ];
         $builders = [
             'mysql' => builder\KingbaseMysql::class,
             'oracle' => builder\KingbaseOracle::class,
@@ -33,7 +31,7 @@ class KingbaseEntrySelectionTest extends ThinkORM4TestCase
                 $this->assertSame(connector\Kingbase::class, get_class($entry));
                 $this->assertSame($this->mode(), $entry->getKingbaseMode());
                 $resolved = $entry->getResolvedConnector();
-                $this->assertSame($connectors[$this->mode()], get_class($resolved));
+                $this->assertSame($this->expectedKingbaseConnector($this->mode()), get_class($resolved));
                 $this->assertSame($builders[$this->mode()], get_class($resolved->getBuilder()));
                 $this->assertSame('kdb', $entry->connect()->getAttribute(PDO::ATTR_DRIVER_NAME));
                 $rows = $context->query("SELECT current_setting('database_mode', true)");

@@ -7,7 +7,7 @@ use KingbaseTestSuite\Support\ThinkORM4TestCase;
 
 class CursorResultTypeTest extends ThinkORM4TestCase
 {
-    public function testMysqlCursorPreservesBinaryAndFloatTypes(): void
+    public function testMySqlCursorPreservesBinaryAndFloatTypes(): void
     {
         $context = $this->context();
         $table = $context->uniqueName('cursor_types');
@@ -29,7 +29,7 @@ class CursorResultTypeTest extends ThinkORM4TestCase
             '游标直接返回 PHP 浮点数和完整的 BLOB 字节，NULL 保持为空。');
     }
 
-    public function testSqlsrvCursorReturnsIntegerStrings(): void
+    public function testSqlServerCursorReturnsIntegerStrings(): void
     {
         $context = $this->context();
         $table = $context->uniqueName('cursor_types');

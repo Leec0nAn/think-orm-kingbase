@@ -3,15 +3,16 @@ declare(strict_types=1);
 
 namespace KingbaseTestSuite\ThinkORM4\AdapterPoints;
 
+use KingbaseTestSuite\Support\thinkorm4\fixtures\OraclePreparedBatchFixture;
 use KingbaseTestSuite\Support\ThinkORM4TestCase;
 use PDO;
-use PDOStatement;
-use ReflectionProperty;
 use think\db\Raw;
 
 /** 验证 Oracle 多行 VALUES 中的 BLOB 参数和实际落库字节。 */
 class OracleBlobBatchWriteTest extends ThinkORM4TestCase
 {
+    use OraclePreparedBatchFixture;
+
     public function testInsertAllBindsBlobBytes(): void
     {
         $this->verifyBatch(false);
@@ -31,8 +32,7 @@ class OracleBlobBatchWriteTest extends ThinkORM4TestCase
         $context = $this->context();
         $table = $context->uniqueName('blob_batch');
         $name = $context->quoteIdentifier($table);
-        $context->execute('CREATE TABLE ' . $name . ' ("id" NUMBER(10) PRIMARY KEY, "payload" BLOB NOT NULL)');
-        $context->trackObject('TABLE', $table);
+        $context->executeTrackedDdl('TABLE', $table, 'CREATE TABLE ' . $name . ' ("id" NUMBER(10) PRIMARY KEY, "payload" BLOB NOT NULL)');
         $samples = [1 => "A\x00B", 2 => "\x00CD\x00"];
         $rows = [];
         foreach ($samples as $id => $bytes) {
@@ -60,27 +60,9 @@ class OracleBlobBatchWriteTest extends ThinkORM4TestCase
 
     private function assertPreparedBatch(array $samples): void
     {
-        $driver = $this->context()->driver();
-        $statementProperty = new ReflectionProperty($driver, 'PDOStatement');
-        $statementProperty->setAccessible(true);
-        $statement = $statementProperty->getValue($driver);
-        $this->assertTrue($statement instanceof PDOStatement);
-        $sql = $statement->queryString;
-
-        $bindProperty = new ReflectionProperty($driver, 'bind');
-        $bindProperty->setAccessible(true);
-        $bindings = $bindProperty->getValue($driver);
-        $placeholder = ':([A-Za-z_][A-Za-z0-9_]*)';
-        $row = '\(\s*' . $placeholder . '\s*,\s*' . $placeholder . '\s*\)';
+        [$sql, $bindings] = $this->readPreparedBatch();
         $this->log('ORACLE_BLOB_BATCH_SQL', $sql);
-        $this->assertSame(0, preg_match('/\bSELECT\b|\bUNION\s+ALL\b/i', $sql));
-        $this->assertSame(1, preg_match('/\A\s*INSERT\s+INTO\s+.+?\bVALUES\s*'
-            . $row . '\s*,\s*' . $row . '\s*\z/is', $sql, $matches));
-
-        $keys = array_slice($matches, 1);
-        $this->assertCount(4, array_unique($keys));
-        $this->assertCount(4, $bindings);
-        $this->assertSame([], array_diff($keys, array_keys($bindings)));
+        $keys = $this->assertTwoRowValuesBindings($sql, $bindings);
         $this->assertSame(PDO::PARAM_LOB, $bindings[$keys[1]][1]);
         $this->assertSame(PDO::PARAM_LOB, $bindings[$keys[3]][1]);
         $this->log('ORACLE_BLOB_BATCH_BINDINGS', [
