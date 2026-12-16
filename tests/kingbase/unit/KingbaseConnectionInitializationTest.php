@@ -1,0 +1,144 @@
+<?php
+
+declare(strict_types=1);
+
+namespace tests\kingbase\unit;
+
+use InvalidArgumentException;
+use PDO;
+use PDOException;
+use PDOStatement;
+use PHPUnit\Framework\TestCase;
+use think\db\connector\KingbaseOracle;
+use think\DbManager;
+use UnexpectedValueException;
+
+class KingbaseConnectionInitializationTest extends TestCase
+{
+    public function testModeMismatchClearsOnlyFailedConnectionAndAllowsRetry(): void
+    {
+        $existing = $this->session('oracle');
+        $invalid = $this->session('mysql');
+        $replacement = $this->session('oracle');
+        $connector = $this->connector($existing, $invalid, $replacement);
+        $manager = new DbManager();
+        $manager->event('after_connect', static function (PDO $pdo) use ($connector, $invalid, $existing): void {
+            if ($pdo === $invalid) {
+                $connector->pointToLinks($invalid, $existing);
+            }
+        });
+        $connector->setDb($manager);
+
+        self::assertSame($existing, $connector->connect(['dsn' => 'kdb:dbname=existing'], 1));
+        try {
+            $connector->connect(['dsn' => 'kdb:dbname=wrong_mode'], 2);
+            self::fail('The connector accepted an incompatible session.');
+        } catch (UnexpectedValueException $e) {
+            self::assertStringContainsString('configured oracle, server mysql', $e->getMessage());
+        }
+
+        self::assertSame([null, null, $existing], $connector->linkAliases());
+        self::assertSame($existing, $connector->connect([], 1));
+        self::assertSame($replacement, $connector->connect(['dsn' => 'kdb:dbname=correct_mode'], 2));
+        self::assertSame($replacement, $connector->connect([], 2));
+        self::assertSame([
+            'kdb:dbname=existing',
+            'kdb:dbname=wrong_mode',
+            'kdb:dbname=correct_mode',
+        ], $connector->attemptedDsns);
+    }
+
+    public function testPdoInitializationErrorStillRedactsAndAllowsRetry(): void
+    {
+        $invalid = $this->createMock(PDO::class);
+        $invalid->method('getAttribute')->with(PDO::ATTR_DRIVER_NAME)->willReturn('kdb');
+        $invalid->method('query')->willThrowException(new PDOException('Cannot inspect session with test-secret'));
+        $replacement = $this->session('oracle');
+        $connector = $this->connector($invalid, $replacement);
+
+        try {
+            $connector->connect(['dsn' => 'kdb:dbname=first_attempt', 'password' => 'test-secret']);
+            self::fail('The connector accepted a failed initialization query.');
+        } catch (PDOException $e) {
+            self::assertStringContainsString('KES connection failed', $e->getMessage());
+            self::assertStringNotContainsString('test-secret', (string) $e);
+        }
+
+        self::assertSame($replacement, $connector->connect(['dsn' => 'kdb:dbname=retry']));
+    }
+
+    /**
+     * @dataProvider invalidImplicitDsnConfigurations
+     */
+    public function testImplicitDsnRejectsMissingRequiredConfiguration(array $config, string $field): void
+    {
+        $connector = $this->connector();
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('KDB ' . $field . ' is required');
+        $connector->connect($config);
+    }
+
+    public static function invalidImplicitDsnConfigurations(): array
+    {
+        return [
+            'missing hostname' => [['database' => 'test_db'], 'hostname'],
+            'missing database' => [['hostname' => 'localhost'], 'database'],
+            'blank database' => [['hostname' => 'localhost', 'database' => '   '], 'database'],
+        ];
+    }
+
+    public function testExplicitDsnDoesNotRequireHostAndDatabaseOptions(): void
+    {
+        $session = $this->session('oracle');
+        $connector = $this->connector($session);
+        $dsn = 'kdb:host=/var/run/kes;dbname=test_db';
+
+        self::assertSame($session, $connector->connect(['dsn' => $dsn]));
+        self::assertSame([$dsn], $connector->attemptedDsns);
+    }
+
+    private function session(string $mode): PDO
+    {
+        $modeStatement = $this->createConfiguredMock(PDOStatement::class, ['fetchColumn' => $mode]);
+        $schemaStatement = $this->createConfiguredMock(PDOStatement::class, ['fetchColumn' => 'test_schema']);
+        $pdo = $this->createMock(PDO::class);
+        $pdo->expects(self::once())->method('getAttribute')->with(PDO::ATTR_DRIVER_NAME)->willReturn('kdb');
+        $pdo->method('query')->willReturnCallback(static fn (string $sql) => match ($sql) {
+            "SELECT current_setting('database_mode', true)" => $modeStatement,
+            'SELECT current_schema()' => $schemaStatement,
+        });
+
+        return $pdo;
+    }
+
+    private function connector(PDO ...$sessions): KingbaseOracle
+    {
+        $connector = new class (['type' => 'kingbaseOracle', 'trigger_sql' => false]) extends KingbaseOracle {
+            public array $pending = [];
+            public array $attemptedDsns = [];
+
+            protected function createPdo($dsn, $username, $password, $params): PDO
+            {
+                $this->attemptedDsns[] = $dsn;
+
+                return array_shift($this->pending) ?? throw new UnexpectedValueException('Unexpected connection attempt');
+            }
+
+            public function pointToLinks(PDO $failed, PDO $existing): void
+            {
+                $this->linkID = $this->linkRead = $failed;
+                $this->linkWrite = $existing;
+            }
+
+            public function linkAliases(): array
+            {
+                return [$this->linkID, $this->linkRead, $this->linkWrite];
+            }
+        };
+        $connector->pending = $sessions;
+        $connector->setDb(new DbManager());
+
+        return $connector;
+    }
+}

@@ -4,6 +4,34 @@
   "policy": "本分支的金仓 PHPUnit 测试用例。",
   "tests": [
     {
+      "id": "adapter.bit-string.bound-write@thinkorm4",
+      "logical_id": "adapter.bit-string.bound-write",
+      "file": "tests/thinkorm4/transaction-data-types/BitStringBindingTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BitStringBindingTest",
+      "method": "testBitStringBoundWriteRoundTrip",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "多位位串的文本绑定及存值",
+      "section": "事务与数据类型",
+      "sha256": "5de87b17e625b9e52ce380ba44487a97a2b01a72aeb78ae38553ba556382d8b8",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "Oracle 使用 BIT(8) 和 BIT VARYING(8)，SQL Server 使用 BIT VARYING(8)。用框架新增位串并独立查验。",
+        "expected": "多位列保留长度并自动按文本绑定，存值保留前导零，单位 BIT 仍按整数绑定。"
+      },
+      "package_group": "adapter-points"
+    },
+    {
       "id": "adapter.mysql.bit-bound-write@thinkorm4",
       "logical_id": "adapter.mysql.bit-bound-write",
       "file": "tests/thinkorm4/transaction-data-types/MySqlNumericResultTest.php",
@@ -45,13 +73,13 @@
       "group": "adapter-points",
       "kind": "supplemental",
       "execution": "integration",
-      "title": "按带引号或别名的限定表名读取字段",
+      "title": "按二段、三段及带别名的限定表名读取字段",
       "section": "元数据与主键",
-      "sha256": "adef3d62358811c0a6a728b3d1c0da24c88cae96978ad3de0453ae06beec903c",
+      "sha256": "d27d93efb47f1c23abef5d8328d010f98cdca2eb9e51220ef2b973e0d32bb6c1",
       "original_id": null,
       "source_references": [],
       "catalog": {
-        "scenario": "对两个 Schema 下的同名表，分别传普通方括号限定名、双引号限定名以及带别名的限定名。",
+        "scenario": "对两个 Schema 下的同名表，分别使用带引号和别名的二段名及当前库内的方括号三段名。",
         "expected": "返回目标表的字段属性和主键标记。",
         "apis": [
           "KingbaseSqlsrv::getFields()"
@@ -60,6 +88,29 @@
       },
       "legacy_file": "tests/thinkorm4/metadata-primary-key/SqlsrvMetadataTest.php",
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlsrvMetadataTest",
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.mysql.blob-sql-preview@thinkorm4",
+      "logical_id": "adapter.mysql.blob-sql-preview",
+      "file": "tests/thinkorm4/transaction-data-types/MySqlBlobTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MySqlBlobTest",
+      "method": "testBlobSqlPreviewPreservesBytes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "BLOB 的 SQL 预览及存值",
+      "section": "事务与数据类型",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
+      "original_id": null,
+      "source_references": [],
       "package_group": "adapter-points"
     },
     {
@@ -80,7 +131,7 @@
       "execution": "integration",
       "title": "TINYBLOB 绑定写入与查询",
       "section": "事务与数据类型",
-      "sha256": "80279f8fda900e4443e4d653676ed7579e35db0975ea9a2919fab5a8b61411f1",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/transaction-data-types/MysqlBinaryFieldTest.php",
@@ -106,7 +157,7 @@
       "execution": "integration",
       "title": "MEDIUMBLOB 绑定写入与查询",
       "section": "事务与数据类型",
-      "sha256": "80279f8fda900e4443e4d653676ed7579e35db0975ea9a2919fab5a8b61411f1",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/transaction-data-types/MysqlBinaryFieldTest.php",
@@ -132,7 +183,7 @@
       "execution": "integration",
       "title": "LONGBLOB 绑定写入与查询",
       "section": "事务与数据类型",
-      "sha256": "80279f8fda900e4443e4d653676ed7579e35db0975ea9a2919fab5a8b61411f1",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/transaction-data-types/MysqlBinaryFieldTest.php",
@@ -1273,6 +1324,52 @@
       "package_group": "adapter-points"
     },
     {
+      "id": "adapter.oracle.batch-field-order@thinkorm4",
+      "logical_id": "adapter.oracle.batch-field-order",
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleBatchInsertColumnOrderTest",
+      "method": "testAlignsRowFieldsAndPreservesNull",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "批量新增按字段名对齐并保留 NULL",
+      "section": "SQL生成与执行",
+      "sha256": "22423cd415e7e23d9f77be18e9fbff291a51b370ba220f4f0771ef1a204ffbe5",
+      "original_id": null,
+      "source_references": [],
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.oracle.batch-mismatched-columns@thinkorm4",
+      "logical_id": "adapter.oracle.batch-mismatched-columns",
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleBatchInsertColumnOrderTest",
+      "method": "testRejectsMissingOrExtraKnownFieldsBeforeWriting",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "批量新增拒绝列集合不同的行",
+      "section": "SQL生成与执行",
+      "sha256": "22423cd415e7e23d9f77be18e9fbff291a51b370ba220f4f0771ef1a204ffbe5",
+      "original_id": null,
+      "source_references": [],
+      "package_group": "adapter-points"
+    },
+    {
       "id": "adapter.result.mysql.cursor-types@thinkorm4",
       "logical_id": "adapter.result.mysql.cursor-types",
       "file": "tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php",
@@ -2188,7 +2285,7 @@
       "execution": "integration",
       "title": "SQL Server字段结构读取",
       "section": "元数据与主键",
-      "sha256": "adef3d62358811c0a6a728b3d1c0da24c88cae96978ad3de0453ae06beec903c",
+      "sha256": "d27d93efb47f1c23abef5d8328d010f98cdca2eb9e51220ef2b973e0d32bb6c1",
       "original_id": "2.4.9",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/metadata-primary-key/SqlsrvMetadataTest.php",
@@ -2269,7 +2366,7 @@
       "execution": "integration",
       "title": "BLOB字段完整保存数据",
       "section": "事务与数据类型",
-      "sha256": "80279f8fda900e4443e4d653676ed7579e35db0975ea9a2919fab5a8b61411f1",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
       "original_id": "2.5.3",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/transaction-data-types/MysqlBinaryFieldTest.php",
@@ -2295,7 +2392,7 @@
       "execution": "integration",
       "title": "BLOB字段查询返回字符串",
       "section": "事务与数据类型",
-      "sha256": "80279f8fda900e4443e4d653676ed7579e35db0975ea9a2919fab5a8b61411f1",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
       "original_id": "2.5.4",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/transaction-data-types/MysqlBinaryFieldTest.php",
@@ -2517,7 +2614,7 @@
       "execution": "integration",
       "title": "显式限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "adef3d62358811c0a6a728b3d1c0da24c88cae96978ad3de0453ae06beec903c",
+      "sha256": "d27d93efb47f1c23abef5d8328d010f98cdca2eb9e51220ef2b973e0d32bb6c1",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2548,16 +2645,18 @@
       "group": "adapter-points",
       "kind": "supplemental",
       "execution": "integration",
-      "title": "未限定Schema的同名表元数据",
+      "title": "搜索路径切换后的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "adef3d62358811c0a6a728b3d1c0da24c88cae96978ad3de0453ae06beec903c",
+      "sha256": "d27d93efb47f1c23abef5d8328d010f98cdca2eb9e51220ef2b973e0d32bb6c1",
       "original_id": null,
       "source_references": [],
       "catalog": {
-        "scenario": "不限定Schema，比较当前连接实际访问的表与字段元数据",
-        "expected": "字段与主键标记均来自实际目标表，不合并另一Schema同名表",
+        "scenario": "先读取并缓存当前 Schema 的同名表元数据，再将含表的另一 Schema 移到搜索路径的第二位，第一位不含目标表。",
+        "expected": "业务查询、字段与主键元数据都命中后续 Schema 中的表，不复用切换前的缓存。",
         "apis": [
-          "KingbaseSqlsrv::getFields()"
+          "KingbaseSqlsrv::getFields()",
+          "PDOConnection::getTableInfo()",
+          "PDOConnection::getPk()"
         ],
         "backend_scope": "仅金仓SQL Server；需要测试Schema创建权限"
       },
@@ -2583,7 +2682,7 @@
       "execution": "integration",
       "title": "读取不存在的表返回空字段列表",
       "section": "元数据与主键",
-      "sha256": "adef3d62358811c0a6a728b3d1c0da24c88cae96978ad3de0453ae06beec903c",
+      "sha256": "d27d93efb47f1c23abef5d8328d010f98cdca2eb9e51220ef2b973e0d32bb6c1",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -13130,7 +13229,7 @@
       "execution": "integration",
       "title": "显式 Schema 的同名表字段和主键隔离",
       "section": "元数据与主键",
-      "sha256": "e3f6c053b4d33ade7d834536fa976984ae5aac9e5ae12094c520c81722a37619",
+      "sha256": "a60ac4d9291537c1a48ba476b89907272699047d6570320fd514b8169dea9179",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/metadata-primary-key/SchemaMetadataTest.php",
@@ -13154,9 +13253,9 @@
       "group": "adapter-points",
       "kind": "supplemental",
       "execution": "integration",
-      "title": "未指定 Schema 时的同名表字段和主键隔离",
+      "title": "搜索路径切换后的同名表字段和主键",
       "section": "元数据与主键",
-      "sha256": "e3f6c053b4d33ade7d834536fa976984ae5aac9e5ae12094c520c81722a37619",
+      "sha256": "a60ac4d9291537c1a48ba476b89907272699047d6570320fd514b8169dea9179",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/metadata-primary-key/SchemaMetadataTest.php",

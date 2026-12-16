@@ -1,7 +1,7 @@
 <?php
 namespace KingbaseTestSuite\Support;
 
-/** MySQL / Oracle：同名表在限定名和当前 Schema 下的字段及主键合同。 */
+/** MySQL / Oracle：限定名和会话搜索路径下的同名表字段及主键合同。 */
 trait PrimaryKeySchemaContract
 {
     abstract protected function readDeliverySchemaFields($table);
@@ -18,17 +18,39 @@ trait PrimaryKeySchemaContract
     protected function verifyDefaultPrimaryKeySchema()
     {
         list($table, $expected) = $this->preparePrimaryKeySchemaFixture();
+        [$baseTable, $otherTable] = array_keys($expected);
+        [$baseSchema] = explode('.', $baseTable, 2);
+        [$otherSchema] = explode('.', $otherTable, 2);
+
+        $this->assertUnqualifiedPrimaryKeyMetadata($table, $expected[$baseTable], 11);
+
+        $context = $this->context();
+        $emptySchema = strtolower($context->uniqueName('empty_schema'));
+        $this->createPrimaryKeyMetadataSchema($emptySchema);
+        $pdo = $context->rawPDO();
+        $previousPath = $this->readMetadataSearchPath($pdo);
+        try {
+            $this->setMetadataSearchPath($pdo, array($emptySchema, $otherSchema, $baseSchema));
+            $this->assertSame(strtolower($emptySchema), strtolower($this->readCurrentMetadataSchema()));
+            $this->assertUnqualifiedPrimaryKeyMetadata($table, $expected[$otherTable], 12);
+        } finally {
+            $this->setMetadataSearchPath($pdo, $previousPath);
+        }
+    }
+
+    private function assertUnqualifiedPrimaryKeyMetadata($table, array $shape, $expectedId)
+    {
         $context = $this->context();
         $rows = $this->queryUnqualifiedMetadataFixture('SELECT * FROM ' . $context->quoteIdentifier($table));
         $this->assertCount(1, $rows);
         $row = array_change_key_case($rows[0], CASE_LOWER);
-        $this->assertSame(11, (int) $row['id'], '不限定表名的查询应命中当前 Schema 的记录');
+        $this->assertSame($expectedId, (int) $row['id'], '查询应命中搜索路径上的首张可见同名表');
         $names = array_keys($row);
         sort($names);
-        $shape = reset($expected);
         $this->assertSame(array_keys($shape), $names);
         $this->assertSame($shape, $this->readPrimaryMetadataShape($table),
             '不限定表名时，字段和主键应属于实际查询的同一张表');
+        $this->verifyResolvedMetadataCache($table, $shape);
     }
 
     private function preparePrimaryKeySchemaFixture()
@@ -40,18 +62,10 @@ trait PrimaryKeySchemaContract
         $context = $this->context();
         $base = $this->readCurrentMetadataSchema();
         $this->assertTrue(is_string($base) && $base !== '', '测试连接必须能确定当前 Schema');
-        $other = $context->uniqueName('alt_schema');
+        $other = strtolower($context->uniqueName('alt_schema'));
         $table = $context->uniqueName('same_table');
         $this->assertTrue(strtolower($base) !== strtolower($other));
-        try {
-            $context->executeTrackedDdl('SCHEMA', $other, 'CREATE SCHEMA ' . $context->quoteIdentifier($other));
-        } catch (\PDOException $exception) {
-            $state = isset($exception->errorInfo[0]) ? $exception->errorInfo[0] : $exception->getCode();
-            if ($state === '42501') {
-                throw new EnvironmentException('同名表用例需要 CREATE SCHEMA 权限', 0, $exception);
-            }
-            throw $exception;
-        }
+        $this->createPrimaryKeyMetadataSchema($other);
 
         // 交换两列的主键职责，并各设一个专属字段，避免只凭表名判断隔离。
         $currentTable = $base . '.' . $table;
@@ -81,6 +95,20 @@ trait PrimaryKeySchemaContract
         );
 
         return array($table, $this->sameNameTablePrimaryFlags($currentTable, $otherTable));
+    }
+
+    private function createPrimaryKeyMetadataSchema($schema)
+    {
+        $context = $this->context();
+        try {
+            $context->executeTrackedDdl('SCHEMA', $schema, 'CREATE SCHEMA ' . $context->quoteIdentifier($schema));
+        } catch (\PDOException $exception) {
+            $state = isset($exception->errorInfo[0]) ? $exception->errorInfo[0] : $exception->getCode();
+            if ($state === '42501') {
+                throw new EnvironmentException('同名表用例需要 CREATE SCHEMA 权限', 0, $exception);
+            }
+            throw $exception;
+        }
     }
 
     private function readPrimaryMetadataShape($table)

@@ -23,13 +23,14 @@ class SqlServerMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
             $row = array_change_key_case($row);
             $catalog[$row['column_name']] = $row;
         }
-        $this->log('inherited_sqlserver_metadata', array('fields' => $fields, 'catalog' => $catalog));
+        $this->log('sqlserver_metadata', array('fields' => $fields, 'catalog' => $catalog));
         foreach ($fields as $name => $field) {
             $this->assertSame($name, $field['name']);
             $this->assertSame(strtolower((string) $catalog[$name]['data_type']), strtolower((string) $field['type']));
             $this->assertSame($catalog[$name]['column_default'], $field['default']);
-            // 核对原框架公开标记规则，不额外创造Identity或非空识别能力。
-            $this->assertSame('' === (string) $catalog[$name]['is_nullable'], $field['notnull']);
+            $nullable = (string) $catalog[$name]['is_nullable'];
+            $this->assertSame('kingbase' === $this->backend() ? 'NO' === strtoupper($nullable) : '' === $nullable,
+                $field['notnull']);
             $this->assertSame(false, $field['autoinc']);
         }
         $this->assertSame(true, $fields['id']['primary']);
@@ -51,12 +52,20 @@ class SqlServerMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         list(, $expected) = $this->createSameNameTables();
         $context = $this->context();
         $connection = $context->connection();
+        $statement = $context->rawPDO()->query('SELECT current_database()');
+        try {
+            $database = $statement->fetchColumn();
+        } finally {
+            $statement->closeCursor();
+        }
+        $this->assertTrue(is_string($database) && $database !== '');
 
         foreach ($expected as $qualified => $expectedPrimaryFlags) {
             $brackets = $context->quoteIdentifier($qualified);
             $doubleQuotes = implode('.', array_map(static function ($identifier) {
                 return '"' . str_replace('"', '""', $identifier) . '"';
             }, explode('.', $qualified, 2)));
+            $threeParts = '[' . str_replace(']', ']]', $database) . '].' . $brackets;
             $expectedPk = array_search(true, $expectedPrimaryFlags, true);
 
             try {
@@ -66,7 +75,7 @@ class SqlServerMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
                 ksort($primaryFlags);
                 $this->assertSame($expectedPrimaryFlags, $primaryFlags);
 
-                foreach (array($brackets, $doubleQuotes, $qualified . ' src_alias',
+                foreach (array($brackets, $doubleQuotes, $threeParts, $qualified . ' src_alias',
                     $qualified . ' AS src_alias', $brackets . ' AS [src_alias]') as $reference) {
                     $fields = $connection->getFields($reference);
                     $pk = $connection->getPk($reference);
@@ -87,7 +96,7 @@ class SqlServerMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
     public function testDefaultSchemaSameNameTable()
     {
         list($table, $expected) = $this->createSameNameTables();
-        $this->assertUnqualifiedMetadataMatchesQuery($table, $expected);
+        $this->assertUnqualifiedMetadataMatchesQuery($table, $expected, array_key_first($expected));
 
         // 首个 Schema 里没有目标表；模拟连接在稍后的 Schema 中实际命中同名表。
         $context = $this->context();
@@ -96,23 +105,10 @@ class SqlServerMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         [$baseSchema] = explode('.', array_key_first($expected), 2);
         [$otherSchema] = explode('.', array_key_last($expected), 2);
         $pdo = $context->rawPDO();
-        $query = $pdo->query("SELECT pg_catalog.current_setting('search_path')");
+        $previousPath = $this->readMetadataSearchPath($pdo);
         try {
-            $previousPath = $query->fetchColumn();
-        } finally {
-            $query->closeCursor();
-        }
-        $path = implode(', ', array_map(static function ($schema) {
-            return '"' . str_replace('"', '""', $schema) . '"';
-        }, [$emptySchema, $otherSchema, $baseSchema]));
-        try {
-            $this->setMetadataSearchPath($pdo, $path);
-            $query = $pdo->query('SELECT current_schema()');
-            try {
-                $this->assertSame($emptySchema, $query->fetchColumn(), 'Fixture current_schema must not contain the table');
-            } finally {
-                $query->closeCursor();
-            }
+            $this->setMetadataSearchPath($pdo, array($emptySchema, $otherSchema, $baseSchema));
+            $this->assertSame($emptySchema, $this->readCurrentMetadataSchema(), 'Fixture current_schema must not contain the table');
             $this->assertUnqualifiedMetadataMatchesQuery($table, $expected, $otherSchema . '.' . $table);
         } finally {
             $this->setMetadataSearchPath($pdo, $previousPath);
@@ -183,16 +179,7 @@ class SqlServerMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         }
         $this->assertSame(current($matches), $this->readMetadataShape($table),
             'Unqualified metadata and key-column flags must belong to the table resolved by this session');
-    }
-
-    private function setMetadataSearchPath(\PDO $pdo, $path)
-    {
-        $statement = $pdo->prepare("SELECT pg_catalog.set_config('search_path', :path, false)");
-        try {
-            $statement->execute(array('path' => $path));
-        } finally {
-            $statement->closeCursor();
-        }
+        $this->verifyResolvedMetadataCache($table, current($matches));
     }
 
     private function createSameNameTables()

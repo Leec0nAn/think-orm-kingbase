@@ -2,7 +2,7 @@
 namespace KingbaseTestSuite\ThinkORM4\CoreModes\SqlServer;
 require_once dirname(dirname(__DIR__)) . '/support/thinkorm4/sqlserver/Models.php';
 
-/** SQL Server语法的共有功能迁移。三条来源路线使用完全相同的输入和断言。 */
+/** SQL Server 字段元数据；保留原生路线的约定，另核对金仓适配结果。 */
 class SqlServerColumnMetadataAdapterTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
 {
     use \KingbaseTestSuite\Support\thinkorm4\fixtures\SqlServerCoreFixture;
@@ -18,7 +18,7 @@ class SqlServerColumnMetadataAdapterTest extends \KingbaseTestSuite\Support\Thin
         }
     }
 
-    /** 默认值及可空字段元数据原始返回。 */
+    /** 字段默认值及非空标记。 */
     public function testDefaultMetadata()
     {
         $self=$this; $t=$this->modeCreateTable('defaults',$this->modeQ('id').' INT PRIMARY KEY,'
@@ -26,22 +26,51 @@ class SqlServerColumnMetadataAdapterTest extends \KingbaseTestSuite\Support\Thin
         $info=$this->fields($this->modeCall('default_fields',function() use($self,$t) { return $self->context()->getFields($t); }));
         $this->assertTrue(isset($info['age'])); $this->assertTrue($info['age']['default']!==null);
         $this->assertSame(null,$info['payload']['default']);
-        // 不把原Sqlsrv的非空标记计算改写成MySQL元数据规则；原值由日志用于三路线对照。
+        if ('kingbase' === $this->backend()) {
+            $this->assertSame(true, $info['age']['notnull']);
+            $this->assertSame(false, $info['payload']['notnull']);
+        }
     }
 
-    /** 主键标记按各自原Sqlsrv接口返回。 */
+    /** 主键标记包含复合主键的全部成员，不包含普通唯一键或外键。 */
     public function testPrimaryMetadata()
     {
         $self=$this; $info=$this->fields($this->modeCall('primary_fields',function() use($self) { return $self->context()->getFields($self->table); }));
         $this->assertTrue(isset($info['id'])); $this->assertSame(true,(bool)$info['id']['primary']);
+
+        if ('kingbase' !== $this->backend()) {
+            return;
+        }
+
+        $foreignKey = 'FOREIGN KEY (' . $this->modeQ('parent_id') . ') REFERENCES '
+            . $this->qt($this->table) . ' (' . $this->modeQ('id') . ')';
+        $composite = $this->modeCreateTable('composite_key', $this->modeQ('id') . ' INT NOT NULL, '
+            . $this->modeQ('line_number') . ' INT NOT NULL, ' . $this->modeQ('code') . ' INT NOT NULL UNIQUE, '
+            . $this->modeQ('parent_id') . ' INT NULL, ' . $foreignKey . ', PRIMARY KEY ('
+            . $this->modeQ('id') . ', ' . $this->modeQ('line_number') . ')');
+        $fields = $this->fields($this->modeCall('composite_primary_fields', function () use ($composite) {
+            return $this->context()->getFields($composite);
+        }));
+        $this->assertSame(array('id' => true, 'line_number' => true, 'code' => false, 'parent_id' => false),
+            array_column($fields, 'primary', 'name'));
+
+        $noPrimary = $this->modeCreateTable('without_primary', $this->modeQ('id') . ' INT NOT NULL UNIQUE, '
+            . $this->modeQ('parent_id') . ' INT NULL, ' . $foreignKey);
+        $fields = $this->fields($this->modeCall('no_primary_fields', function () use ($noPrimary) {
+            return $this->context()->getFields($noPrimary);
+        }));
+        $this->assertSame(array('id' => false, 'parent_id' => false), array_column($fields, 'primary', 'name'));
     }
 
-    /** Identity列元数据保持原连接器规则。 */
+    /** 金仓适配识别 Identity，原生 Sqlsrv 路线保留原标记。 */
     public function testIdentityMetadata()
     {
         $self=$this; $t=$this->identityTable();
         $info=$this->fields($this->modeCall('identity_fields',function() use($self,$t) { return $self->context()->getFields($t); }));
-        $this->assertTrue(isset($info['id'])); $this->assertSame(false,(bool)$info['id']['autoinc']);
-        // 原Sqlsrv不公开识别Identity为autoinc，记录该原始约定，不增加补查或补偿。
+        $this->assertTrue(isset($info['id']));
+        $this->assertSame('kingbase' === $this->backend(), $info['id']['autoinc']);
+        if ('kingbase' === $this->backend()) {
+            $this->assertSame('id', $this->context()->connection()->getTableInfo($t, 'autoinc'));
+        }
     }
 }

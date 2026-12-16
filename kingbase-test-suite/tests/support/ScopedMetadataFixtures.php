@@ -46,4 +46,29 @@ trait ScopedMetadataFixtures
             $statement->closeCursor();
         }
     }
+
+    protected function readMetadataSearchPath(\PDO $pdo)
+    {
+        $statement = $pdo->query("SELECT pg_catalog.current_setting('search_path')");
+        try {
+            return $statement->fetchColumn();
+        } finally {
+            $statement->closeCursor();
+        }
+    }
+
+    protected function setMetadataSearchPath(\PDO $pdo, $path)
+    {
+        if (is_array($path)) {
+            $path = implode(', ', array_map(static function ($schema) {
+                return '"' . str_replace('"', '""', $schema) . '"';
+            }, $path));
+        }
+        $statement = $pdo->prepare("SELECT pg_catalog.set_config('search_path', :path, false)");
+        try {
+            $statement->execute(array('path' => $path));
+        } finally {
+            $statement->closeCursor();
+        }
+    }
 }

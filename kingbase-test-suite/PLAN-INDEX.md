@@ -55,6 +55,8 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | --- | --- | --- | --- | --- | --- |
 | `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-blob@thinkorm4` | 验收 |
 | `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllByKeysBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-by-keys-blob@thinkorm4` | 验收 |
+| `sql-generation-execution/oracle/` | [OracleBatchInsertColumnOrderTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php) | `testAlignsRowFieldsAndPreservesNull()` | oracle | `adapter.oracle.batch-field-order@thinkorm4` | 验收 |
+| `sql-generation-execution/oracle/` | [OracleBatchInsertColumnOrderTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php) | `testRejectsMissingOrExtraKnownFieldsBeforeWriting()` | oracle | `adapter.oracle.batch-mismatched-columns@thinkorm4` | 验收 |
 | `sql-generation-execution/` | [CursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php) | `testMySqlCursorPreservesBinaryAndFloatTypes()` | mysql | `adapter.result.mysql.cursor-types@thinkorm4` | 验收 |
 | `sql-generation-execution/` | [CursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php) | `testSqlServerCursorReturnsIntegerStrings()` | sqlserver | `adapter.result.sqlserver.cursor-types@thinkorm4` | 验收 |
 | `sql-generation-execution/` | [MySqlPolymorphicAssociationTest.php](tests/thinkorm4/sql-generation-execution/MySqlPolymorphicAssociationTest.php) | `testMorphTypeLiteral()` | mysql | `2.3.1@thinkorm4` | 验收 |
@@ -91,6 +93,7 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
+| `transaction-data-types/` | [BitStringBindingTest.php](tests/thinkorm4/transaction-data-types/BitStringBindingTest.php) | `testBitStringBoundWriteRoundTrip()` | oracle、sqlserver | `adapter.bit-string.bound-write@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testMySqlValueReturnTypes()` | mysql | `adapter.result.mysql.value@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testMySqlColumnReturnTypes()` | mysql | `adapter.result.mysql.column@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testSqlServerValueReturnTypes()` | sqlserver | `adapter.result.sqlserver.value@thinkorm4` | 验收 |
@@ -98,6 +101,7 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testValueAndColumnCacheTypes()` | mysql、sqlserver | `adapter.result.value-column-cache@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testBinaryValueWrite()` | mysql | `2.5.3@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testBlobQueryReturnsBytes()` | mysql | `2.5.4@thinkorm4` | 验收 |
+| `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testBlobSqlPreviewPreservesBytes()` | mysql | `adapter.mysql.blob-sql-preview@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testTinyBlobBoundRoundTrip()` | mysql | `adapter.mysql.tinyblob-roundtrip@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testMediumBlobBoundRoundTrip()` | mysql | `adapter.mysql.mediumblob-roundtrip@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testLongBlobBoundRoundTrip()` | mysql | `adapter.mysql.longblob-roundtrip@thinkorm4` | 验收 |

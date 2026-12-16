@@ -95,6 +95,40 @@ class MySqlBlobTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         $this->log('independent_binary_storage', $rows);
     }
 
+    public function testBlobSqlPreviewPreservesBytes(): void
+    {
+        if ($this->mode() !== 'mysql' || $this->backend() !== 'kingbase') {
+            $this->notApplicable('验证金仓 MySQL 模式的 BLOB SQL 预览。');
+        }
+
+        $context = $this->context();
+        $table = $this->fixture();
+        $quoted = $context->quoteIdentifier($table);
+        $payload = "A'\\\x00\xff?";
+        $changed = "\x00B\\'\x80";
+        $samples = [123 => $payload, 124 => null, 125 => ''];
+        $preview = [];
+        foreach ($samples as $id => $value) {
+            $preview[] = $context->tableQuery($table)->fetchSql(true)->insert(['id' => $id, 'content' => $value]);
+        }
+        $update = $context->tableQuery($table)->where('id', 123)->fetchSql(true)->update(['content' => $changed]);
+        $this->assertSame([], $context->observe('SELECT `id` FROM ' . $quoted), '预览不应执行写入');
+        foreach ($preview as $sql) {
+            $this->assertSame(1, $context->execute($sql));
+        }
+
+        $sql = 'SELECT `id`, HEX(`content`) AS `hexv` FROM ' . $quoted . ' ORDER BY `id`';
+        $this->assertSame([strtoupper(bin2hex($payload)), null, ''], array_column($context->observe($sql), 'hexv'));
+        $this->assertSame(1, $context->execute($update));
+
+        $this->assertSame(1, $context->tableQuery($table)->insert(['id' => 126, 'content' => $payload]));
+        $display = $context->getLastSql();
+        $this->assertTrue(str_contains(strtolower($display), bin2hex($payload)));
+        $this->assertFalse(str_contains($display, "\x00"), '日志不应包含裸二进制字节');
+        $this->assertSame([strtoupper(bin2hex($changed)), null, '', strtoupper(bin2hex($payload))],
+            array_column($context->observe($sql), 'hexv'));
+    }
+
     public function testBlobQueryReturnsBytes()
     {
         $context = $this->context();
