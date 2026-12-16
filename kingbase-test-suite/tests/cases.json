@@ -4,6 +4,105 @@
   "policy": "本分支的金仓 PHPUnit 测试用例。",
   "tests": [
     {
+      "id": "adapter.connection.distributed-mode-validation@thinkorm4",
+      "logical_id": "adapter.connection.distributed-mode-validation",
+      "file": "tests/thinkorm4/connection-session/DistributedModeValidationTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\DistributedModeValidationTest",
+      "method": "testEachRoutedEndpointValidatesServerMode",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "读写分离端点的兼容模式校验",
+      "section": "连接与会话",
+      "sha256": "528329a60a316db39066b82202888e80da59be32365ce7991b6c3ada4be97223",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "从同模式的主、读端点分别查询，再换为不同模式的读端点。",
+        "expected": "同模式两端点使用独立会话；模式错配的读端点被拒绝，主连接仍可查询。",
+        "apis": [
+          "DbManager::connect()"
+        ],
+        "backend_scope": "金仓 MySQL、Oracle、SQL Server 兼容模式"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.key.cross-table-generated-id@thinkorm4",
+      "logical_id": "adapter.key.cross-table-generated-id",
+      "file": "tests/thinkorm4/metadata-primary-key/GeneratedKeySessionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\GeneratedKeySessionTest",
+      "method": "testExplicitKeyInsertDoesNotReuseGeneratedKey",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "同一会话跨表新增时的主键返回",
+      "section": "元数据与主键",
+      "sha256": "85b6bdd4ee88a61bf9538611ef4bae624e8e394e928850ab1b4fb96f438bc100",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "同一会话先取得生成主键，再向普通主键表写入；用独立会话作对照。",
+        "expected": "普通主键写入不返回前一次生成键；独立查询确认两张表的实际主键。",
+        "apis": [
+          "Query::insertGetId()"
+        ],
+        "backend_scope": "金仓 MySQL、Oracle、SQL Server 兼容模式"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.complex-types.text-bound-write@thinkorm4",
+      "logical_id": "adapter.complex-types.text-bound-write",
+      "file": "tests/thinkorm4/transaction-data-types/ComplexTypeTextBindingTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ComplexTypeTextBindingTest",
+      "method": "testComplexTypesBoundWriteRoundTrip",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "复杂字段的文本绑定和存值",
+      "section": "事务与数据类型",
+      "sha256": "98e73a8fe14ebfbd0cad2559522f414c6651f16de811cd3ba1e3c0c81dcca915",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "用字符串写入 POINT、POLYGON、整数数组和 INT4RANGE，独立查询回读。",
+        "expected": "按文本绑定，回读值与写入一致。",
+        "apis": [
+          "Query::insert()"
+        ],
+        "backend_scope": "金仓 MySQL、Oracle、SQL Server 兼容模式"
+      },
+      "package_group": "adapter-points"
+    },
+    {
       "id": "adapter.bit-string.bound-write@thinkorm4",
       "logical_id": "adapter.bit-string.bound-write",
       "file": "tests/thinkorm4/transaction-data-types/BitStringBindingTest.php",

@@ -32,7 +32,7 @@ class SqlServerColumnMetadataAdapterTest extends \KingbaseTestSuite\Support\Thin
         }
     }
 
-    /** 主键标记包含复合主键的全部成员，不包含普通唯一键或外键。 */
+    /** 识别真实主键成员，并让模型自动使用非 id 主键。 */
     public function testPrimaryMetadata()
     {
         $self=$this; $info=$this->fields($this->modeCall('primary_fields',function() use($self) { return $self->context()->getFields($self->table); }));
@@ -54,12 +54,29 @@ class SqlServerColumnMetadataAdapterTest extends \KingbaseTestSuite\Support\Thin
         $this->assertSame(array('id' => true, 'line_number' => true, 'code' => false, 'parent_id' => false),
             array_column($fields, 'primary', 'name'));
 
-        $noPrimary = $this->modeCreateTable('without_primary', $this->modeQ('id') . ' INT NOT NULL UNIQUE, '
-            . $this->modeQ('parent_id') . ' INT NULL, ' . $foreignKey);
+        $noPrimary = $this->modeCreateTable('without_primary', '[id] INT NOT NULL UNIQUE, '
+            . '[parent_id] INT NULL, [order_no] INT NOT NULL, [name] NVARCHAR(100) NOT NULL, ' . $foreignKey);
         $fields = $this->fields($this->modeCall('no_primary_fields', function () use ($noPrimary) {
             return $this->context()->getFields($noPrimary);
         }));
-        $this->assertSame(array('id' => false, 'parent_id' => false), array_column($fields, 'primary', 'name'));
+        $this->assertSame(
+            array('id' => false, 'parent_id' => false, 'order_no' => false, 'name' => false),
+            array_column($fields, 'primary', 'name')
+        );
+
+        $this->context()->execute('ALTER TABLE ' . $this->qt($noPrimary) . ' ADD PRIMARY KEY ([order_no])');
+        $this->modeSeed($noPrimary, array(
+            array('id' => 7, 'order_no' => 123, 'name' => 'target-order'),
+            array('id' => 123, 'order_no' => 456, 'name' => 'other-order'),
+        ));
+        $model = $this->modeModel($noPrimary);
+        $this->assertSame('order_no', $model->getPk());
+        $row = $this->modeCall('model_find_by_detected_pk', function () use ($model) {
+            return $model->find(123);
+        });
+        $this->assertTrue($row instanceof \think\Model, '按识别出的主键应找到模型记录');
+        $this->assertSame(7, (int) $row->id);
+        $this->assertSame('target-order', $row->name);
     }
 
     /** 金仓适配识别 Identity，原生 Sqlsrv 路线保留原标记。 */

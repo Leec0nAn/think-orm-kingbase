@@ -1448,6 +1448,9 @@
     }
   ],
   "class_map": {
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\DistributedModeValidationTest": "tests/thinkorm4/connection-session/DistributedModeValidationTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\GeneratedKeySessionTest": "tests/thinkorm4/metadata-primary-key/GeneratedKeySessionTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ComplexTypeTextBindingTest": "tests/thinkorm4/transaction-data-types/ComplexTypeTextBindingTest.php",
     "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\DriverLoadingTest": "tests/thinkorm4/framework-access/DriverLoadingTest.php",
     "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ConnectionLifecycleTest": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
     "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ModeDetectionTest": "tests/thinkorm4/connection-session/ModeDetectionTest.php",

@@ -48,6 +48,7 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | `connection-session/` | [ModeConfigurationPriorityTest.php](tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php) | `testGenericModeAppliesWhenHigherModesAreBlank()` | mysql、oracle、sqlserver | `edge.mode.fallback@thinkorm4` | 验收 |
 | `connection-session/` | [ModeConfigurationPriorityTest.php](tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php) | `testAutoOverridesLowerExplicitMode()` | mysql、oracle、sqlserver | `edge.mode.auto@thinkorm4` | 验收 |
 | `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testReconnectRejectsMismatchedServerMode()` | mysql、oracle、sqlserver | `adapter.connection.reconnect-mode-mismatch@thinkorm4` | 验收 |
+| `connection-session/` | [DistributedModeValidationTest.php](tests/thinkorm4/connection-session/DistributedModeValidationTest.php) | `testEachRoutedEndpointValidatesServerMode()` | mysql、oracle、sqlserver | `adapter.connection.distributed-mode-validation@thinkorm4` | 验收 |
 
 ## SQL生成与执行
 
@@ -88,11 +89,13 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | `metadata-primary-key/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php) | `testReadCurrvalFailureAfterSuccessfulInsert()` | oracle | `adapter.key.oracle-currval-failure@thinkorm4` | 验收 |
 | `metadata-primary-key/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/SqlServerColumnMetadataAdapterTest.php) | `testPrimaryMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testPrimaryMetadata` | 验收 |
 | `metadata-primary-key/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/SqlServerColumnMetadataAdapterTest.php) | `testIdentityMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testIdentityMetadata` | 验收 |
+| `metadata-primary-key/` | [GeneratedKeySessionTest.php](tests/thinkorm4/metadata-primary-key/GeneratedKeySessionTest.php) | `testExplicitKeyInsertDoesNotReuseGeneratedKey()` | mysql、oracle、sqlserver | `adapter.key.cross-table-generated-id@thinkorm4` | 验收 |
 
 ## 事务与数据类型
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
+| `transaction-data-types/` | [ComplexTypeTextBindingTest.php](tests/thinkorm4/transaction-data-types/ComplexTypeTextBindingTest.php) | `testComplexTypesBoundWriteRoundTrip()` | mysql、oracle、sqlserver | `adapter.complex-types.text-bound-write@thinkorm4` | 验收 |
 | `transaction-data-types/` | [BitStringBindingTest.php](tests/thinkorm4/transaction-data-types/BitStringBindingTest.php) | `testBitStringBoundWriteRoundTrip()` | oracle、sqlserver | `adapter.bit-string.bound-write@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testMySqlValueReturnTypes()` | mysql | `adapter.result.mysql.value@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testMySqlColumnReturnTypes()` | mysql | `adapter.result.mysql.column@thinkorm4` | 验收 |
