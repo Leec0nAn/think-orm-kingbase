@@ -32,7 +32,10 @@ class SqlServerColumnMetadataAdapterTest extends \KingbaseTestSuite\Support\Thin
         }
     }
 
-    /** 识别真实主键成员，并让模型自动使用非 id 主键。 */
+    /**
+     * Issue #7：[测试方案评审] ThinkPHP测试方案v0.3_new 适配修改点覆盖盲点与断言口径确认
+     * 验证模型识别真实主键，并通过非 id 主键查询正确的记录。
+     */
     public function testPrimaryMetadata()
     {
         $self=$this; $info=$this->fields($this->modeCall('primary_fields',function() use($self) { return $self->context()->getFields($self->table); }));

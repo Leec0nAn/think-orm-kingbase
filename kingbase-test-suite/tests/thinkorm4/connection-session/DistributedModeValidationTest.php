@@ -10,7 +10,10 @@ use think\db\ConnectionInterface;
 use think\DbManager;
 use UnexpectedValueException;
 
-/** 验证统一入口选定方言后，读写端点各自校验实际兼容模式。 */
+/**
+ * Issue #7：[测试方案评审] ThinkPHP测试方案v0.3_new 适配修改点覆盖盲点与断言口径确认
+ * 验证读写分离各端点独立校验兼容模式，拒绝模式错配的从库连接。
+ */
 final class DistributedModeValidationTest extends ThinkORM4TestCase
 {
     public function testEachRoutedEndpointValidatesServerMode(): void

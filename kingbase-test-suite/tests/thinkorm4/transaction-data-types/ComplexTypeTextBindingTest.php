@@ -6,6 +6,10 @@ namespace KingbaseTestSuite\ThinkORM4\AdapterPoints;
 use KingbaseTestSuite\Support\ThinkORM4TestCase;
 use PDO;
 
+/**
+ * Issue #7：[测试方案评审] ThinkPHP测试方案v0.3_new 适配修改点覆盖盲点与断言口径确认
+ * 验证三种模式下几何、整数数组和范围类型采用文本绑定，写入内容与回读结果一致。
+ */
 final class ComplexTypeTextBindingTest extends ThinkORM4TestCase
 {
     public function testComplexTypesBoundWriteRoundTrip(): void
