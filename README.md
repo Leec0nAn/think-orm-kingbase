@@ -29,6 +29,48 @@
 composer require topthink/think-orm
 ~~~
 
+## KingbaseES 数据库适配
+
+本分支基于 ThinkORM 4.0.51，支持 KingbaseES 的 MySQL、Oracle 和 SQL Server 兼容模式。金仓连接器和 SQL 方言位于 `src/db/`，原有数据库接口保持不变。
+
+### 安装与配置
+
+在已有项目根目录执行：
+
+```bash
+composer config repositories.kingbase-orm vcs https://github.com/king-db/thinkorm-4-kingbase.git
+composer require "topthink/think-orm:dev-4.0.51_kingbase as 4.0.51"
+```
+
+安装与 PHP 版本匹配的 PDO_KDB 驱动及客户端库（`pdo_kdb.so`、`libkci.so.5`），在 PHP 的 `php.ini` 中启用 `pdo_kdb` 扩展。
+
+在 ThinkPHP 8 的 `config/database.php` 中向 `connections` 添加金仓连接：
+
+```php
+'kingbase' => [
+    'type'          => 'kingbase',
+    'hostname'      => '金仓主机',
+    'hostport'      => '金仓端口',
+    'database'      => '数据库名',
+    'username'      => '数据库账号',
+    'password'      => getenv('KES_PASSWORD') ?: '',
+    'kingbase_mode' => 'auto',
+],
+```
+
+`kingbase_mode` 默认为 `auto`，也可指定 `mysql`、`oracle` 或 `sqlserver` 校验数据库实际兼容模式。设置数据库密码后，通过 `Db::connect('kingbase')` 使用金仓连接，保留原有默认连接及业务接口。例如：
+
+```php
+use think\facade\Db;
+
+$connection = Db::connect('kingbase');
+$user = $connection->table('kes_demo_user')->where('id', 123)->find();
+```
+
+### 测试
+
+金仓测试工程位于 `test/`，配置和执行方法见[测试工程说明](test/README.md)。
+
 ## 文档
 
 详细参考 [ThinkORM开发指南](https://doc.thinkphp.cn/@think-orm)

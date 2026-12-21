@@ -1,0 +1,31 @@
+{
+    "name": "kingbase/thinkorm4-kingbase-test",
+    "description": "KingbaseES integration tests for the local ThinkORM 4 source",
+    "type": "project",
+    "license": "Apache-2.0",
+    "require": {
+        "php": "~8.0.0",
+        "ext-pdo": "*",
+        "ext-pdo_kdb": "*",
+        "topthink/think-orm": "4.0.51"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "..",
+            "options": {
+                "symlink": true,
+                "reference": "config",
+                "versions": {
+                    "topthink/think-orm": "4.0.51"
+                }
+            }
+        }
+    ],
+    "scripts": {
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "runners/php80 runners/run_delivery_matrix.php"
+        ]
+    }
+}

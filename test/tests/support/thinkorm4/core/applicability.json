@@ -1,0 +1,47 @@
+{
+  "kingbase_not_applicable": {
+    "ConnectionTest.php": {
+      "reason": "This source method calls an explicitly constructed think\\db\\connector\\Mysql, which uses PDO_MYSQL rather than the selected Kingbase connector. Its protocol/connection must not be silently replaced by the harness.",
+      "methods": [
+        "testExecuteSelect",
+        "testExecuteInsert",
+        "testExecuteUpdate",
+        "testExecuteDelete",
+        "testTransactionCommit",
+        "testTransactionRollback",
+        "testNestedTransactions",
+        "testParameterBinding",
+        "testGetLastInsertId",
+        "testGetNumRows",
+        "testGetFields",
+        "testGetTableInfo",
+        "testInvalidQuery",
+        "testInvalidExecute",
+        "testParameterBindingErrors",
+        "testConnectionReuse",
+        "testPreparedStatementReuse",
+        "testGetTables",
+        "testQueryStartTime"
+      ]
+    },
+    "DatabaseConnectorsTest.php": {
+      "reason": "This source method exercises a directly instantiated original Mysql connector/PDO_MYSQL connection; it cannot exercise Kingbase's PostgreSQL-family protocol without changing the original test.",
+      "methods": [
+        "testMysqlFieldsRetrieval",
+        "testMysqlTablesRetrieval",
+        "testMysqlTransactionSupport",
+        "testConnectorConfigValidation",
+        "testConnectorConnectionPooling",
+        "testConnectorErrorHandling",
+        "testConnectorCharsetHandling"
+      ]
+    },
+    "DbManagerTest.php": {
+      "reason": "This source method opens a real connection through its own DbManager configuration with type=mysql, bypassing the harness's Kingbase facade configuration.",
+      "methods": [
+        "testTransactionMethods"
+      ]
+    }
+  },
+  "policy": "Only the listed real PDO_MYSQL connection methods are not applicable to a Kingbase target. Constructor/configuration-only and SQLite methods remain unchanged and run; their success is not proof of Kingbase SQL/protocol coverage. Source methods and assertions are not modified."
+}

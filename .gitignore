@@ -1,6 +1,8 @@
 /vendor
+/kingbase-driver/
 composer.phar
 composer.lock
+!/test/composer.lock
 .DS_Store
 Thumbs.db
 /.idea

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "description": "交付范围只选择金仓三兼容模式。以下 ThinkORM 4 官方原样用例固定使用其它连接器或专测其配置，保留在原样套件中，不纳入交付运行。",
+  "official_core": {
+    "4.1.1": [
+      "testTransactionMethods",
+      "testMultipleConnectionTypes",
+      "testConnectionTypeResolution"
+    ],
+    "4.1.2": [
+      "testConnectionCreation",
+      "testGetConfig",
+      "testGetConfigSpecific",
+      "testSetCacheInterface",
+      "testClose",
+      "testExecuteSelect",
+      "testExecuteInsert",
+      "testExecuteUpdate",
+      "testExecuteDelete",
+      "testTransactionCommit",
+      "testTransactionRollback",
+      "testNestedTransactions",
+      "testParameterBinding",
+      "testGetLastInsertId",
+      "testGetNumRows",
+      "testGetFields",
+      "testGetTableInfo",
+      "testInvalidQuery",
+      "testInvalidExecute",
+      "testParameterBindingErrors",
+      "testConnectionReuse",
+      "testPreparedStatementReuse",
+      "testGetTables",
+      "testQueryStartTime"
+    ],
+    "4.1.3": [
+      "testMysqlConnector",
+      "testMysqlDsnGeneration",
+      "testSqliteConnector",
+      "testSqliteDsnFormats",
+      "testSqliteInMemoryOperations",
+      "testSqliteFieldsRetrieval",
+      "testConnectorParameterBinding",
+      "testMysqlFieldsRetrieval",
+      "testMysqlTablesRetrieval",
+      "testMysqlTransactionSupport",
+      "testConnectorConfigValidation",
+      "testConnectorConnectionPooling",
+      "testConnectorErrorHandling",
+      "testConnectorCharsetHandling"
+    ]
+  },
+  "official_core_replacements": {
+    "4.1.4::testAggregate@thinkorm4": "regression.mysql.aggregate-unordered@thinkorm4",
+    "4.1.7::testBreakReconnect@thinkorm4": "regression.mysql.tx.reconnect@thinkorm4",
+    "4.1.7::testTransactionSavepoint@thinkorm4": "regression.mysql.tx.savepoint@thinkorm4",
+    "4.1.7::testTransactionSavepointBreakReconnect@thinkorm4": "regression.mysql.tx.disconnect-in-savepoint@thinkorm4",
+    "4.3.3::testHasAndHasWhere@thinkorm4": "regression.mysql.relation-unordered@thinkorm4"
+  }
+}

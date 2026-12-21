@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 优先使用适配仓库根目录中的金仓驱动。
+branch_php_bin="${KS_TEST_PHP80_BIN:-php8.0}"
+if ! command -v "$branch_php_bin" >/dev/null 2>&1; then
+    printf '%s\n' '未找到 PHP 8.0，请设置 KS_TEST_PHP80_BIN。' >&2
+    exit 2
+fi
+
+suite_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+branch_runtime_override="${KS_TEST_RUNTIME_PATH:-}"
+branch_runtime_root="${branch_runtime_override:-$suite_root/runtime}"
+branch_driver_dir="$branch_runtime_root/installed/php80"
+if [[ -z "$branch_runtime_override" ]]; then
+    branch_project_root="$(dirname -- "$suite_root")"
+    branch_parent_driver="$(dirname -- "$branch_project_root")/kingbase-driver"
+    branch_checkout_driver="$branch_project_root/kingbase-driver"
+    if [[ -d "$branch_checkout_driver" ]]; then
+        branch_driver_dir="$branch_checkout_driver"
+    elif [[ -d "$branch_parent_driver" ]]; then
+        branch_driver_dir="$branch_parent_driver"
+    elif [[ ! -f "$branch_driver_dir/pdo_kdb.so" || ! -f "$branch_driver_dir/libkci.so.5" ]]; then
+        branch_driver_dir="$branch_checkout_driver"
+    fi
+fi
+if [[ ! -f "$branch_driver_dir/pdo_kdb.so" || ! -f "$branch_driver_dir/libkci.so.5" ]]; then
+    printf '请按 README 将 pdo_kdb.so 和 libkci.so.5 安装到 %s。\n' "$branch_driver_dir" >&2
+    exit 2
+fi
+
+if [[ -n "$branch_runtime_override" ]]; then
+    branch_runtime_root="$(cd -- "$branch_runtime_root" && pwd -P)"
+fi
+branch_driver_dir="$(cd -- "$branch_driver_dir" && pwd -P)"
+branch_lib_paths="$branch_driver_dir"
+if [[ -d "$branch_runtime_root/installed/oci-lib" ]]; then
+    branch_lib_paths="$branch_lib_paths:$branch_runtime_root/installed/oci-lib"
+fi
+export LD_LIBRARY_PATH="$branch_lib_paths${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+branch_ini="$suite_root/config/php.ini"
+export PHP_INI_SCAN_DIR=
+# 显式指定外部运行时的旧流程仍可使用其自带配置。
+if [[ -n "$branch_runtime_override" && "$branch_runtime_root" != "$suite_root/runtime" && -d "$branch_runtime_root/ini/php80" ]]; then
+    export KS_TEST_RUNTIME_PATH="$branch_runtime_root"
+    export PHP_INI_SCAN_DIR="$branch_runtime_root/ini/php80"
+    exec "$branch_php_bin" -c /dev/null "$@"
+fi
+exec "$branch_php_bin" -c "$branch_ini" -d "extension=$branch_driver_dir/pdo_kdb.so" "$@"

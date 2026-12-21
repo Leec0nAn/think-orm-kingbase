@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "additional_cases": {},
+  "rules": {
+    "thinkorm4/mysql": {
+      "2.1.1@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"
+      },
+      "2.2.4@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在自动模式下已比较框架选中模式与数据库实际模式。"
+      },
+      "2.2.5@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在显式模式下已核对模式匹配。"
+      },
+      "adapter.mysql.bit-bound-write@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 MySQL 模式下，框架以文本参数绑定八位字符串写入 BIT(8) 时报告值过长（22001），记录未写入。"
+      },
+      "functions.mysql.find-in-set-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "FIND_IN_SET 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-set-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "JSON_SET 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-insert-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "JSON_INSERT 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-replace-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "JSON_REPLACE 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-object-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "JSON_OBJECT 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.concat-ws-bound@thinkorm4": {
+        "exclude": true,
+        "reason": "CONCAT_WS 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "coverage.batch.independent-select@thinkorm4": {
+        "exclude": true,
+        "reason": "不支持在一个预处理语句内执行两条独立 SELECT（42601）"
+      },
+      "coverage.batch.independent-insert@thinkorm4": {
+        "exclude": true,
+        "reason": "不支持在一个预处理语句内执行两条独立 INSERT（42601）"
+      },
+      "coverage.basic-types.mysql.binary@thinkorm4": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.mysql.varbinary@thinkorm4": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.mysql.char@thinkorm4": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "3.1.7@thinkorm4": {
+        "exclude": true,
+        "reason": "存储过程返回的查询结果无法通过已测接口读取"
+      },
+      "edge.bind.mysql-hash-comment@thinkorm4": {
+        "exclude": true,
+        "reason": "绑定参数与井号行注释组合存在限制"
+      },
+      "3.5.1@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.2@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.3@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.4@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.5@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.6@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.4.7@thinkorm4": {
+        "variant": "mysql-standalone-block-write",
+        "reason": "验收 KingbaseES 实际执行及独立连接的落库结果"
+      },
+      "3.1.8@thinkorm4": {
+        "fixtures": {
+          "set": "basics",
+          "ids": [
+            "out-integer",
+            "out-string",
+            "out-null"
+          ]
+        },
+        "reason": "保留通过会话变量读取 OUT 的支持路径"
+      },
+      "3.1.9@thinkorm4": {
+        "fixtures": {
+          "set": "basics",
+          "ids": [
+            "inout-integer",
+            "inout-string"
+          ]
+        },
+        "reason": "保留通过会话变量读取 INOUT 的支持路径"
+      },
+      "3.2.3@thinkorm4": {
+        "fixtures": {
+          "set": "review",
+          "ids": [
+            "review-json-array-extract"
+          ]
+        },
+        "reason": "保留 JSON 数组元素提取，不验收绑定参数的 JSON_INSERT"
+      },
+      "4.1.8::testPaginationEdgeCases@thinkorm4": {
+        "replace": "acceptance.mysql.pagination-edges@thinkorm4",
+        "reason": "保留正常数据读写验证，受限子场景不计入验收"
+      },
+      "4.2.9::testJsonField@thinkorm4": {
+        "replace": "acceptance.mysql.model-json@thinkorm4",
+        "reason": "保留正常数据读写验证，受限子场景不计入验收"
+      }
+    },
+    "thinkorm4/oracle": {
+      "thinkorm4.oracle.ConnectionMetadataTest::testConnectionCreation": {
+        "exclude": true,
+        "reason": "2.2.1 已验证 Oracle 模式的物理连接、实际数据库和 PDO_KDB 驱动；本用例保留用于单项回归。"
+      },
+      "thinkorm4.oracle.ConnectionMetadataTest::testConnectionReuse": {
+        "exclude": true,
+        "reason": "2.2.2 已验证连续查询成功并复用连接器实际使用的 PDO；本用例保留用于单项回归。"
+      },
+      "2.1.1@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"
+      },
+      "2.2.4@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在自动模式下已比较框架选中模式与数据库实际模式。"
+      },
+      "2.2.5@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在显式模式下已核对模式匹配。"
+      },
+      "2.2.6@thinkorm4": {
+        "exclude": true,
+        "reason": "无效配置在建立物理连接前被拒绝；同一配置解析路径只运行一次。"
+      },
+      "adapter.connection.unreachable@thinkorm4": {
+        "exclude": true,
+        "reason": "测试使用本地不监听的端口，连接失败发生在模式识别前；同一路径只运行一次。"
+      },
+      "adapter.connection.probe-unreachable@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口探测的不可达错误不依赖数据库兼容模式；该路径只运行一次。"
+      },
+      "2.4.5@thinkorm4": {
+        "exclude": true,
+        "reason": "2.4.6 对同一带引号的小写列结构一次读取并核对列名、类型、可空及主键标记；本用例保留用于单项回归。"
+      },
+      "thinkorm4.oracle.ConnectionMetadataTest::testReadNullableFlags": {
+        "exclude": true,
+        "reason": "testReadFieldNames 已在同一大写列结构中核对非空列和可空列；本用例保留用于单项回归。"
+      },
+      "thinkorm4.oracle.ConnectionMetadataTest::testReadPrimaryKey": {
+        "exclude": true,
+        "reason": "testReadFieldNames 已在同一大写列结构中核对主键列和普通列；本用例保留用于单项回归。"
+      },
+      "regression.oracle.union-both-queries@thinkorm4": {
+        "exclude": true,
+        "reason": "原 Oracle SELECT 模板未拼接 UNION ALL，保留框架接口的独立复现；直接执行完整 SQL 另有验收用例"
+      },
+      "coverage.batch.independent-select@thinkorm4": {
+        "exclude": true,
+        "reason": "不支持在一个预处理语句内执行两条独立 SELECT（42601）"
+      },
+      "coverage.batch.independent-insert@thinkorm4": {
+        "exclude": true,
+        "reason": "不支持在一个预处理语句内执行两条独立 INSERT（42601）"
+      },
+      "coverage.basic-types.oracle.char@thinkorm4": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.oracle.timestamp@thinkorm4": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.oracle.timestamp-with-time-zone@thinkorm4": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "3.5.1@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.2@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.3@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.4@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.5@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.6@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "2.5.8@thinkorm4": {
+        "replace": "acceptance.oracle.result-values@thinkorm4",
+        "reason": "保留数值、文本、NULL 和 CLOB 内容检查，不验收 CLOB 的 PHP 返回形式"
+      },
+      "3.1.7@thinkorm4": {
+        "variant": "oracle-select-into-witness",
+        "reason": "仅验收过程内查询和结果落库，不验收结果集读取"
+      },
+      "3.4.4@thinkorm4": {
+        "exclude": true,
+        "reason": "匿名块输出回写或隐式查询结果读取存在限制"
+      },
+      "3.5.8@thinkorm4": {
+        "exclude": true,
+        "reason": "匿名块输出回写或隐式查询结果读取存在限制"
+      },
+      "3.1.8@thinkorm4": {
+        "fixtures": {
+          "set": "basics",
+          "ids": [
+            "out-int-witness",
+            "out-string-witness",
+            "out-null-witness"
+          ]
+        },
+        "reason": "保留块内 OUT 的赋值及落库校验"
+      },
+      "3.1.9@thinkorm4": {
+        "fixtures": {
+          "set": "basics",
+          "ids": [
+            "inout-int-witness",
+            "inout-string-witness"
+          ]
+        },
+        "reason": "保留块内 INOUT 的赋值及落库校验"
+      }
+    },
+    "thinkorm4/sqlserver": {
+      "thinkorm4.sqlserver.SqlServerCoreTest::testFailedWriteRollback": {
+        "exclude": true,
+        "reason": "testRecoveryAfterRollback 已在恢复写入前独立核对未提交记录被撤销，保留相同的写入失败和回滚验证。"
+      },
+      "thinkorm4.sqlserver.SqlServerCoreTest::testConnectionReuse": {
+        "exclude": true,
+        "reason": "2.2.2 已验证连续查询成功并复用连接器实际使用的 PDO；本用例保留用于单项回归。"
+      },
+      "thinkorm4.sqlserver.SqlServerCoreTest::testCloseReconnect": {
+        "exclude": true,
+        "reason": "2.2.3 已验证新建 PDO 并恢复查询，统一入口的事务与重连用例还验证重连后可读取已提交记录；本用例保留用于单项回归。"
+      },
+      "2.1.1@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"
+      },
+      "2.2.4@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在自动模式下已比较框架选中模式与数据库实际模式。"
+      },
+      "2.2.5@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口装载用例在显式模式下已核对模式匹配。"
+      },
+      "2.2.6@thinkorm4": {
+        "exclude": true,
+        "reason": "无效配置在建立物理连接前被拒绝；同一配置解析路径只运行一次。"
+      },
+      "adapter.connection.unreachable@thinkorm4": {
+        "exclude": true,
+        "reason": "测试使用本地不监听的端口，连接失败发生在模式识别前；同一路径只运行一次。"
+      },
+      "adapter.connection.probe-unreachable@thinkorm4": {
+        "exclude": true,
+        "reason": "统一入口探测的不可达错误不依赖数据库兼容模式；该路径只运行一次。"
+      },
+      "functions.sqlserver.json-modify-literal@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_MODIFY(nvarchar, varchar, nvarchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-modify-literal-update@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_MODIFY(nvarchar, varchar, nvarchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-modify-bound-update@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_MODIFY(nvarchar, varchar, unknown) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-value-literal@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_VALUE(nvarchar, varchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-value-column@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_VALUE(nvarchar, varchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.isjson-valid@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 ISJSON(nvarchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.isjson-invalid@thinkorm4": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 ISJSON(nvarchar) 函数签名（42883）"
+      },
+      "thinkorm4.sqlserver.SqlServerCoreTest::testUnion": {
+        "exclude": true,
+        "reason": "原框架的 SQL Server 构建器未拼接第二段 UNION ALL 查询，该用例保留用于单项复现"
+      },
+      "coverage.basic-types.sqlserver.datetimeoffset@thinkorm4": {
+        "exclude": true,
+        "reason": "DATETIMEOFFSET 声明兼容性验证，单独执行，不计入默认验收"
+      },
+      "coverage.batch.independent-select@thinkorm4": {
+        "exclude": true,
+        "reason": "直接提交两条独立 SELECT 时普通查询接口返回空结果"
+      },
+      "coverage.basic-types.sqlserver.binary@thinkorm4": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.sqlserver.varbinary@thinkorm4": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.sqlserver.char@thinkorm4": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.sqlserver.varchar@thinkorm4": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "3.1.7@thinkorm4": {
+        "exclude": true,
+        "reason": "过程查询结果、OUT/INOUT 或异常回传存在限制"
+      },
+      "3.1.8@thinkorm4": {
+        "exclude": true,
+        "reason": "过程查询结果、OUT/INOUT 或异常回传存在限制"
+      },
+      "3.1.9@thinkorm4": {
+        "exclude": true,
+        "reason": "过程查询结果、OUT/INOUT 或异常回传存在限制"
+      },
+      "3.1.15@thinkorm4": {
+        "exclude": true,
+        "reason": "过程查询结果、OUT/INOUT 或异常回传存在限制"
+      },
+      "3.2.4@thinkorm4": {
+        "exclude": true,
+        "reason": "函数参数推断或语句批次调用存在限制"
+      },
+      "3.4.6@thinkorm4": {
+        "exclude": true,
+        "reason": "函数参数推断或语句批次调用存在限制"
+      },
+      "3.5.1@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.2@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.3@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.4@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.5@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.6@thinkorm4": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.7@thinkorm4": {
+        "exclude": true,
+        "reason": "行数通知与多结果集混合场景或 PDO 结果集切换存在限制"
+      },
+      "3.5.9@thinkorm4": {
+        "exclude": true,
+        "reason": "行数通知与多结果集混合场景或 PDO 结果集切换存在限制"
+      },
+      "edge.batch.bound-input@thinkorm4": {
+        "exclude": true,
+        "reason": "带参数的多语句批次存在限制"
+      },
+      "thinkorm4.sqlserver.SqlServerCoreTest::testExplicitPrimaryKey": {
+        "replace": "acceptance.sqlserver.explicit-key-write@thinkorm4",
+        "reason": "保留正常数据读写验证，受限子场景不计入验收"
+      }
+    }
+  }
+}

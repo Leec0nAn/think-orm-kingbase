@@ -1,0 +1,29 @@
+{
+  "recorded_on": "2026-11-17",
+  "new_test_files": 37,
+  "source_test_methods": 312,
+  "source_body_preserved": true,
+  "source_assertions_preserved": true,
+  "source_and_copy_sha256_match": true,
+  "test_class_matches_file_basename": true,
+  "php_runtime": "PHP 8.0.30 NTS with the 2026-11-04 current driver wrapper",
+  "test_file_lint": {
+    "files_checked": 37,
+    "passed": 37,
+    "failed": 0
+  },
+  "support_files": {
+    "functions.php": "Copied unchanged; PHP 8.0 lint passed",
+    "stubs/UserStatus.php": "Copied unchanged; PHP 8.1 enum syntax; PHP 8.0 cannot parse this optional fixture",
+    "bootstrap.php": "New local support loader; no DB configuration or physical connection"
+  },
+  "enum_runtime_condition": {
+    "source_test": "ModelFieldTypeTest::testEnumType",
+    "upstream_skip_retained": "PHP_VERSION_ID < 80100",
+    "model_condition_retained": "FieldTypeModel only installs UserStatus on PHP >= 8.1",
+    "support_loading": "Lazy only; no eager enum require on PHP 8.0"
+  },
+  "database_tests_executed": false,
+  "source_production_files_modified": false,
+  "runtime_guidance": "Run each source test file in an isolated PHP process against a disposable database/schema; fixed test_* DROP/TRUNCATE SQL is unchanged"
+}
