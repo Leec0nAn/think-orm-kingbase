@@ -1,5 +1,8 @@
 <?php
 /** 并行启动本框架三组 PHPUnit 交付执行；不改变各组用例、断言或退出码。 */
+require_once __DIR__ . '/run_phpunit.php';
+
+use KingbaseTestSuite\Support\TestLayout;
 
 function matrixLine($tag, $payload)
 {
@@ -38,7 +41,8 @@ function matrixGroupResult($results, array $job, $exit, array $statuses)
         throw new RuntimeException('缺少完整的 PHPUnit 结果目录');
     }
     $report = realpath($reports[1][0] . '/summary.json');
-    if (!$report || dirname(dirname($report)) !== $results || !is_file($report)) {
+    if (!$report || dirname(dirname($report)) !== $results || !is_file($report)
+        || $report !== $reports[1][0] . '/summary.json' || strpos(basename(dirname($report)), 'phpunit-') !== 0) {
         throw new RuntimeException('缺少可用的 PHPUnit summary.json');
     }
     $summary = json_decode(file_get_contents($report), true);
@@ -47,16 +51,48 @@ function matrixGroupResult($results, array $job, $exit, array $statuses)
         || $summary['mode'] !== $job['mode'] || !is_array($summary['tests']) || !$summary['tests'] || !is_array($summary['counts'])) {
         throw new RuntimeException('PHPUnit 汇总缺失或不属于该交付分组');
     }
-    $counts = array();
-    $seen = array();
-    foreach ($summary['tests'] as $test) {
-        if (!is_array($test) || !isset($test['id'], $test['status']) || !is_string($test['id'])
-            || isset($seen[$test['id']]) || !is_string($test['status']) || !in_array($test['status'], $statuses, true)) {
-            throw new RuntimeException('PHPUnit 用例编号重复或状态不合法');
+    // 重新使用同一验收清单，防止缺少、重复或替换用例的报告仍显示全部通过。
+    if (count($summary['tests']) !== count($job['rows'])) {
+        throw new RuntimeException('PHPUnit 汇总用例数量与交付范围不一致');
+    }
+    preg_match_all('/^\[STATUS\] ([^\r\n]+)\r?$/m', $output, $reported);
+    $counts = $expectedStatus = array();
+    $assertions = 0;
+    foreach ($job['rows'] as $index => $row) {
+        $test = $summary['tests'][$index] ?? null;
+        if (!is_array($test)) throw new RuntimeException('缺少交付用例结果：' . $row['id']);
+        foreach (array('id', 'klass', 'method', 'execution', 'framework', 'modes', 'acceptance_selection', 'replaces_official') as $key) {
+            if (($test[$key] ?? null) !== ($row[$key] ?? null)) {
+                throw new RuntimeException('PHPUnit 用例与交付清单不一致：' . $row['id'] . ' (' . $key . ')');
+            }
         }
-        $seen[$test['id']] = true;
+        $file = TestLayout::resolve($row['file']);
+        if ($file === false || !in_array($test['file'] ?? null, array($row['file'], $file), true)) {
+            throw new RuntimeException('PHPUnit 用例文件与交付清单不一致：' . $row['id']);
+        }
+        if (!isset($test['status'], $test['assertions']) || !in_array($test['status'], $statuses, true)
+            || !is_int($test['assertions']) || $test['assertions'] < 0) {
+            throw new RuntimeException('PHPUnit 用例状态或断言数不合法：' . $row['id']);
+        }
+        if ($test['status'] === 'PASS' && ($test['assertions'] === 0
+            || ($test['executor'] ?? null) !== 'PHPUnit' || ($test['exit_code'] ?? null) !== 0)) {
+            throw new RuntimeException('通过的用例缺少有效 PHPUnit 断言：' . $row['id']);
+        }
         $status = $test['status'];
+        $expectedStatus[] = $row['id'] . ' ' . $status;
+        $assertions += $test['assertions'];
         $counts[$status] = isset($counts[$status]) ? $counts[$status] + 1 : 1;
+    }
+    if ($reported[1] !== $expectedStatus) {
+        throw new RuntimeException('分组日志与 PHPUnit 汇总的用例结果不一致');
+    }
+    if (isset($job['isolated_database'])) {
+        $isolation = $summary['isolation'] ?? null;
+        if (!is_array($isolation) || ($isolation['database'] ?? null) !== $job['isolated_database']
+            || ($isolation['created'] ?? false) !== true || ($isolation['cleaned'] ?? false) !== true) {
+            throw new RuntimeException('本轮 MySQL 隔离库未确认创建并清理，见分组日志');
+        }
+        $result['isolation'] = $isolation;
     }
     $declared = $summary['counts'];
     ksort($counts);
@@ -64,7 +100,7 @@ function matrixGroupResult($results, array $job, $exit, array $statuses)
     if ($declared !== $counts || $exit !== (array_diff(array_keys($counts), array('PASS', 'NOT_APPLICABLE')) ? 1 : 0)) {
         throw new RuntimeException('退出码、用例结果与 PHPUnit 计数不一致');
     }
-    return $result + array('status' => 'COMPLETE', 'counts' => $counts, 'summary' => $report);
+    return $result + array('status' => 'COMPLETE', 'counts' => $counts, 'assertions' => $assertions, 'summary' => $report);
 }
 
 function matrixRun()
@@ -84,14 +120,19 @@ function matrixRun()
     $statuses = array('PASS', 'FAIL', 'LIMITATION', 'BLOCKED', 'NOT_APPLICABLE', 'PROCESS_ERROR', 'CLEANUP_FAILED');
     $jobs = array();
     $framework = 'thinkorm4';
+    $selected = array();
     foreach (array('mysql', 'oracle', 'sqlserver') as $mode) {
+        $selected[$mode] = suiteSelectedRows($root, suiteOptions(array('run_phpunit.php', '--run', '--delivery',
+            '--framework', $framework, '--mode', $mode)));
+    }
+    foreach ($selected as $mode => $rows) {
         $group = $framework . '-' . $mode;
         $log = $directory . '/' . $group . '.log';
         $args = array($root . '/runners/php80', $root . '/runners/run_phpunit.php', '--run', '--delivery',
             '--framework', $framework, '--mode', $mode);
         $job = array('group' => $group, 'framework' => $framework, 'mode' => $mode, 'log' => $log,
             'exit_file' => $directory . '/' . $group . '.exit', 'partial' => '', 'reported' => 0,
-            'result' => null, 'launch_error' => null);
+            'result' => null, 'launch_error' => null, 'rows' => $rows);
         if ($mode === 'mysql') {
             $job['isolated_database'] = 'ksuite_delivery_' . $tag;
             $args = array_merge($args, array('--isolated-database', $job['isolated_database'], '--create-database'));
@@ -154,6 +195,7 @@ function matrixRun()
 
     $totals = array_fill_keys($statuses, 0);
     $errors = 0;
+    $assertions = 0;
     $nonzero = false;
     foreach ($jobs as $job) {
         $result = $job['result'];
@@ -164,6 +206,7 @@ function matrixRun()
         }
         if ($result['exit_code'] !== 0) $nonzero = true;
         foreach ($result['counts'] as $status => $count) $totals[$status] += $count;
+        $assertions += $result['assertions'];
     }
     $executed = $totals['PASS'] + $totals['FAIL'] + $totals['LIMITATION'] + $totals['CLEANUP_FAILED'];
     $total = array_sum($totals);
@@ -172,13 +215,14 @@ function matrixRun()
         'runner_error_groups' => $errors, 'total' => $total, 'executed' => $executed, 'applicable' => $applicable,
         'execution_rate' => $errors === 0 && $applicable > 0 ? round(100 * $executed / $applicable, 2) : null,
         'pass_rate' => $errors === 0 && $executed > 0 ? round(100 * $totals['PASS'] / $executed, 2) : null,
-        'counts' => $totals, 'evidence' => $directory));
+        'counts' => $totals, 'assertions' => $assertions, 'evidence' => $directory));
     return $errors ? 2 : ($nonzero ? 1 : 0);
 }
 
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') !== __FILE__) return;
 if ($argv === array($argv[0], '--help')) {
     echo "用法：runners/php80 runners/run_delivery_matrix.php\n";
-    echo "并行运行 ThinkORM 4 三种金仓兼容模式的交付用例；MySQL 自动新建本次隔离库。\n";
+    echo "并行运行 ThinkORM 4 三种金仓兼容模式的交付用例；MySQL 自动创建并清理本次隔离库。\n";
     echo "退出码：0=分组全部完成且无失败，1=已完成分组中有未通过用例，2=至少一个分组未能完成。\n";
     exit(0);
 }

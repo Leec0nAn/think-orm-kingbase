@@ -40,4 +40,4 @@ runners/php80 runners/run_phpunit.php --run --delivery \
   --auto-isolated-database
 ```
 
-指定测试类时，填写数据库模式及类名。用例与测试类的对应关系见 [PLAN-INDEX.md](PLAN-INDEX.md)。测试结果保存在 `results/`。
+指定测试类时，填写数据库模式及类名。用例与测试类的对应关系见 [PLAN-INDEX.md](PLAN-INDEX.md)。测试结果保存在 `results/`。MySQL 原框架测试使用本轮新建的隔离库，测试结束后自动清理。
