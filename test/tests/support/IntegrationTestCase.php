@@ -20,6 +20,10 @@ abstract class IntegrationTestCase
 
     public function __construct($framework,$mode,$backend,$keep=false)
     {
+        if ($framework !== 'thinkorm4' || $backend !== 'kingbase'
+            || !in_array($mode, array('mysql','oracle','sqlserver','pg'), true)) {
+            throw new \InvalidArgumentException('Invalid ThinkORM 4 Kingbase target');
+        }
         $this->frameworkName=$framework; $this->modeName=$mode; $this->backendName=$backend; $this->keep=$keep;
     }
     public function framework() { return $this->frameworkName; }
@@ -200,19 +204,12 @@ abstract class IntegrationTestCase
         $factory=($set==='basics' ? 'routine_cases_' : 'review_cases_').$mode;
         $prefix='RP'.strtoupper(substr(md5(uniqid('',true)),0,10));
         $selected=null;
-        foreach (call_user_func($factory,$this->backendName,$prefix) as $candidate) if ($candidate['id']===$id) $selected=$candidate;
+        foreach (call_user_func($factory,$prefix) as $candidate) if ($candidate['id']===$id) $selected=$candidate;
         if (!$selected) throw new \InvalidArgumentException('Unknown fixture '.$mode.'/'.$set.'/'.$id);
         $this->log('ROUTINE_CASE',array('set'=>$set,'id'=>$id,'description'=>$selected['description']));
         if (!empty($selected['boundary'])) {
             $this->recordLimitation('Database syntax boundary',array('fixture'=>$id,'reason'=>isset($selected['reason']) ? $selected['reason'] : 'Unsupported original form'));
             $this->assertTrue(true,'Boundary fixture explicitly declared'); return;
-        }
-        $short=$this->frameworkName==='thinkorm4' ? 'orm' : 'tp32';
-        if (isset($selected['frameworks']) && !in_array($short,$selected['frameworks'],true)) $this->notApplicable('Original framework does not expose this fixture interface');
-        if ($short==='tp32') foreach ($selected['steps'] as $step) {
-            if ($step['api']==='out_bind' || (in_array($step['api'],array('execute','query'),true) && !empty($step['bind']))) {
-                $this->notApplicable('ThinkPHP 3.2.5 raw interfaces do not expose binding arrays or PHP OUT write-back');
-            }
         }
         $c=$this->context();
         if ($mode==='mysql') {
@@ -285,9 +282,7 @@ abstract class IntegrationTestCase
     private function fixtureObjectExists($c,$object)
     {
         $name=$c->observerPDO()->quote($object['name']); $kind=$object['kind'];
-        if ($this->backendName==='native' && $this->modeName==='oracle') $sql='SELECT COUNT(*) FROM user_objects WHERE object_name='.$name.' AND object_type='.$c->observerPDO()->quote($kind);
-        elseif ($kind==='TABLE') $sql='SELECT COUNT(*) FROM information_schema.tables WHERE lower(table_name)=lower('.$name.')';
-        elseif ($this->backendName==='native' && $this->modeName==='sqlserver') $sql="SELECT COUNT(*) FROM sys.objects WHERE name=".$name." AND type IN ('P','FN','IF','TF')";
+        if ($kind==='TABLE') $sql='SELECT COUNT(*) FROM information_schema.tables WHERE lower(table_name)=lower('.$name.')';
         else $sql='SELECT COUNT(*) FROM information_schema.routines WHERE lower(routine_name)=lower('.$name.')';
         return (int)$c->observerPDO()->query($sql)->fetchColumn()>0;
     }

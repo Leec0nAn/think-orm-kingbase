@@ -1,7 +1,7 @@
 <?php
 namespace KingbaseTestSuite\Support;
 
-/** ThinkORM 4测试专用基类，不接受切换为ThinkPHP执行。 */
+/** ThinkORM 4 测试专用基类。 */
 abstract class ThinkORM4TestCase extends IntegrationTestCase
 {
     const FRAMEWORK = 'thinkorm4';

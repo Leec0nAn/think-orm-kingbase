@@ -1,9 +1,9 @@
 <?php
-// Review additions: submit unchanged native MySQL SQL, never rewrite a function parameter.
+// Kingbase MySQL review fixtures: preserve SQL and function parameters.
 // JSON_INSERT expectations follow the MySQL 8.0 JSON modification reference:
 // https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html
 // Existing paths stay unchanged; numeric 2 and text '2' are different JSON values.
-function review_cases_mysql($backend, $prefix)
+function review_cases_mysql($prefix)
 {
     if (!preg_match('/^RP[A-F0-9]{10}$/D', $prefix)) throw new InvalidArgumentException('Unexpected review fixture prefix');
     $cases = array();
@@ -166,7 +166,6 @@ function review_cases_mysql($backend, $prefix)
     ) as $id => $description) {
         list($c, $s) = $base($id, 'procedure_bound_input', $description);
         $t = $s . 'T'; $p = $s . 'P';
-        $c['frameworks'] = array('orm');
         $c['setup'] = array($plainTable($t), $object('PROCEDURE', $p,
             'CREATE PROCEDURE `' . $p . '`(IN p_id INT,IN p_label VARCHAR(100)) BEGIN INSERT INTO `'
             . $t . '` (`id`,`label`) VALUES (p_id,p_label); END'));

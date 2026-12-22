@@ -6,13 +6,9 @@ final class PhpUnitRuntime
 {
     public static function load($framework)
     {
-        $legacy = $framework === 'thinkphp3.2.5';
-        $expected = $legacy ? '5.7' : '9.6';
-        $phar = getenv($legacy ? 'KS_PHPUNIT5_PHAR' : 'KS_PHPUNIT9_PHAR');
-        if ($phar === false || $phar === '') {
-            $phar = Bootstrap::root() . '/runtime/installed/phpunit/phpunit-'
-                . ($legacy ? '5.7.27' : '9.6.34') . '.phar';
-        }
+        if ($framework !== 'thinkorm4') throw new \InvalidArgumentException('Unknown framework: ' . $framework);
+        $expected = '9.6.34';
+        $phar = Bootstrap::root() . '/runtime/installed/phpunit/phpunit-' . $expected . '.phar';
         if (!is_file($phar) || !is_readable($phar)) {
             throw new EnvironmentException('未找到 PHPUnit ' . $expected . '：' . $phar);
         }
@@ -21,15 +17,14 @@ final class PhpUnitRuntime
             || !extension_loaded('tokenizer')) {
             throw new EnvironmentException('PHPUnit 所需扩展未加载：请通过测试工程的 PHP 运行时入口执行');
         }
-        // PHPUnit 5 的 PHAR 也可作为库加载，但会输出入口的 shebang。
         ob_start();
         try {
             require_once $phar;
         } finally {
             ob_end_clean();
         }
-        $version = $legacy ? \PHPUnit_Runner_Version::id() : \PHPUnit\Runner\Version::id();
-        if (strpos($version, $expected . '.') !== 0) {
+        $version = \PHPUnit\Runner\Version::id();
+        if ($version !== $expected) {
             throw new EnvironmentException('PHPUnit 版本不符：要求 ' . $expected . '，实际为 ' . $version);
         }
         return $version;

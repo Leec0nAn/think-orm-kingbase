@@ -11,13 +11,6 @@ trait ProgramFixtures
         }
     }
 
-    protected function programRequireResultSets()
-    {
-        if ($this->framework() === 'thinkphp3.2.5' && $this->mode() !== 'mysql') {
-            $this->notApplicable('ThinkPHP 3.2.5 Oracle and Sqlsrv drivers do not provide procedure() result collection.');
-        }
-    }
-
     protected function programCreateTable($suffix)
     {
         $ctx = $this->context();

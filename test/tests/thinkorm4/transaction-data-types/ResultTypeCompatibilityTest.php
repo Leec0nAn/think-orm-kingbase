@@ -17,7 +17,7 @@ class ResultTypeCompatibilityTest extends \KingbaseTestSuite\Support\ThinkORM4Te
         $row = $this->singleResultRow($rows);
         // 按当前框架的原生数据库返回约定固定PHP类型。
         $expected = array('iv' => 42, 'fv' => 1.25, 'dv' => 1.25, 'bv' => 1);
-        foreach ($expected as $field => $value) $this->assertSame($value, $row[$field], $field . ' must match the native framework PHP type and value');
+        foreach ($expected as $field => $value) $this->assertSame($value, $row[$field], $field . ' must match the framework PHP type and value');
         $this->assertSame('12.500', $row['decv']);
         $this->assertSame('00123', $row['textv']);
         $this->assertSame(null, $row['nullv']);
@@ -55,7 +55,7 @@ class ResultTypeCompatibilityTest extends \KingbaseTestSuite\Support\ThinkORM4Te
         $rows = $context->query('SELECT [smallv],[intv],[bigv] FROM ' . $context->quoteIdentifier($table));
         $row = $this->singleResultRow($rows);
         $expected = array('smallv' => '-7', 'intv' => '42', 'bigv' => '244791959321042944');
-        foreach ($expected as $field => $value) $this->assertSame($value, $row[$field], 'Default integer results must preserve native string types');
+        foreach ($expected as $field => $value) $this->assertSame($value, $row[$field], 'Default integer results must preserve expected string types');
         $this->log('sqlserver_default_integer_types', array('values' => $row, 'types' => array_map('gettype', $row)));
     }
 

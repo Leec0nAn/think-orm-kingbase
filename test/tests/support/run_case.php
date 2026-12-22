@@ -6,6 +6,7 @@ use KingbaseTestSuite\Support\Bootstrap;
 use KingbaseTestSuite\Support\EnvironmentException;
 use KingbaseTestSuite\Support\PhpUnitRuntime;
 use KingbaseTestSuite\Support\PhpUnitScenarioTest;
+use KingbaseTestSuite\Support\TestLayout;
 
 ini_set('display_errors', '0');
 ini_set('zend.exception_ignore_args', '1');
@@ -17,16 +18,15 @@ foreach (array('file', 'class', 'method', 'framework', 'mode', 'backend', 'repor
         exit(2);
     }
 }
-$root = Bootstrap::root();
 $file = realpath($options['file']);
-if (!$file || !is_file($file) || strpos($file, $root . '/tests/' . $options['framework'] . '/') !== 0
+if (!$file || !TestLayout::isIntegrationFile($file) || TestLayout::classFile($options['class']) !== $file
     || !preg_match('/^test[A-Za-z0-9_]+$/D', $options['method'])
-    || !in_array($options['framework'], array('thinkphp3.2.5', 'thinkorm4'), true)
+    || $options['framework'] !== 'thinkorm4'
     || (!in_array($options['mode'], array('mysql', 'oracle', 'sqlserver'), true)
         && !($options['mode'] === 'pg' && $options['backend'] === 'kingbase'
-             && basename($file) === 'ModeConfigurationPriorityTest.php'
+             && $options['class'] === 'KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ModeConfigurationPriorityTest'
              && $options['method'] === 'testRejectPostgresqlModeEndpoint'))
-    || !in_array($options['backend'], array('kingbase', 'native'), true)) {
+    || $options['backend'] !== 'kingbase') {
     fwrite(STDERR, "Invalid test source, framework, mode or backend.\n");
     exit(2);
 }
@@ -79,8 +79,7 @@ try {
     $suite = new \PHPUnit\Framework\TestSuite();
     $suite->setName('KingbaseES framework compatibility');
     $suite->addTest($test);
-    $result = $options['framework'] === 'thinkphp3.2.5'
-        ? new \PHPUnit_Framework_TestResult() : new \PHPUnit\Framework\TestResult();
+    $result = new \PHPUnit\Framework\TestResult();
     // 自编用例原本使用 PHP 自身的诊断规则；不改变告警、断言和异常的边界。
     foreach (array('Errors', 'Notices', 'Warnings', 'Deprecations') as $kind) {
         $option = 'convert' . $kind . 'ToExceptions';

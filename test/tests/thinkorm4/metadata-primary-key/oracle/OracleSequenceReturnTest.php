@@ -11,14 +11,7 @@ class OracleSequenceReturnTest extends \KingbaseTestSuite\Support\ThinkORM4TestC
         $context = $this->context();
         $sequence = $context->uniqueName('sequence');
         $table = $context->uniqueName('sequence_row');
-        try {
-            $context->execute('CREATE SEQUENCE ' . $context->quoteIdentifier($sequence) . ' START WITH 100 INCREMENT BY 1');
-        } catch (\Exception $error) {
-            if ($context->backend() === 'native' && strpos($error->getMessage(), 'ORA-01031') !== false) {
-                throw new \KingbaseTestSuite\Support\EnvironmentException('The native Oracle test account lacks CREATE SEQUENCE; original error: ' . $error->getMessage());
-            }
-            throw $error;
-        }
+        $context->execute('CREATE SEQUENCE ' . $context->quoteIdentifier($sequence) . ' START WITH 100 INCREMENT BY 1');
         $context->trackObject('SEQUENCE', $sequence);
         $context->execute('CREATE TABLE ' . $context->quoteIdentifier($table) . ' ("id" NUMBER(10) PRIMARY KEY, "label" VARCHAR2(40))');
         $context->trackObject('TABLE', $table);

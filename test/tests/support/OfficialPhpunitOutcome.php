@@ -3,7 +3,7 @@ namespace KingbaseTestSuite\Support;
 
 /**
  * 分类仅依据原样用例的 PHPUnit 流程和测试前置条件，不改业务断言。
- * 调度入口兼容 PHP 5.6；子进程使用固定 ThinkORM 运行时。
+ * 调度入口和子进程使用固定的 ThinkORM 测试运行时。
  */
 final class OfficialPhpunitOutcome
 {

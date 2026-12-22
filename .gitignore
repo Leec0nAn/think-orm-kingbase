@@ -5,8 +5,10 @@ composer.lock
 !/test/composer.lock
 .DS_Store
 Thumbs.db
-/.idea
-/.vscode
-/.settings
+.idea/
+.vscode/
+.settings/
+*.code-workspace
+*.iml
 /.claude
 .phpunit.result.cache

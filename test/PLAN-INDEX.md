@@ -5,10 +5,10 @@
 ## 用例分类
 
 - 适配专项：五大功能模块中针对金仓适配点的验证。
-- 原框架功能回归：`framework-regression/`，验证原有功能。
+- 原框架功能回归：直接复用仓库上游 MySQL 原样用例 `../tests/orm/`；其他金仓模式回归位于 `framework-regression/`。
 - 非需求验证：`non-requirement/`，验证存储程序、结果集和兼容边界。
 
-在 `sql-generation-execution/`、`metadata-primary-key/` 和原框架回归包中，单模式用例文件放在对应的 `mysql/`、`oracle/` 或 `sqlserver/` 目录，覆盖多个模式的文件放在 `shared/`。每条用例的适用范围见表中的「模式」。
+在 `sql-generation-execution/`、`metadata-primary-key/` 和本地原框架回归包中，单模式用例文件放在对应的 `mysql/`、`oracle/` 或 `sqlserver/` 目录，覆盖多个模式的文件放在 `shared/`。每条用例的适用范围见表中的「模式」。
 
 ## 运行范围
 
@@ -118,31 +118,31 @@
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
-| `framework-regression/mysql/` | [DbTest.php](tests/thinkorm4/framework-regression/mysql/DbTest.php) | `testWhereIn()` | mysql | `4.1.4::testWhereIn@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [QueryBuilderAdvancedTest.php](tests/thinkorm4/framework-regression/mysql/QueryBuilderAdvancedTest.php) | `testFieldAlias()` | mysql | `4.1.5::testFieldAlias@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [ModelMorphTest.php](tests/thinkorm4/framework-regression/mysql/ModelMorphTest.php) | `testMorphOne()` | mysql | `4.3.4::testMorphOne@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [ModelMorphTest.php](tests/thinkorm4/framework-regression/mysql/ModelMorphTest.php) | `testMorphMany()` | mysql | `4.3.4::testMorphMany@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [ModelRelationSoftDeleteTest.php](tests/thinkorm4/framework-regression/mysql/ModelRelationSoftDeleteTest.php) | `testMorphManyWithSoftDelete()` | mysql | `4.3.8::testMorphManyWithSoftDelete@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [QueryBuilderAdvancedTest.php](tests/thinkorm4/framework-regression/mysql/QueryBuilderAdvancedTest.php) | `testSimpleJoin()` | mysql | `4.1.5::testSimpleJoin@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [QueryBuilderAdvancedTest.php](tests/thinkorm4/framework-regression/mysql/QueryBuilderAdvancedTest.php) | `testSubQuery()` | mysql | `4.1.5::testSubQuery@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [DbTest.php](../tests/orm/DbTest.php) | `testWhereIn()` | mysql | `4.1.4::testWhereIn@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [QueryBuilderAdvancedTest.php](../tests/orm/QueryBuilderAdvancedTest.php) | `testFieldAlias()` | mysql | `4.1.5::testFieldAlias@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelMorphTest.php](../tests/orm/ModelMorphTest.php) | `testMorphOne()` | mysql | `4.3.4::testMorphOne@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelMorphTest.php](../tests/orm/ModelMorphTest.php) | `testMorphMany()` | mysql | `4.3.4::testMorphMany@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelRelationSoftDeleteTest.php](../tests/orm/ModelRelationSoftDeleteTest.php) | `testMorphManyWithSoftDelete()` | mysql | `4.3.8::testMorphManyWithSoftDelete@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [QueryBuilderAdvancedTest.php](../tests/orm/QueryBuilderAdvancedTest.php) | `testSimpleJoin()` | mysql | `4.1.5::testSimpleJoin@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [QueryBuilderAdvancedTest.php](../tests/orm/QueryBuilderAdvancedTest.php) | `testSubQuery()` | mysql | `4.1.5::testSubQuery@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
 | `framework-regression/mysql/` | [MySqlUnorderedResultsTest.php](tests/thinkorm4/framework-regression/mysql/MySqlUnorderedResultsTest.php) | `testAggregate()` | mysql | `regression.mysql.aggregate-unordered@thinkorm4` | 验收 |
 | `framework-regression/mysql/` | [MySqlQueryRegressionTest.php](tests/thinkorm4/framework-regression/mysql/MySqlQueryRegressionTest.php) | `testUnionAllIncludesBothQueries()` | mysql | `regression.mysql.union-both-queries@thinkorm4` | 验收 |
 | `framework-regression/mysql/` | [MySqlQueryRegressionTest.php](tests/thinkorm4/framework-regression/mysql/MySqlQueryRegressionTest.php) | `testOrderedOffsetAndPage()` | mysql | `regression.mysql.ordered-offset-page@thinkorm4` | 验收 |
-| `framework-regression/mysql/` | [ModelTest.php](tests/thinkorm4/framework-regression/mysql/ModelTest.php) | `testCreate()` | mysql | `4.2.1::testCreate@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [ModelTest.php](tests/thinkorm4/framework-regression/mysql/ModelTest.php) | `testUpdate()` | mysql | `4.2.1::testUpdate@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [ModelTest.php](tests/thinkorm4/framework-regression/mysql/ModelTest.php) | `testDelete()` | mysql | `4.2.1::testDelete@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelTest.php](../tests/orm/ModelTest.php) | `testCreate()` | mysql | `4.2.1::testCreate@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelTest.php](../tests/orm/ModelTest.php) | `testUpdate()` | mysql | `4.2.1::testUpdate@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelTest.php](../tests/orm/ModelTest.php) | `testDelete()` | mysql | `4.2.1::testDelete@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
 | `framework-regression/mysql/` | [MySqlQueryRegressionTest.php](tests/thinkorm4/framework-regression/mysql/MySqlQueryRegressionTest.php) | `testInsertAllWritesEveryRow()` | mysql | `regression.mysql.insert-all@thinkorm4` | 验收 |
-| `framework-regression/mysql/` | [DbTest.php](tests/thinkorm4/framework-regression/mysql/DbTest.php) | `testException()` | mysql | `4.1.4::testException@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [StreamQueryTest.php](tests/thinkorm4/framework-regression/mysql/StreamQueryTest.php) | `testUnbufferedCursor()` | mysql | `4.4.2::testUnbufferedCursor@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [StreamQueryTest.php](tests/thinkorm4/framework-regression/mysql/StreamQueryTest.php) | `testMySQLUnbufferedFeatures()` | mysql | `4.4.2::testMySQLUnbufferedFeatures@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [StreamQueryTest.php](tests/thinkorm4/framework-regression/mysql/StreamQueryTest.php) | `testBasicCursor()` | mysql | `4.4.2::testBasicCursor@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [DbTest.php](tests/thinkorm4/framework-regression/mysql/DbTest.php) | `testColumn()` | mysql | `4.1.4::testColumn@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [DbTest.php](../tests/orm/DbTest.php) | `testException()` | mysql | `4.1.4::testException@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [StreamQueryTest.php](../tests/orm/StreamQueryTest.php) | `testUnbufferedCursor()` | mysql | `4.4.2::testUnbufferedCursor@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [StreamQueryTest.php](../tests/orm/StreamQueryTest.php) | `testMySQLUnbufferedFeatures()` | mysql | `4.4.2::testMySQLUnbufferedFeatures@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [StreamQueryTest.php](../tests/orm/StreamQueryTest.php) | `testBasicCursor()` | mysql | `4.4.2::testBasicCursor@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [DbTest.php](../tests/orm/DbTest.php) | `testColumn()` | mysql | `4.1.4::testColumn@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
 | `framework-regression/mysql/` | [MySqlTableListTest.php](tests/thinkorm4/framework-regression/mysql/MySqlTableListTest.php) | `testReadTableNames()` | mysql | `regression.metadata.mysql-tables@thinkorm4` | 验收 |
 | `framework-regression/mysql/` | [MySqlQueryRegressionTest.php](tests/thinkorm4/framework-regression/mysql/MySqlQueryRegressionTest.php) | `testOuterJoinsRetainUnmatchedRows()` | mysql | `regression.mysql.outer-join-unmatched-rows@thinkorm4` | 验收：左右外连接都保留未匹配记录，相对侧字段为 NULL。 |
 | `framework-regression/mysql/` | [MySqlTransactionRecoveryTest.php](tests/thinkorm4/framework-regression/mysql/MySqlTransactionRecoveryTest.php) | `testSavepointRollbackAndOuterTransaction()` | mysql | `regression.mysql.tx.savepoint@thinkorm4` | 验收 |
 | `framework-regression/mysql/` | [MySqlFailedWriteRollbackTest.php](tests/thinkorm4/framework-regression/mysql/MySqlFailedWriteRollbackTest.php) | `testMySqlFailedWriteRollback()` | mysql | `adapter.transaction.mysql-failed-write-rollback@thinkorm4` | 验收 |
 | `framework-regression/mysql/` | [MySqlCharRoundTripTest.php](tests/thinkorm4/framework-regression/mysql/MySqlCharRoundTripTest.php) | `testCharRoundTrip()` | mysql | `coverage.basic-types.mysql.char@thinkorm4` | 单项运行 |
-| `framework-regression/mysql/` | [ModelFieldTypeTest.php](tests/thinkorm4/framework-regression/mysql/ModelFieldTypeTest.php) | `testBasicTypeConversion()` | mysql | `4.2.7::testBasicTypeConversion@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelFieldTypeTest.php](../tests/orm/ModelFieldTypeTest.php) | `testBasicTypeConversion()` | mysql | `4.2.7::testBasicTypeConversion@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
 
 ### Oracle 模式
 

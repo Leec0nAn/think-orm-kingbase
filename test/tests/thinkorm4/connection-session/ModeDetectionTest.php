@@ -13,7 +13,7 @@ class ModeDetectionTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
     protected function requireKingbase()
     {
         if ($this->context()->backend() !== 'kingbase') {
-            $this->notApplicable('Kingbase compatibility-mode validation has no native database equivalent');
+            $this->notApplicable('仅验证金仓兼容模式校验');
             return false;
         }
         return true;

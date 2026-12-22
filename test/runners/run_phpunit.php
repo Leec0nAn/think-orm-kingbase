@@ -1,7 +1,7 @@
 <?php
 /**
  * 正式用例入口：只筛选、逐方法启动 PHPUnit 子进程、汇总结果。
- * 命令本身兼容 PHP 5.6；实际用例始终使用所选框架的 PHP 运行时。
+ * ThinkORM 4 用例使用当前仓库的源码和 PHP 8.0 运行时。
  */
 require_once dirname(__DIR__) . '/tests/support/bootstrap.php';
 
@@ -11,10 +11,10 @@ use KingbaseTestSuite\Support\TestLayout;
 
 function suiteUsage()
 {
-    echo "用法：php runners/run_phpunit.php --run\n";
-    echo "  --framework thinkphp3.2.5|thinkorm4 --mode mysql|oracle|sqlserver\n";
+    echo "用法：runners/php80 runners/run_phpunit.php --run\n";
+    echo "  --framework thinkorm4 --mode mysql|oracle|sqlserver\n";
     echo "  [--group all|core|supplemental|adapter-points|framework-regression|stored-programs|non-requirement|core-modes-reference]\n";
-    echo "  [--class 类名] [--method 方法名] [--case 用例编号] [--backend kingbase|native]\n";
+    echo "  [--class 类名] [--method 方法名] [--case 用例编号]\n";
     echo "  --delivery：只执行金仓三种兼容模式的验收用例和子场景。\n";
     echo "  [--timeout 秒数] [--keep-objects]\n";
     echo "  --auto-isolated-database：按类运行交付用例时，为选中的 MySQL 原样用例新建隔离库。\n";
@@ -98,7 +98,7 @@ function suiteMatches(array $row, array $options, array $modes)
     if (isset($options['class']) && $options['class'] !== pathinfo($row['file'], PATHINFO_FILENAME)
         && ltrim($options['class'], '\\') !== $row['klass']
         && (!isset($row['legacy_class']) || ltrim($options['class'], '\\') !== $row['legacy_class'])
-        && (!isset($row['legacy_file']) || $options['class'] !== pathinfo($row['legacy_file'], PATHINFO_FILENAME))) {
+        && (!isset($row['legacy_name']) || $options['class'] !== $row['legacy_name'])) {
         $previousClass = isset($row['previous_class']) ? $row['previous_class'] : '';
         $previousName = substr(strrchr('\\' . $previousClass, '\\'), 1);
         if (ltrim($options['class'], '\\') !== $previousClass && $options['class'] !== $previousName) return false;
@@ -219,7 +219,7 @@ function suiteAcceptanceRows($root, array $rows, array $modes)
         $untouched = array();
         foreach ($row['modes'] as $display) {
             $mode = array_search($display, $modes, true);
-            if ($mode === false || $mode === 'pg') continue;
+            if ($mode === false) continue;
             $key = $row['framework'] . '/' . $mode;
             if (!isset($rules[$key][$row['id']])) {
                 $untouched[] = $display;
@@ -253,7 +253,7 @@ function suiteProcess(array $args, $logPath, $root, $timeout)
     $command = array_merge(array('/usr/bin/timeout', '--kill-after=5s', $timeout . 's'), $args);
     $command = implode(' ', array_map('escapeshellarg', $command));
     $descriptors = array(0 => array('file', '/dev/null', 'r'), 1 => array('file', $logPath, 'w'));
-    // PHP 5.6 不支持 proc_open 的 redirect 描述符；shell 后缀为固定文本。
+    // 命令参数独立转义，合并标准错误以记录子进程诊断。
     $process = proc_open('exec ' . $command . ' 2>&1', $descriptors, $pipes, $root);
     if (!is_resource($process)) return array(null, '');
     $code = proc_close($process);
@@ -275,26 +275,26 @@ function suiteRun($root, array $rows, array $options)
     $framework = $options['framework'];
     $mode = $options['mode'];
     $backend = $options['backend'];
-    $runtime = $root . '/runners/' . ($framework === 'thinkphp3.2.5' ? 'php56' : 'php80');
-    $policy = $framework === 'thinkorm4'
-        ? suiteJson($root . '/tests/support/thinkorm4/core/applicability.json') : array();
+    $runtime = $root . '/runners/php80';
+    $policy = suiteJson($root . '/tests/support/thinkorm4/core/applicability.json');
     $tests = $counts = array();
     $created = false;
     $createFailed = false;
     $passed = true;
     foreach ($rows as $i => $row) {
         $item = $row;
-        $file = realpath(TestLayout::resolve($row['file']));
+        $file = TestLayout::resolve($row['file']);
         $prefix = str_pad($i + 1, 3, '0', STR_PAD_LEFT) . '-' . preg_replace('/[^A-Za-z0-9_.-]/', '_', $row['id']);
         $log = $directory . '/' . $prefix . '.log';
         $report = $directory . '/' . $prefix . '.json';
         $official = $row['execution'] === 'phpunit_source';
-        $restriction = $official && $backend === 'kingbase'
+        $restriction = $official
             && isset($policy['kingbase_not_applicable'][basename($row['file'])])
                 ? $policy['kingbase_not_applicable'][basename($row['file'])] : null;
-        if ($file === false || strpos($file, $root . '/tests/' . $framework . '/') !== 0) {
+        if ($file === false || TestLayout::classFile($row['klass']) !== $file
+            || ($official ? !TestLayout::isOfficialCoreFile($file) : !TestLayout::isIntegrationFile($file))) {
             $item['status'] = 'PROCESS_ERROR';
-            $item['reason'] = '用例文件缺失或位于框架用例目录之外';
+            $item['reason'] = '用例文件缺失或不属于对应的测试白名单';
         } elseif ($restriction && in_array($row['method'], $restriction['methods'], true)) {
             $item['status'] = 'NOT_APPLICABLE';
             $item['reason'] = $restriction['reason'];
@@ -330,7 +330,7 @@ function suiteRun($root, array $rows, array $options)
                 if (isset($row['acceptance_selection'])) {
                     $command[] = '--acceptance-selection=' . json_encode($row['acceptance_selection']);
                 }
-                if ($framework === 'thinkorm4' && $mode === 'oracle' && $backend === 'kingbase') {
+                if ($mode === 'oracle') {
                     if (isset($options['delivery'])) {
                         $command[] = '--delivery';
                     }
@@ -415,27 +415,17 @@ function suiteMain(array $argv)
     if (!isset($options['run'])) {
         throw new InvalidArgumentException('请指定 --run 运行用例');
     }
-    $modes = array('mysql' => 'MySQL', 'oracle' => 'Oracle', 'sqlserver' => 'SQL Server', 'pg' => 'PostgreSQL');
-    $frameworks = array('thinkphp3.2.5' => 'ThinkPHP 3.2.5', 'thinkorm4' => 'ThinkORM 4');
+    $modes = array('mysql' => 'MySQL', 'oracle' => 'Oracle', 'sqlserver' => 'SQL Server');
+    $frameworks = array('thinkorm4' => 'ThinkORM 4');
     foreach (array('framework' => array_keys($frameworks), 'mode' => array_keys($modes),
         'group' => array('all', 'core', 'supplemental', 'adapter-points', 'framework-regression', 'stored-programs', 'non-requirement', 'core-modes-reference'),
-        'backend' => array('kingbase', 'native')) as $key => $valid) {
+        'backend' => array('kingbase')) as $key => $valid) {
         if (isset($options[$key]) && !in_array($options[$key], $valid, true)) {
             throw new InvalidArgumentException('无效参数值：--' . $key);
         }
     }
-    if (isset($options['framework']) && $options['framework'] !== 'thinkorm4') {
-        throw new InvalidArgumentException('本测试分支只包含 ThinkORM 4 用例');
-    }
     if (isset($options['run']) && (!isset($options['framework']) || !isset($options['mode']))) {
         throw new InvalidArgumentException('运行用例必须指定 --framework 和 --mode');
-    }
-    if (isset($options['mode']) && $options['mode'] === 'pg' && $options['backend'] !== 'kingbase') {
-        throw new InvalidArgumentException('PG 拒绝用例的目标只能是金仓');
-    }
-    if (isset($options['delivery']) && ($options['backend'] !== 'kingbase'
-        || (isset($options['mode']) && $options['mode'] === 'pg'))) {
-        throw new InvalidArgumentException('--delivery 只接受金仓 MySQL、Oracle、SQL Server');
     }
     if (!preg_match('/^[1-9][0-9]{0,5}$/D', $options['timeout'])) {
         throw new InvalidArgumentException('--timeout 必须是正整数（秒）');

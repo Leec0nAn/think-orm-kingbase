@@ -87,7 +87,7 @@ final class ModeConfigurationPriorityTest extends ThinkORM4TestCase
     private function requireKingbase()
     {
         if ($this->backend() !== 'kingbase') {
-            $this->notApplicable('兼容模式配置优先级是金仓入口的行为，原生库不适用');
+            $this->notApplicable('仅验证金仓统一入口的兼容模式配置优先级');
         }
     }
 }

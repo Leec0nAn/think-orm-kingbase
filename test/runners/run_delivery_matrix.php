@@ -83,34 +83,33 @@ function matrixRun()
 
     $statuses = array('PASS', 'FAIL', 'LIMITATION', 'BLOCKED', 'NOT_APPLICABLE', 'PROCESS_ERROR', 'CLEANUP_FAILED');
     $jobs = array();
-    foreach (array('thinkorm4') as $framework) {
-        foreach (array('mysql', 'oracle', 'sqlserver') as $mode) {
-            $group = $framework . '-' . $mode;
-            $log = $directory . '/' . $group . '.log';
-            $args = array($root . '/runners/php80', $root . '/runners/run_phpunit.php', '--run', '--delivery',
-                '--framework', $framework, '--mode', $mode);
-            $job = array('group' => $group, 'framework' => $framework, 'mode' => $mode, 'log' => $log,
-                'exit_file' => $directory . '/' . $group . '.exit', 'partial' => '', 'reported' => 0,
-                'result' => null, 'launch_error' => null);
-            if ($framework === 'thinkorm4' && $mode === 'mysql') {
-                $job['isolated_database'] = 'ksuite_delivery_' . $tag;
-                $args = array_merge($args, array('--isolated-database', $job['isolated_database'], '--create-database'));
-            }
-
-            // 与单组入口相同，逐个引用固定参数；重定向使用常量，不拼接外部输入。
-            $command = 'exec ' . implode(' ', array_map('escapeshellarg', $args)) . ' 2>&1';
-            $job['process'] = proc_open($command, array(0 => array('file', '/dev/null', 'r'),
-                1 => array('file', $log, 'w')), $pipes, $root);
-            $job['reader'] = is_file($log) ? fopen($log, 'r') : false;
-            if (!is_resource($job['process'])) {
-                $job['launch_error'] = '无法启动该组 PHP 进程';
-                if (!is_file($log)) file_put_contents($log, '[ERROR] ' . $job['launch_error'] . PHP_EOL);
-            }
-            $jobs[$group] = $job;
-            $start = array('group' => $group, 'status' => $job['launch_error'] === null ? 'RUNNING' : 'START_ERROR');
-            if (isset($job['isolated_database'])) $start['isolated_database'] = $job['isolated_database'];
-            matrixLine('MATRIX_GROUP', $start);
+    $framework = 'thinkorm4';
+    foreach (array('mysql', 'oracle', 'sqlserver') as $mode) {
+        $group = $framework . '-' . $mode;
+        $log = $directory . '/' . $group . '.log';
+        $args = array($root . '/runners/php80', $root . '/runners/run_phpunit.php', '--run', '--delivery',
+            '--framework', $framework, '--mode', $mode);
+        $job = array('group' => $group, 'framework' => $framework, 'mode' => $mode, 'log' => $log,
+            'exit_file' => $directory . '/' . $group . '.exit', 'partial' => '', 'reported' => 0,
+            'result' => null, 'launch_error' => null);
+        if ($mode === 'mysql') {
+            $job['isolated_database'] = 'ksuite_delivery_' . $tag;
+            $args = array_merge($args, array('--isolated-database', $job['isolated_database'], '--create-database'));
         }
+
+        // 与单组入口相同，逐个引用固定参数；重定向使用常量，不拼接外部输入。
+        $command = 'exec ' . implode(' ', array_map('escapeshellarg', $args)) . ' 2>&1';
+        $job['process'] = proc_open($command, array(0 => array('file', '/dev/null', 'r'),
+            1 => array('file', $log, 'w')), $pipes, $root);
+        $job['reader'] = is_file($log) ? fopen($log, 'r') : false;
+        if (!is_resource($job['process'])) {
+            $job['launch_error'] = '无法启动该组 PHP 进程';
+            if (!is_file($log)) file_put_contents($log, '[ERROR] ' . $job['launch_error'] . PHP_EOL);
+        }
+        $jobs[$group] = $job;
+        $start = array('group' => $group, 'status' => $job['launch_error'] === null ? 'RUNNING' : 'START_ERROR');
+        if (isset($job['isolated_database'])) $start['isolated_database'] = $job['isolated_database'];
+        matrixLine('MATRIX_GROUP', $start);
     }
 
     $pending = count($jobs);
@@ -178,8 +177,8 @@ function matrixRun()
 }
 
 if ($argv === array($argv[0], '--help')) {
-    echo "用法：php runners/run_delivery_matrix.php\n";
-    echo "并行运行两框架、三种金仓兼容模式的交付用例；ThinkORM 4 MySQL 自动新建本次隔离库。\n";
+    echo "用法：runners/php80 runners/run_delivery_matrix.php\n";
+    echo "并行运行 ThinkORM 4 三种金仓兼容模式的交付用例；MySQL 自动新建本次隔离库。\n";
     echo "退出码：0=分组全部完成且无失败，1=已完成分组中有未通过用例，2=至少一个分组未能完成。\n";
     exit(0);
 }
