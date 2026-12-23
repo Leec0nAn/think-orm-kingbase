@@ -40,6 +40,7 @@
 | `connection-session/` | [ModeConfigurationPriorityTest.php](tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php) | `testGenericModeAppliesWhenHigherModesAreBlank()` | mysql、oracle、sqlserver | `edge.mode.fallback@thinkorm4` | 验收 |
 | `connection-session/` | [ModeConfigurationPriorityTest.php](tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php) | `testAutoOverridesLowerExplicitMode()` | mysql、oracle、sqlserver | `edge.mode.auto@thinkorm4` | 验收 |
 | `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testReconnectRejectsMismatchedServerMode()` | mysql、oracle、sqlserver | `adapter.connection.reconnect-mode-mismatch@thinkorm4` | 验收 |
+| `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testInitializationFollowsPdoLifetime()` | mysql、oracle、sqlserver | `adapter.connection.initialization-lifetime@thinkorm4` | 验收 |
 
 ## SQL生成与执行
 

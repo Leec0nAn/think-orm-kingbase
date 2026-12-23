@@ -24,11 +24,11 @@ trait KingbaseConnection
     use KingbaseQueryCache;
 
     /**
-     * 已完成初始化的 PDO 对象，按对象哈希去重。
+     * 已完成初始化的 PDO 对象，按对象身份去重，对象销毁后自动移除记录。
      *
-     * @var array<string, bool>
+     * @var \WeakMap<PDO, bool>|null
      */
-    protected array $kingbaseInitializedLinks = [];
+    protected ?\WeakMap $kingbaseInitializedLinks = null;
 
     /**
      * 根据 ThinkORM 连接配置生成三个兼容模式共用的 PDO_KDB DSN。
@@ -108,7 +108,9 @@ trait KingbaseConnection
                         $this->{$link} = null;
                     }
                 }
-                unset($this->kingbaseInitializedLinks[spl_object_hash($pdo)]);
+                if (null !== $this->kingbaseInitializedLinks) {
+                    unset($this->kingbaseInitializedLinks[$pdo]);
+                }
             }
 
             if (!$e instanceof \PDOException) {
@@ -131,7 +133,7 @@ trait KingbaseConnection
      */
     public function close()
     {
-        $this->kingbaseInitializedLinks = [];
+        $this->kingbaseInitializedLinks = null;
         $this->kingbaseMetadataLookups = [];
         $this->kingbaseInsertIdentity = null;
         $this->info = [];
@@ -267,8 +269,9 @@ trait KingbaseConnection
      */
     protected function initializeKingbaseSession(PDO $pdo): void
     {
-        $hash = spl_object_hash($pdo);
-        if (isset($this->kingbaseInitializedLinks[$hash])) {
+        // think-orm-kingbase Issue #5：避免对象哈希复用导致新连接跳过会话校验。
+        $this->kingbaseInitializedLinks ??= new \WeakMap();
+        if (isset($this->kingbaseInitializedLinks[$pdo])) {
             return;
         }
 
@@ -293,7 +296,7 @@ trait KingbaseConnection
             'current schema'
         );
 
-        $this->kingbaseInitializedLinks[$hash] = true;
+        $this->kingbaseInitializedLinks[$pdo] = true;
     }
 
     /**
