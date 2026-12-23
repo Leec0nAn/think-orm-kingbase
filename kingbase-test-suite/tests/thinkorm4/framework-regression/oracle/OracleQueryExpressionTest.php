@@ -139,6 +139,33 @@ class OracleQueryExpressionTest extends \KingbaseTestSuite\Support\ThinkORM4Test
         $this->assertSame(array(),$rows);
     }
 
+    public function testColumnReadsValuesAndIndexedRows(): void
+    {
+        // column() 按调用方传入的列名取 PDO 结果键，沿用默认返回的小写键。
+        $table = $this->modeCreateTable('column_values',
+            '"id" INT PRIMARY KEY, "name" VARCHAR2(100), "age" INT');
+        $context = $this->context();
+        $insert = 'INSERT INTO ' . $context->quoteIdentifier($table)
+            . ' ("id","name","age") VALUES (:id,:name,:age)';
+        foreach ([[1, 'alice', 21], [2, 'bob', 30], [3, 'carol', 40]] as [$id, $name, $age]) {
+            $context->execute($insert, ['id' => $id, 'name' => $name, 'age' => $age]);
+        }
+
+        $query = fn () => $this->modeTable($table)->order('id ASC');
+        $names = $this->modeCall('column_names', fn () => $query()->column('name'));
+        $this->assertSame(['alice', 'bob', 'carol'], $names);
+
+        $rows = $this->modeCall('column_indexed', fn () => $query()->column(['name', 'age'], 'id'));
+        $this->assertSame([1, 2, 3], array_keys($rows));
+        // 原 Oracle 构造器会附带行号，仅核对请求的列及索引列。
+        $selected = array_flip(['name', 'age', 'id']);
+        $this->assertEquals([
+            1 => ['name' => 'alice', 'age' => 21, 'id' => 1],
+            2 => ['name' => 'bob', 'age' => 30, 'id' => 2],
+            3 => ['name' => 'carol', 'age' => 40, 'id' => 3],
+        ], array_map(static fn (array $row) => array_intersect_key($row, $selected), $rows));
+    }
+
     private function assertFilteredIds($tag, callable $filter, array $expected)
     {
         $q = $this->modeTable($this->table);

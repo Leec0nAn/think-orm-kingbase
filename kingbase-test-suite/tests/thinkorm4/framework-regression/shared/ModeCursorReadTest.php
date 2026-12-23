@@ -6,7 +6,7 @@ namespace KingbaseTestSuite\ThinkORM4\FrameworkRegression;
 use KingbaseTestSuite\Support\ThinkORM4TestCase;
 use think\db\LazyCollection;
 
-/** Oracle 与 SQL Server 使用框架默认游标，不启用 MySQL 的无缓冲选项。 */
+/** 三种模式使用同一默认游标接口及断言。 */
 class ModeCursorReadTest extends ThinkORM4TestCase
 {
     /** @return array{0: string, 1: string} */
@@ -17,6 +17,9 @@ class ModeCursorReadTest extends ThinkORM4TestCase
         if ($context->mode() === 'oracle') {
             $columns = '"id" NUMBER(10) PRIMARY KEY, "label" VARCHAR2(30)';
             $fieldList = '"id","label"';
+        } elseif ($context->mode() === 'mysql') {
+            $columns = 'id INT PRIMARY KEY, label VARCHAR(30)';
+            $fieldList = 'id,label';
         } else {
             $columns = '[id] INT PRIMARY KEY, [label] VARCHAR(30)';
             $fieldList = '[id],[label]';

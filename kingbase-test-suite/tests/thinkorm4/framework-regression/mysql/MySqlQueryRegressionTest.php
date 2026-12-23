@@ -67,6 +67,29 @@ class MySqlQueryRegressionTest extends ThinkORM4TestCase
         $this->assertSame([1 => 'first', 3 => 'second'], $actual);
     }
 
+    public function testOuterJoinsRetainUnmatchedRows(): void
+    {
+        $context = $this->context();
+        $users = $this->fixture();
+        $profiles = $this->fixture();
+        $this->seed($users, [[1, 0, 1, 'matched user'], [2, 0, 1, 'user without profile']]);
+        $this->seed($profiles, [[3, 1, 1, 'matched profile'], [4, 99, 1, 'profile without user']]);
+
+        $query = fn () => $context->tableQuery($users)->alias('u');
+        $join = [$profiles => 'p'];
+        $left = $query()->leftJoin($join, 'u.id=p.priority')
+            ->field('u.id,p.label AS profile_label')->order('u.id')->select()->toArray();
+        $right = $query()->rightJoin($join, 'u.id=p.priority')
+            ->field('p.id,u.label AS user_label')->order('p.id')->select()->toArray();
+
+        $this->assertSame([[1, 'matched profile'], [2, null]], array_map(static function (array $row): array {
+            return [(int) $row['id'], $row['profile_label']];
+        }, $left));
+        $this->assertSame([[3, 'matched user'], [4, null]], array_map(static function (array $row): array {
+            return [(int) $row['id'], $row['user_label']];
+        }, $right));
+    }
+
     public function testInsertAllWritesEveryRow(): void
     {
         $context = $this->context();

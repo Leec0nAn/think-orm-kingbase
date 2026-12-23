@@ -20,8 +20,14 @@ trait KingbaseConnection
 {
     use KingbaseMetadata;
     use KingbaseResult;
+    use KingbaseWriteSafety;
+    use KingbaseQueryCache;
 
-    /** 已完成初始化的 PDO 对象，以弱引用记录真实对象身份。 */
+    /**
+     * 已完成初始化的 PDO 对象，按对象身份去重，对象销毁后自动移除记录。
+     *
+     * @var \WeakMap<PDO, bool>|null
+     */
     protected ?\WeakMap $kingbaseInitializedLinks = null;
 
     /**
@@ -35,9 +41,9 @@ trait KingbaseConnection
      */
     protected function parseDsn(array $config): string
     {
-        // Issue #5：KingbaseConnection 连接初始化校验失败时未清理 $this->links[$linkNum]，
+        // think-orm-kingbase Issue #5：KingbaseConnection 连接初始化校验失败时未清理 $this->links[$linkNum]，
         // 且 parseDsn() 缺少必填参数校验。
-        // 拼接 DSN 前校验 hostname 和 database，连接初始化失败时清理对应 PDO 缓存。
+        // 修复：拼接 DSN 前校验 hostname 和 database 非空，缺少必填项时抛出明确的参数异常。
         $hostname = $config['hostname'] ?? '';
         $database = $config['database'] ?? '';
         foreach (['hostname' => $hostname, 'database' => $database] as $name => $value) {
@@ -92,7 +98,8 @@ trait KingbaseConnection
             return $pdo;
         } catch (\Throwable $e) {
             if (isset($pdo)) {
-                // Issue #5：初始化校验失败时清理连接缓存，避免重试时复用无效 PDO。
+                // think-orm-kingbase Issue #5：清理父连接器预缓存的 PDO、关联引用及会话初始化标记，
+                // 允许校验失败后更换配置直接重试建连。
                 if (($this->links[$linkNum] ?? null) === $pdo) {
                     unset($this->links[$linkNum]);
                 }
@@ -183,9 +190,9 @@ trait KingbaseConnection
      */
     protected function completeKingbaseBitType(string $type, mixed $length): string
     {
-        // Issue #3：SQL Server 与 Oracle 模式 getFields() 返回的 data_type 不带长度，
+        // think-orm-kingbase Issue #3：SQL Server 与 Oracle 模式 getFields() 返回的 data_type 不带长度，
         // 导致 bit(n) 字符串绑定规则失效。
-        // 补全多位 BIT 的长度以保持字符串绑定。
+        // 修复：根据目录中的字符长度补全多位 bit/varbit 类型，使其按 PDO::PARAM_STR 绑定。
         if ((!is_int($length) && (!is_string($length) || 1 !== preg_match('/^[0-9]+$/D', $length)))
             || (int) $length <= 1
             || 1 !== preg_match('/^(?:pg_catalog\.)?(?:bit(?:\s+varying)?|varbit)$/iD', trim($type))) {
@@ -271,7 +278,7 @@ trait KingbaseConnection
      */
     protected function initializeKingbaseSession(PDO $pdo): void
     {
-        // Issue #5：以 WeakMap 记录 PDO 对象，避免已销毁连接的对象哈希复用时跳过校验。
+        // think-orm-kingbase Issue #5：避免对象哈希复用导致新连接跳过会话校验。
         $this->kingbaseInitializedLinks ??= new \WeakMap();
         if (isset($this->kingbaseInitializedLinks[$pdo])) {
             return;
