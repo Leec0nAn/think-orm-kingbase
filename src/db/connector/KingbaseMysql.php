@@ -82,17 +82,18 @@ SQL;
      */
     public function getRealSql(string $sql, array $bind = []): string
     {
+        // think-orm-kingbase Issue #4：MySQL 模式下 KingbaseMysql::getRealSql() 未处理 PDO::PARAM_LOB，
+        // 含 BLOB 字段的 SQL 预览会无引号裸拼。
+        // 修复：二进制字符串用十六进制字面量渲染，LOB 流保留占位符且不移动流位置。
         $offset = 0;
         foreach ($bind as $key => $val) {
             $value = is_array($val) ? $val[0] : $val;
             $type = is_array($val) ? $val[1] : self::PARAM_STR;
 
-            // Issue #4：MySQL 模式下 KingbaseMysql::getRealSql() 未处理 PDO::PARAM_LOB，
-            // 含 BLOB 字段的 SQL 预览会无引号裸拼。
-            // 二进制字符串转成十六进制字面量，保留无法离线渲染的 LOB 流占位符。
-            if (PDO::PARAM_LOB == $type) {
+            if ($this->isKingbaseNullBinding($val)) {
+                $value = 'NULL';
+            } elseif (PDO::PARAM_LOB == $type) {
                 $value = match (true) {
-                    null === $value => 'NULL',
                     is_string($value) => "X'" . bin2hex($value) . "'",
                     default => null,
                 };

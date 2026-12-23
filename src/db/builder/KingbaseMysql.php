@@ -12,6 +12,8 @@ declare(strict_types=1);
 namespace think\db\builder;
 
 use think\db\BaseQuery as Query;
+use think\db\concern\KingbaseBatchInsert;
+use think\db\concern\KingbaseSqlTemplate;
 use think\db\Connection;
 use think\db\Raw;
 
@@ -20,6 +22,16 @@ use think\db\Raw;
  */
 class KingbaseMysql extends Mysql
 {
+    use KingbaseBatchInsert;
+    use KingbaseSqlTemplate;
+
+    /** 批量写入按字段名对齐后生成原 MySQL VALUES 语法。 */
+    public function insertAll(Query $query, array $dataSet): string
+    {
+        return $this->buildKingbaseBatchInsert($query, $dataSet, 'MySQL',
+            fn (array $fields, array $rows, array $options) => $this->renderKingbaseBatch($query, $fields, $rows, $options));
+    }
+
     /**
      * 为等值内连接的主表投影补充分组主键。
      *

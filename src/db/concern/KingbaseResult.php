@@ -271,9 +271,6 @@ trait KingbaseResult
      */
     public function value(BaseQuery $query, string $field, $default = null, bool $one = true)
     {
-        if ('oracle' === $this->getExpectedKingbaseMode()) {
-            return parent::value($query, $field, $default, $one);
-        }
         $options = $query->parseOptions();
 
         if (isset($options['field'])) {
@@ -286,8 +283,9 @@ trait KingbaseResult
 
         $query->setOption('field', (array) $field);
 
-        if (!empty($options['cache'])) {
-            $cacheItem = $this->parseCache($query, $options['cache'], 'value');
+        $cacheMethod = $one ? 'value:one' : 'value:all';
+        if (!empty($options['cache']) && $this->shouldCacheKingbaseQuery($query, $options['cache'], $cacheMethod)) {
+            $cacheItem = $this->parseCache($query, $options['cache'], $cacheMethod);
             if (empty($options['force_cache'])) {
                 $key = $cacheItem->getKey();
 
@@ -314,15 +312,21 @@ trait KingbaseResult
 
         $pdo = $this->getPDOStatement($sql, $query->getBind(), $options['master']);
 
-        // fetchColumn() 的 false 同时表示无行及布尔值 false，必须先区分。
-        $row = $pdo->fetch(PDO::FETCH_NUM);
-        if (false === $row) {
-            $result = $default;
+        if ('oracle' === $this->getExpectedKingbaseMode()) {
+            // Oracle 沿用原连接器的取值行为。
+            $result = $pdo->fetchColumn();
+            $result = false !== $result ? $result : $default;
         } else {
-            $values = array_values($row);
-            $columns = $this->getKingbaseResultColumns($pdo);
-            $streams = [];
-            $result = $this->normalizeKingbaseValue($values[0], $columns['position'][0] ?? '', $streams);
+            // fetchColumn() 的 false 同时表示无行及布尔值 false，必须先区分。
+            $row = $pdo->fetch(PDO::FETCH_NUM);
+            if (false === $row) {
+                $result = $default;
+            } else {
+                $values = array_values($row);
+                $columns = $this->getKingbaseResultColumns($pdo);
+                $streams = [];
+                $result = $this->normalizeKingbaseValue($values[0], $columns['position'][0] ?? '', $streams);
+            }
         }
         $requireCache = $query->getOption('cache_always') || !empty($result);
 
@@ -339,9 +343,6 @@ trait KingbaseResult
      */
     public function column(BaseQuery $query, string | array $column, string $key = ''): array
     {
-        if ('oracle' === $this->getExpectedKingbaseMode()) {
-            return parent::column($query, $column, $key);
-        }
         $options = $query->parseOptions();
 
         if (isset($options['field'])) {
@@ -368,8 +369,9 @@ trait KingbaseResult
 
         $query->setOption('field', (array) $field);
 
-        if (!empty($options['cache'])) {
-            $cacheItem = $this->parseCache($query, $options['cache'], 'column');
+        $cacheMethod = 'column:' . md5(serialize([$column, $key]));
+        if (!empty($options['cache']) && $this->shouldCacheKingbaseQuery($query, $options['cache'], $cacheMethod)) {
+            $cacheItem = $this->parseCache($query, $options['cache'], $cacheMethod);
             if (empty($options['force_cache'])) {
                 $name = $cacheItem->getKey();
 

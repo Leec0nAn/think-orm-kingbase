@@ -63,8 +63,8 @@ trait KingbaseMetadata
      */
     protected function resolveKingbaseMetadataTable(string $tableName): ?array
     {
-        // Issue #2：三模式 getFields() 表定位策略不统一，受 search_path 多 Schema 与 enable_ci 大小写规则影响。
-        // 统一使用服务端 to_regclass 定位实际对象，并按实际对象隔离字段缓存。
+        // think-orm-kingbase Issue #2：三模式 getFields() 表定位策略不统一，受 search_path 多 Schema 与 enable_ci 大小写规则影响。
+        // 修复：统一使用当前会话的 to_regclass 定位真实目录对象，按对象及连接标识隔离字段缓存，避免误查同名表。
         if (isset($this->kingbaseMetadataLookups[$tableName])) {
             return $this->kingbaseMetadataLookups[$tableName];
         }
