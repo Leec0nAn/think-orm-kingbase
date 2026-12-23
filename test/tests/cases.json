@@ -3,6 +3,195 @@
   "policy": "本分支的金仓 PHPUnit 测试用例。",
   "tests": [
     {
+      "id": "adapter.connection.distributed-mode-validation@thinkorm4",
+      "logical_id": "adapter.connection.distributed-mode-validation",
+      "file": "tests/thinkorm4/connection-session/DistributedModeValidationTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\DistributedModeValidationTest",
+      "method": "testEachRoutedEndpointValidatesServerMode",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "读写分离端点的兼容模式校验",
+      "section": "连接与会话",
+      "sha256": "72bd797348ddbe5291aa04055d8549519b026e29af748afcca3544d2493363e3",
+      "original_id": null,
+      "catalog": {
+        "scenario": "从同模式的主、读端点分别查询，再换为不同模式的读端点。",
+        "expected": "同模式两端点使用独立会话；模式错配的读端点被拒绝，主连接仍可查询。",
+        "apis": [
+          "DbManager::connect()"
+        ],
+        "backend_scope": "金仓 MySQL、Oracle、SQL Server 兼容模式"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.key.cross-table-generated-id@thinkorm4",
+      "logical_id": "adapter.key.cross-table-generated-id",
+      "file": "tests/thinkorm4/metadata-primary-key/shared/GeneratedKeySessionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\GeneratedKeySessionTest",
+      "method": "testExplicitKeyInsertDoesNotReuseGeneratedKey",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "同一会话跨表新增时的主键返回",
+      "section": "元数据与主键",
+      "sha256": "d3f2a5fdf6d78846ce319bc31529fbe66ab32b0d17555425b3e5342d56e716ea",
+      "original_id": null,
+      "catalog": {
+        "scenario": "同一会话先取得生成主键，再向普通主键表写入；用独立会话作对照。",
+        "expected": "普通主键写入不返回前一次生成键；独立查询确认两张表的实际主键。",
+        "apis": [
+          "Query::insertGetId()"
+        ],
+        "backend_scope": "金仓 MySQL、Oracle、SQL Server 兼容模式"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.complex-types.text-bound-write@thinkorm4",
+      "logical_id": "adapter.complex-types.text-bound-write",
+      "file": "tests/thinkorm4/transaction-data-types/ComplexTypeTextBindingTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ComplexTypeTextBindingTest",
+      "method": "testComplexTypesBoundWriteRoundTrip",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "复杂字段的文本绑定和存值",
+      "section": "事务与数据类型",
+      "sha256": "48417a1378c9ff6f4611d5679a0dea478bf2c41009750b931890300477c95311",
+      "original_id": null,
+      "catalog": {
+        "scenario": "用字符串写入 POINT、POLYGON、整数数组和 INT4RANGE，独立查询回读。",
+        "expected": "按文本绑定，回读值与写入一致。",
+        "apis": [
+          "Query::insert()"
+        ],
+        "backend_scope": "金仓 MySQL、Oracle、SQL Server 兼容模式"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.bit-string.bound-write@thinkorm4",
+      "logical_id": "adapter.bit-string.bound-write",
+      "file": "tests/thinkorm4/transaction-data-types/BitStringBindingTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BitStringBindingTest",
+      "method": "testBitStringBoundWriteRoundTrip",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "多位位串的文本绑定及存值",
+      "section": "事务与数据类型",
+      "sha256": "5de87b17e625b9e52ce380ba44487a97a2b01a72aeb78ae38553ba556382d8b8",
+      "original_id": null,
+      "catalog": {
+        "scenario": "Oracle 使用 BIT(8) 和 BIT VARYING(8)，SQL Server 使用 BIT VARYING(8)。用框架新增位串并独立查验。",
+        "expected": "多位列保留长度并自动按文本绑定，存值保留前导零，单位 BIT 仍按整数绑定。"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.mysql.blob-sql-preview@thinkorm4",
+      "logical_id": "adapter.mysql.blob-sql-preview",
+      "file": "tests/thinkorm4/transaction-data-types/MySqlBlobTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MySqlBlobTest",
+      "method": "testBlobSqlPreviewPreservesBytes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "BLOB 的 SQL 预览及存值",
+      "section": "事务与数据类型",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
+      "original_id": null,
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.oracle.batch-field-order@thinkorm4",
+      "logical_id": "adapter.oracle.batch-field-order",
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleBatchInsertColumnOrderTest",
+      "method": "testAlignsRowFieldsAndPreservesNull",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "批量新增按字段名对齐并保留 NULL",
+      "section": "SQL生成与执行",
+      "sha256": "22423cd415e7e23d9f77be18e9fbff291a51b370ba220f4f0771ef1a204ffbe5",
+      "original_id": null,
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.oracle.batch-mismatched-columns@thinkorm4",
+      "logical_id": "adapter.oracle.batch-mismatched-columns",
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleBatchInsertColumnOrderTest",
+      "method": "testRejectsMissingOrExtraKnownFieldsBeforeWriting",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "批量新增拒绝列集合不同的行",
+      "section": "SQL生成与执行",
+      "sha256": "22423cd415e7e23d9f77be18e9fbff291a51b370ba220f4f0771ef1a204ffbe5",
+      "original_id": null,
+      "package_group": "adapter-points"
+    },
+    {
       "id": "adapter.sql.empty-write-conditions@thinkorm4",
       "logical_id": "adapter.sql.empty-write-conditions",
       "file": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
@@ -278,7 +467,7 @@
       "execution": "integration",
       "title": "TINYBLOB 绑定写入与查询",
       "section": "事务与数据类型",
-      "sha256": "80279f8fda900e4443e4d653676ed7579e35db0975ea9a2919fab5a8b61411f1",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
       "original_id": null,
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlBinaryFieldTest",
       "package_group": "adapter-points",
@@ -303,7 +492,7 @@
       "execution": "integration",
       "title": "MEDIUMBLOB 绑定写入与查询",
       "section": "事务与数据类型",
-      "sha256": "80279f8fda900e4443e4d653676ed7579e35db0975ea9a2919fab5a8b61411f1",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
       "original_id": null,
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlBinaryFieldTest",
       "package_group": "adapter-points",
@@ -328,7 +517,7 @@
       "execution": "integration",
       "title": "LONGBLOB 绑定写入与查询",
       "section": "事务与数据类型",
-      "sha256": "80279f8fda900e4443e4d653676ed7579e35db0975ea9a2919fab5a8b61411f1",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
       "original_id": null,
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlBinaryFieldTest",
       "package_group": "adapter-points",
@@ -2387,7 +2576,7 @@
       "execution": "integration",
       "title": "BLOB字段完整保存数据",
       "section": "事务与数据类型",
-      "sha256": "80279f8fda900e4443e4d653676ed7579e35db0975ea9a2919fab5a8b61411f1",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
       "original_id": "2.5.3",
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlBinaryFieldTest",
       "package_group": "adapter-points",
@@ -2412,7 +2601,7 @@
       "execution": "integration",
       "title": "BLOB字段查询返回字符串",
       "section": "事务与数据类型",
-      "sha256": "80279f8fda900e4443e4d653676ed7579e35db0975ea9a2919fab5a8b61411f1",
+      "sha256": "8604b4da5eb540d73731bfd45eefc0b4c0756b98d2511be913d188a70db2f15f",
       "original_id": "2.5.4",
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MysqlBinaryFieldTest",
       "package_group": "adapter-points",

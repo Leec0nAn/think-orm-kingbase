@@ -2,6 +2,11 @@
   "schema_version": 2,
   "applied": true,
   "class_map": {
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\DistributedModeValidationTest": "tests/thinkorm4/connection-session/DistributedModeValidationTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\GeneratedKeySessionTest": "tests/thinkorm4/metadata-primary-key/shared/GeneratedKeySessionTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ComplexTypeTextBindingTest": "tests/thinkorm4/transaction-data-types/ComplexTypeTextBindingTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BitStringBindingTest": "tests/thinkorm4/transaction-data-types/BitStringBindingTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleBatchInsertColumnOrderTest": "tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php",
     "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BusinessSafetyTest": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
     "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlServerProjectionOrderTest": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerProjectionOrderTest.php",
     "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\DriverLoadingTest": "tests/thinkorm4/framework-access/DriverLoadingTest.php",

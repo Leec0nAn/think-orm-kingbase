@@ -114,11 +114,11 @@ class Bootstrap
         $testVendor = self::root() . '/vendor';
         $autoload = $testVendor . '/autoload.php';
         if (!is_readable($autoload)) {
-            throw new EnvironmentException('Run composer install in test/ to load the local ThinkORM source');
+            throw new EnvironmentException('Run composer install in the test suite to load the local ThinkORM source');
         }
         // Composer 的 path 仓库链接当前源码，不加载外部 ThinkORM 包。
         if (realpath($testVendor . '/topthink/think-orm') !== realpath(dirname(self::root()))) {
-            throw new EnvironmentException('Run composer install in test/ to link the local ThinkORM source');
+            throw new EnvironmentException('Run composer install in the test suite to link the local ThinkORM source');
         }
         require_once $autoload;
         require_once __DIR__ . '/OrmFixtureModel.php';

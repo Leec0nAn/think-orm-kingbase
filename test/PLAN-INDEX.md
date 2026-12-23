@@ -29,6 +29,7 @@
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
 | `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testConnectDatabase()` | mysql、oracle、sqlserver | `2.2.1@thinkorm4` | 验收 |
+| `connection-session/` | [DistributedModeValidationTest.php](tests/thinkorm4/connection-session/DistributedModeValidationTest.php) | `testEachRoutedEndpointValidatesServerMode()` | mysql、oracle、sqlserver | `adapter.connection.distributed-mode-validation@thinkorm4` | 验收 |
 | `connection-session/` | [KingbaseDsnGenerationTest.php](tests/thinkorm4/connection-session/KingbaseDsnGenerationTest.php) | `testActualKdbDsnGeneration()` | mysql、oracle、sqlserver | `adapter.connection.dsn@thinkorm4` | 验收 |
 | `connection-session/` | [KingbaseConnectionFailureTest.php](tests/thinkorm4/connection-session/KingbaseConnectionFailureTest.php) | `testConnectorReportsUnreachableEndpoint()` | mysql | `adapter.connection.unreachable@thinkorm4` | 验收 |
 | `connection-session/` | [KingbaseConnectionFailureTest.php](tests/thinkorm4/connection-session/KingbaseConnectionFailureTest.php) | `testProbeReportsUnreachableEndpoint()` | mysql | `adapter.connection.probe-unreachable@thinkorm4` | 验收 |
@@ -56,6 +57,8 @@
 | `sql-generation-execution/sqlserver/` | [SqlServerProjectionOrderTest.php](tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerProjectionOrderTest.php) | `testOrderByUnselectedField()` | sqlserver | `adapter.sql.projection-order@thinkorm4` | 验收 |
 | `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-blob@thinkorm4` | 验收 |
 | `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllByKeysBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-by-keys-blob@thinkorm4` | 验收 |
+| `sql-generation-execution/oracle/` | [OracleBatchInsertColumnOrderTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php) | `testAlignsRowFieldsAndPreservesNull()` | oracle | `adapter.oracle.batch-field-order@thinkorm4` | 验收 |
+| `sql-generation-execution/oracle/` | [OracleBatchInsertColumnOrderTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php) | `testRejectsMissingOrExtraKnownFieldsBeforeWriting()` | oracle | `adapter.oracle.batch-mismatched-columns@thinkorm4` | 验收 |
 | `sql-generation-execution/mysql/` | [MySqlCursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/mysql/MySqlCursorResultTypeTest.php) | `testMySqlCursorPreservesBinaryAndFloatTypes()` | mysql | `adapter.result.mysql.cursor-types@thinkorm4` | 验收 |
 | `sql-generation-execution/sqlserver/` | [SqlServerCursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCursorResultTypeTest.php) | `testSqlServerCursorReturnsIntegerStrings()` | sqlserver | `adapter.result.sqlserver.cursor-types@thinkorm4` | 验收 |
 | `sql-generation-execution/mysql/` | [MySqlPolymorphicAssociationTest.php](tests/thinkorm4/sql-generation-execution/mysql/MySqlPolymorphicAssociationTest.php) | `testMorphTypeLiteral()` | mysql | `2.3.1@thinkorm4` | 验收 |
@@ -85,6 +88,7 @@
 | `metadata-primary-key/oracle/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleMetadataTest.php) | `testPrimaryKeyFlags()` | oracle | `2.4.6@thinkorm4` | 验收：字段结构、可空和主键标记 |
 | `metadata-primary-key/oracle/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleSequenceReturnTest.php) | `testSequenceInsertIdIsString()` | oracle | `2.4.8@thinkorm4` | 验收 |
 | `metadata-primary-key/oracle/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleSequenceReturnTest.php) | `testReadCurrvalFailureAfterSuccessfulInsert()` | oracle | `adapter.key.oracle-currval-failure@thinkorm4` | 验收 |
+| `metadata-primary-key/shared/` | [GeneratedKeySessionTest.php](tests/thinkorm4/metadata-primary-key/shared/GeneratedKeySessionTest.php) | `testExplicitKeyInsertDoesNotReuseGeneratedKey()` | mysql、oracle、sqlserver | `adapter.key.cross-table-generated-id@thinkorm4` | 验收 |
 | `metadata-primary-key/sqlserver/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerColumnMetadataAdapterTest.php) | `testPrimaryMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testPrimaryMetadata` | 验收 |
 | `metadata-primary-key/sqlserver/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerColumnMetadataAdapterTest.php) | `testIdentityMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testIdentityMetadata` | 验收 |
 
@@ -97,8 +101,11 @@
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testSqlServerValueReturnTypes()` | sqlserver | `adapter.result.sqlserver.value@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testSqlServerColumnReturnTypes()` | sqlserver | `adapter.result.sqlserver.column@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testValueAndColumnCacheTypes()` | mysql、sqlserver | `adapter.result.value-column-cache@thinkorm4` | 验收 |
+| `transaction-data-types/` | [ComplexTypeTextBindingTest.php](tests/thinkorm4/transaction-data-types/ComplexTypeTextBindingTest.php) | `testComplexTypesBoundWriteRoundTrip()` | mysql、oracle、sqlserver | `adapter.complex-types.text-bound-write@thinkorm4` | 验收 |
+| `transaction-data-types/` | [BitStringBindingTest.php](tests/thinkorm4/transaction-data-types/BitStringBindingTest.php) | `testBitStringBoundWriteRoundTrip()` | oracle、sqlserver | `adapter.bit-string.bound-write@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testBinaryValueWrite()` | mysql | `2.5.3@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testBlobQueryReturnsBytes()` | mysql | `2.5.4@thinkorm4` | 验收 |
+| `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testBlobSqlPreviewPreservesBytes()` | mysql | `adapter.mysql.blob-sql-preview@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testTinyBlobBoundRoundTrip()` | mysql | `adapter.mysql.tinyblob-roundtrip@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testMediumBlobBoundRoundTrip()` | mysql | `adapter.mysql.mediumblob-roundtrip@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testLongBlobBoundRoundTrip()` | mysql | `adapter.mysql.longblob-roundtrip@thinkorm4` | 验收 |
