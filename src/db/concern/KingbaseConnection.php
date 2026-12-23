@@ -157,6 +157,7 @@ trait KingbaseConnection
      * 路由与 getPDOStatement 一致，包含写后读主库和事务固定连接；每次直接
      * 读取都确认会话状态，不复用另一物理连接留下的 Schema。
      *
+     * @throws \PDOException 读取当前 Schema 失败
      * @throws \InvalidArgumentException 当前 Schema 标识符不合法
      *
      * @return string 当前有效的 Schema 名称
@@ -164,10 +165,17 @@ trait KingbaseConnection
     public function getKingbaseSchema(): string
     {
         $this->initConnect($this->readMaster);
-        return $this->validateKingbaseIdentifier(
-            (string) $this->linkID->query('SELECT current_schema()')->fetchColumn(),
-            'current schema'
-        );
+        try {
+            $schema = $this->queryKingbaseSessionValue($this->linkID, 'SELECT current_schema()', 'current schema');
+        } catch (\PDOException $e) {
+            throw \think\db\connector\KingbaseConnectionDiagnostics::exception(
+                $this->formatKingbaseConnectionFailure($this->config, $e),
+                $e,
+                (string) ($this->config['password'] ?? '')
+            );
+        }
+
+        return $this->validateKingbaseIdentifier($schema, 'current schema');
     }
 
     /**
@@ -262,6 +270,7 @@ trait KingbaseConnection
      *
      * @param PDO $pdo 待初始化的物理连接
      *
+     * @throws \PDOException 会话校验查询失败
      * @throws \UnexpectedValueException 驱动或兼容模式不符合预期
      * @throws \InvalidArgumentException Schema 标识符不合法
      *
@@ -280,9 +289,9 @@ trait KingbaseConnection
             throw new \UnexpectedValueException('KingbaseES connector requires PDO_KDB, got PDO_' . $driver);
         }
 
-        $serverMode = strtolower((string) $pdo
-            ->query("SELECT current_setting('database_mode', true)")
-            ->fetchColumn());
+        $serverMode = strtolower($this->queryKingbaseSessionValue(
+            $pdo, "SELECT current_setting('database_mode', true)", 'mode'
+        ));
         $expectedMode = $this->getExpectedKingbaseMode();
         if ($expectedMode !== $serverMode) {
             throw new \UnexpectedValueException(
@@ -292,11 +301,26 @@ trait KingbaseConnection
 
         // search_path 由数据库控制，不应用旧版 schema 配置。
         $this->validateKingbaseIdentifier(
-            (string) $pdo->query('SELECT current_schema()')->fetchColumn(),
+            $this->queryKingbaseSessionValue($pdo, 'SELECT current_schema()', 'current schema'),
             'current schema'
         );
 
         $this->kingbaseInitializedLinks[$pdo] = true;
+    }
+
+    /** PDO 静默或警告模式下，query() 失败返回 false；保留错误信息交给连接诊断处理。 */
+    private function queryKingbaseSessionValue(PDO $pdo, string $sql, string $name): string
+    {
+        $statement = $pdo->query($sql);
+        if (false === $statement) {
+            $errorInfo = $pdo->errorInfo();
+            $failure = new \PDOException('KES ' . $name . ' query failed [' . ($errorInfo[0] ?? 'HY000')
+                . ']: ' . ($errorInfo[2] ?? 'PDO::query() returned false'));
+            $failure->errorInfo = $errorInfo;
+            throw $failure;
+        }
+
+        return (string) $statement->fetchColumn();
     }
 
     /**

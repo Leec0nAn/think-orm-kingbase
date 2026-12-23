@@ -78,10 +78,63 @@ class ConnectionLifecycleTest extends \KingbaseTestSuite\Support\ThinkORM4TestCa
         $this->assertSame(4, $pdo->sessionReads, '关闭后须重新校验物理连接');
     }
 
+    public function testSilentSessionQueryFailureAllowsRetry(): void
+    {
+        $class = $this->expectedKingbaseConnector($this->mode());
+        $password = 'test-session-credential';
+        foreach (["SELECT current_setting('database_mode', true)" => 'mode',
+            'SELECT current_schema()' => 'current schema'] as $query => $name) {
+            $connector = new $class(['type' => substr(strrchr($class, '\\'), 1), 'password' => $password,
+                'params' => [PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT]]);
+            $links = new ReflectionProperty($connector, 'links');
+            $linkID = new ReflectionProperty($connector, 'linkID');
+            $initialized = new ReflectionProperty($connector, 'kingbaseInitializedLinks');
+            foreach ([$links, $linkID, $initialized] as $property) {
+                $property->setAccessible(true);
+            }
+
+            $failed = $this->sessionPdo($this->mode());
+            $failed->failedQuery = $query;
+            $links->setValue($connector, [0 => $failed]);
+            $linkID->setValue($connector, $failed);
+            $exception = $this->assertThrows(\PDOException::class, function () use ($connector): void {
+                $connector->connect();
+            });
+            $this->assertSessionQueryError($exception, $name, $password);
+            $this->assertSame([], $links->getValue($connector), '查询失败不得缓存未校验连接');
+            $this->assertSame(null, $linkID->getValue($connector));
+            $this->assertCount(0, $initialized->getValue($connector));
+
+            $pdo = $this->sessionPdo($this->mode());
+            $links->setValue($connector, [0 => $pdo]);
+            $this->assertSame($pdo, $connector->connect());
+            $this->assertSame(2, $pdo->sessionReads, '重试必须完成两项会话校验');
+            $this->assertCount(1, $initialized->getValue($connector));
+        }
+
+        // 模拟已建立连接随后读取当前 Schema 失败，再次查询仍可成功。
+        $linkID->setValue($connector, $pdo);
+        $pdo->failedQuery = 'SELECT current_schema()';
+        $exception = $this->assertThrows(\PDOException::class, function () use ($connector): void {
+            $connector->getKingbaseSchema();
+        });
+        $this->assertSessionQueryError($exception, 'current schema', $password);
+        $pdo->failedQuery = null;
+        $this->assertSame('public', $connector->getKingbaseSchema());
+    }
+
+    private function assertSessionQueryError(\PDOException $exception, string $name, string $password): void
+    {
+        $this->assertTrue(str_contains($exception->getMessage(), 'KES ' . $name . ' query failed [42501]'));
+        $this->assertSame(['42501', 7, 'Cannot read session for ***'], $exception->errorInfo);
+        $this->assertFalse(str_contains((string) $exception, $password));
+    }
+
     private function sessionPdo(string $mode): PDO
     {
         return new class($mode) extends PDO {
             public int $sessionReads = 0;
+            public ?string $failedQuery = null;
 
             public function __construct(private string $mode) {}
 
@@ -93,6 +146,9 @@ class ConnectionLifecycleTest extends \KingbaseTestSuite\Support\ThinkORM4TestCa
             public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs): PDOStatement|false
             {
                 ++$this->sessionReads;
+                if ($query === $this->failedQuery) {
+                    return false;
+                }
                 $value = match ($query) {
                     "SELECT current_setting('database_mode', true)" => $this->mode,
                     'SELECT current_schema()' => 'public',
@@ -107,6 +163,11 @@ class ConnectionLifecycleTest extends \KingbaseTestSuite\Support\ThinkORM4TestCa
                         return $this->value;
                     }
                 };
+            }
+
+            public function errorInfo(): array
+            {
+                return ['42501', 7, 'Cannot read session for test-session-credential'];
             }
         };
     }
