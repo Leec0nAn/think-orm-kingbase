@@ -33,16 +33,37 @@ composer require topthink/think-orm
 
 本分支基于 ThinkORM 4.0.51，支持 KingbaseES 的 MySQL、Oracle 和 SQL Server 兼容模式。金仓连接器和 SQL 方言位于 `src/db/`，原有数据库接口保持不变。
 
-### 安装与配置
+### 准备环境
 
-在已有项目根目录执行：
+使用 PHP 8.0 或更高版本，安装与 PHP 版本及运行环境匹配的 PDO_KDB 驱动和客户端库（`pdo_kdb.so`、`libkci.so.5`），在 PHP 的 `php.ini` 中启用 `pdo_kdb` 扩展。执行 Composer 命令时使用已加载该扩展的 PHP。
+
+### 安装
+
+#### 方式一：Composer 安装独立适配包（推荐）
+
+适用于已有的原版 ThinkORM 4 项目（如 ThinkPHP 8 项目）。在项目根目录执行 `composer show topthink/think-orm` 确认 ThinkORM 版本；尚未使用 4.x 的项目确认兼容后，可执行 `composer require topthink/think-orm:^4.0` 安装。
+
+执行以下命令，安装与当前项目兼容的最新稳定版本：
+
+```bash
+composer config repositories.kingbase-adapter vcs https://github.com/Leec0nAn/thinkorm4-kingbase-adapter.git
+composer require kingbase/thinkorm4-kingbase
+```
+
+独立适配包通过 Composer 自动加载金仓连接器及 SQL 方言，原有框架和 ORM 源码保持不变。已安装的项目可执行 `composer update kingbase/thinkorm4-kingbase` 更新适配包。
+
+#### 方式二：使用已适配的 ThinkORM 源码
+
+如需使用本仓库中包含金仓连接器的完整 ThinkORM 4.0.51，执行：
 
 ```bash
 composer config repositories.kingbase-orm vcs https://github.com/king-db/thinkorm-4-kingbase.git
 composer require "topthink/think-orm:dev-4.0.51_kingbase as 4.0.51"
 ```
 
-安装与 PHP 版本匹配的 PDO_KDB 驱动及客户端库（`pdo_kdb.so`、`libkci.so.5`），在 PHP 的 `php.ini` 中启用 `pdo_kdb` 扩展。
+两种安装方式选择其一，不要在已包含金仓连接器的 ThinkORM 中重复安装独立适配包。
+
+### 连接配置
 
 在 ThinkPHP 8 的 `config/database.php` 中向 `connections` 添加金仓连接：
 
