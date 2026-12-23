@@ -98,6 +98,66 @@ class KingbaseConnectionInitializationTest extends TestCase
         self::assertSame([$dsn], $connector->attemptedDsns);
     }
 
+    public function testInitializationTracksLivePdoObjectsAndClearsOnClose(): void
+    {
+        $connector = $this->connector();
+        $session = $this->untrackedSession();
+        $reference = \WeakReference::create($session);
+
+        $connector->initializeForTest($session);
+        $connector->initializeForTest($session);
+        self::assertSame(1, $session->driverChecks);
+        self::assertSame(1, $connector->initializedCount());
+
+        // 所有强引用都释放后，已初始化标记必须随 PDO 对象自动消失。
+        unset($session);
+        gc_collect_cycles();
+        self::assertNull($reference->get());
+        self::assertSame(0, $connector->initializedCount());
+
+        $replacement = $this->untrackedSession();
+        $connector->initializeForTest($replacement);
+        self::assertSame(1, $replacement->driverChecks);
+        self::assertSame(1, $connector->initializedCount());
+
+        $connector->close();
+        self::assertSame(0, $connector->initializedCount());
+        $connector->initializeForTest($replacement);
+        self::assertSame(2, $replacement->driverChecks);
+    }
+
+    private function untrackedSession(): PDO
+    {
+        // 不使用 PHPUnit 的 PDO mock，避免测试运行器持有对象强引用。
+        $modeStatement = $this->createConfiguredMock(PDOStatement::class, ['fetchColumn' => 'oracle']);
+        $schemaStatement = $this->createConfiguredMock(PDOStatement::class, ['fetchColumn' => 'test_schema']);
+
+        return new class ($modeStatement, $schemaStatement) extends PDO {
+            public int $driverChecks = 0;
+
+            public function __construct(
+                private PDOStatement $modeStatement,
+                private PDOStatement $schemaStatement
+            ) {
+            }
+
+            public function getAttribute(int $attribute): mixed
+            {
+                ++$this->driverChecks;
+
+                return 'kdb';
+            }
+
+            public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs): PDOStatement|false
+            {
+                return match ($query) {
+                    "SELECT current_setting('database_mode', true)" => $this->modeStatement,
+                    'SELECT current_schema()' => $this->schemaStatement,
+                };
+            }
+        };
+    }
+
     private function session(string $mode): PDO
     {
         $modeStatement = $this->createConfiguredMock(PDOStatement::class, ['fetchColumn' => $mode]);
@@ -134,6 +194,16 @@ class KingbaseConnectionInitializationTest extends TestCase
             public function linkAliases(): array
             {
                 return [$this->linkID, $this->linkRead, $this->linkWrite];
+            }
+
+            public function initializeForTest(PDO $pdo): void
+            {
+                $this->initializeKingbaseSession($pdo);
+            }
+
+            public function initializedCount(): int
+            {
+                return null === $this->kingbaseInitializedLinks ? 0 : count($this->kingbaseInitializedLinks);
             }
         };
         $connector->pending = $sessions;
