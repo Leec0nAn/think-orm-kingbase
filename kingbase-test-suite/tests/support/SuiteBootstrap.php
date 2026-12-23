@@ -76,20 +76,32 @@ class Bootstrap
     public static function driverGuard()
     {
         $version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
-        $expected = array('5.6' => '27d910e5e986befe1460751e6bc95a153f03ed7900fe69a5d3f94a0358f325b3', '8.0' => 'ff3fcc51bb3f28e4ca63a9064b87aa237e5a954e8e8556d5defe3b1b4f55b255');
-        if (!isset($expected[$version]) || PHP_ZTS || !extension_loaded('pdo_kdb')) throw new EnvironmentException('Expected PHP5.6/8.0 NTS with the supplied current PDO_KDB');
+        $versions = array('5.6' => '27d910e5e986befe1460751e6bc95a153f03ed7900fe69a5d3f94a0358f325b3', '8.0' => 'ff3fcc51bb3f28e4ca63a9064b87aa237e5a954e8e8556d5defe3b1b4f55b255');
+        if (!isset($versions[$version]) || PHP_ZTS || !extension_loaded('pdo_kdb')) throw new EnvironmentException('Expected PHP5.6/8.0 NTS with the supplied current PDO_KDB');
+        $expected = array('pdo_kdb.so' => $versions[$version], 'libkci.so.5' => '0a242ddc4fe55728ddd5966d3d158aa9b1bc5db4d36a9ca651d13177e503a3ff');
         $mapped = array();
         foreach (file('/proc/self/maps') as $line) {
-            if (preg_match('~(/[^ ]*(?:pdo_kdb|libkci)[^ ]*)~', $line, $match)) $mapped[trim($match[1])] = true;
+            // maps 前五列为固定字段，第六列为完整路径，不能按路径中的空格截断。
+            $fields = preg_split('/\s+/', rtrim($line, "\n"), 6, PREG_SPLIT_NO_EMPTY);
+            if (!isset($fields[5]) || $fields[5][0] !== '/') continue;
+            $path = $fields[5];
+            if (substr($path, -10) === ' (deleted)' && isset($expected[basename(substr($path, 0, -10))])) {
+                throw new EnvironmentException('Mapped driver/library file has been deleted: ' . $path);
+            }
+            $name = basename($path);
+            if (!isset($expected[$name])) continue;
+            if (isset($mapped[$name]) && $mapped[$name] !== $path) {
+                throw new EnvironmentException('Multiple driver/library copies mapped: ' . $name);
+            }
+            $mapped[$name] = $path;
         }
         $result = array();
-        foreach (array_keys($mapped) as $path) {
+        foreach ($mapped as $name => $path) {
             $hash = hash_file('sha256', $path);
-            $wanted = basename($path) === 'pdo_kdb.so' ? $expected[$version] : '0a242ddc4fe55728ddd5966d3d158aa9b1bc5db4d36a9ca651d13177e503a3ff';
-            if ($hash !== $wanted) throw new EnvironmentException('Wrong driver/library fingerprint: ' . $path);
+            if ($hash !== $expected[$name]) throw new EnvironmentException('Wrong driver/library fingerprint: ' . $path);
             $result[$path] = $hash;
         }
-        if (count($result) !== 2) throw new EnvironmentException('Current driver/library pair is not fully mapped');
+        if (count($result) !== count($expected)) throw new EnvironmentException('Current driver/library pair is not fully mapped');
         return $result;
     }
     public static function paths()

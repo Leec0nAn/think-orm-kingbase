@@ -67,6 +67,40 @@ class KingbaseConnectionInitializationTest extends TestCase
         self::assertSame($replacement, $connector->connect(['dsn' => 'kdb:dbname=retry']));
     }
 
+    /** @dataProvider failedSessionQueries */
+    public function testSilentSessionQueryFailureClearsConnectionAndAllowsRetry(string $query, string $name): void
+    {
+        $mode = $this->createConfiguredMock(PDOStatement::class, ['fetchColumn' => 'oracle']);
+        $failed = $this->createMock(PDO::class);
+        $failed->method('getAttribute')->with(PDO::ATTR_DRIVER_NAME)->willReturn('kdb');
+        $failed->method('query')->willReturnCallback(static fn (string $sql) => $sql === $query ? false : $mode);
+        $failed->method('errorInfo')->willReturn(['42501', 7, 'Cannot inspect session with test-secret']);
+        $replacement = $this->session('oracle');
+        $connector = $this->connector($failed, $replacement);
+
+        try {
+            $connector->connect(['dsn' => 'kdb:dbname=first_attempt', 'password' => 'test-secret',
+                'params' => [PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT]]);
+            self::fail('The connector accepted a failed initialization query.');
+        } catch (PDOException $e) {
+            self::assertStringContainsString('KES ' . $name . ' query failed [42501]', $e->getMessage());
+            self::assertSame(['42501', 7, 'Cannot inspect session with ***'], $e->errorInfo);
+            self::assertStringNotContainsString('test-secret', (string) $e);
+        }
+
+        self::assertSame(0, $connector->initializedCount());
+        self::assertSame($replacement, $connector->connect(['dsn' => 'kdb:dbname=retry']));
+        self::assertSame(['kdb:dbname=first_attempt', 'kdb:dbname=retry'], $connector->attemptedDsns);
+    }
+
+    public static function failedSessionQueries(): array
+    {
+        return [
+            'mode' => ["SELECT current_setting('database_mode', true)", 'mode'],
+            'schema' => ['SELECT current_schema()', 'current schema'],
+        ];
+    }
+
     /**
      * @dataProvider invalidImplicitDsnConfigurations
      */

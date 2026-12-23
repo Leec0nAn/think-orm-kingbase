@@ -1914,7 +1914,7 @@
       "execution": "integration",
       "title": "建立数据库连接",
       "section": "连接与会话",
-      "sha256": "0da5f8d070d997029769baee530394910140450e70af9f7c04c29f8615684699",
+      "sha256": "120abc50f3d7b322665c0e0217c886039b356d02b77832112d27112271afad08",
       "original_id": "2.2.1",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
@@ -1969,7 +1969,7 @@
       "execution": "integration",
       "title": "关闭后重新建立连接",
       "section": "连接与会话",
-      "sha256": "0da5f8d070d997029769baee530394910140450e70af9f7c04c29f8615684699",
+      "sha256": "120abc50f3d7b322665c0e0217c886039b356d02b77832112d27112271afad08",
       "original_id": "2.2.3",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
@@ -13692,7 +13692,34 @@
       "execution": "integration",
       "title": "重建物理连接时拒绝服务端模式错配",
       "section": "连接与会话",
-      "sha256": "0da5f8d070d997029769baee530394910140450e70af9f7c04c29f8615684699",
+      "sha256": "120abc50f3d7b322665c0e0217c886039b356d02b77832112d27112271afad08",
+      "original_id": null,
+      "source_references": [],
+      "legacy_file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
+      "legacy_class": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ConnectionLifecycleTest",
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.connection.silent-session-query-failure@thinkorm4",
+      "logical_id": "adapter.connection.silent-session-query-failure",
+      "file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ConnectionLifecycleTest",
+      "method": "testSilentSessionQueryFailureAllowsRetry",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "静默模式会话查询失败诊断与重试",
+      "section": "连接与会话",
+      "sha256": "120abc50f3d7b322665c0e0217c886039b356d02b77832112d27112271afad08",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
@@ -13701,8 +13728,8 @@
     }
   ],
   "counts": {
-    "adapter-points": 73,
-    "stored-programs": 76,
+    "adapter-points": 82,
+    "stored-programs": 86,
     "framework-regression": 39,
     "core": 312
   }

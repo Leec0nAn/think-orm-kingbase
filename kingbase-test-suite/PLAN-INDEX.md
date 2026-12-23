@@ -48,6 +48,7 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | `connection-session/` | [ModeConfigurationPriorityTest.php](tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php) | `testGenericModeAppliesWhenHigherModesAreBlank()` | mysql、oracle、sqlserver | `edge.mode.fallback@thinkorm4` | 验收 |
 | `connection-session/` | [ModeConfigurationPriorityTest.php](tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php) | `testAutoOverridesLowerExplicitMode()` | mysql、oracle、sqlserver | `edge.mode.auto@thinkorm4` | 验收 |
 | `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testReconnectRejectsMismatchedServerMode()` | mysql、oracle、sqlserver | `adapter.connection.reconnect-mode-mismatch@thinkorm4` | 验收 |
+| `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testSilentSessionQueryFailureAllowsRetry()` | mysql、oracle、sqlserver | `adapter.connection.silent-session-query-failure@thinkorm4` | 验收 |
 | `connection-session/` | [DistributedModeValidationTest.php](tests/thinkorm4/connection-session/DistributedModeValidationTest.php) | `testEachRoutedEndpointValidatesServerMode()` | mysql、oracle、sqlserver | `adapter.connection.distributed-mode-validation@thinkorm4` | 验收 |
 
 ## SQL生成与执行
