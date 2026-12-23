@@ -1,26 +1,18 @@
-# ThinkORM 4 测试方案用例索引
+# ThinkORM 4 金仓测试用例索引
 
-按测试功能列出用例包、方法、适用模式和运行编号。
-本文件中的源码链接和运行命令均相对于本分支的 `kingbase-test-suite/`。
+先按[测试工程说明](README.md)配置环境。按用例编号、模式或测试类定位用例，表中的文件路径相对于 `test/`。
 
-先按 [测试环境说明](README.md) 配置，再从下表选择模式和用例编号。以下两条命令是可直接运行的示例。
-「验收」使用 `--delivery`；「单项运行」不带 `--delivery`，不会计入默认验收。
-单项运行包含基础类型的独立验证或兼容性限制复现；出现限制或失败时请以日志和实际数据为准。
+## 用例分类
 
-```bash
-php runners/run_phpunit.php --run --delivery --framework thinkorm4 --mode mysql --case 'adapter.entry.component-selection@thinkorm4'
-php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 'coverage.basic-types.sqlserver.datetimeoffset@thinkorm4'
-```
+- 适配专项：五大功能模块中针对金仓适配点的验证。
+- 原框架功能回归：直接复用仓库上游 MySQL 原样用例 `../tests/orm/`；其他金仓模式回归位于 `framework-regression/`。
+- 非需求验证：`non-requirement/`，验证存储程序、结果集和兼容边界。
 
-模式使用 `mysql`、`oracle` 或 `sqlserver`。若只想核对清单，将 `--run` 改成 `--list`，不会访问数据库。
+在 `sql-generation-execution/`、`metadata-primary-key/` 和本地原框架回归包中，单模式用例文件放在对应的 `mysql/`、`oracle/` 或 `sqlserver/` 目录，覆盖多个模式的文件放在 `shared/`。每条用例的适用范围见表中的「模式」。
 
-方案中汇总列出的「原框架功能测试」，可用 `--list --delivery --group framework-regression` 查看验收方法；去掉 `--delivery` 可查看包括单项验证在内的完整清单。
+## 运行范围
 
-## 物理用例包与筛选
-
-五个功能目录只放适配断言；`framework-regression/{mysql,oracle,sqlserver,shared}/` 放原框架功能回归；`non-requirement/` 放存储程序、结果集与兼容边界。混合项目类已拆成独立可运行类。37 个上游来源文件整体归入 MySQL 回归包，内容、命名空间与断言保持原样。
-
-`--group adapter-points`、`framework-regression`、`non-requirement` 按实际包筛选；`core`、`core-modes-reference`、`stored-programs` 保留原运行分组。用例编号不变，旧类名筛选仍可定位拆分后的原方法；验收范围不变。
+默认交付用例以[验收清单](tests/manifests/acceptance-scope.json)为准。运行指定用例时，使用测试工程说明中的命令，并替换模式和用例编号；运行清单外的单项验证时，省略 `--delivery`。
 
 ## 框架接入
 
@@ -37,6 +29,7 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
 | `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testConnectDatabase()` | mysql、oracle、sqlserver | `2.2.1@thinkorm4` | 验收 |
+| `connection-session/` | [DistributedModeValidationTest.php](tests/thinkorm4/connection-session/DistributedModeValidationTest.php) | `testEachRoutedEndpointValidatesServerMode()` | mysql、oracle、sqlserver | `adapter.connection.distributed-mode-validation@thinkorm4` | 验收 |
 | `connection-session/` | [KingbaseDsnGenerationTest.php](tests/thinkorm4/connection-session/KingbaseDsnGenerationTest.php) | `testActualKdbDsnGeneration()` | mysql、oracle、sqlserver | `adapter.connection.dsn@thinkorm4` | 验收 |
 | `connection-session/` | [KingbaseConnectionFailureTest.php](tests/thinkorm4/connection-session/KingbaseConnectionFailureTest.php) | `testConnectorReportsUnreachableEndpoint()` | mysql | `adapter.connection.unreachable@thinkorm4` | 验收 |
 | `connection-session/` | [KingbaseConnectionFailureTest.php](tests/thinkorm4/connection-session/KingbaseConnectionFailureTest.php) | `testProbeReportsUnreachableEndpoint()` | mysql | `adapter.connection.probe-unreachable@thinkorm4` | 验收 |
@@ -48,18 +41,13 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | `connection-session/` | [ModeConfigurationPriorityTest.php](tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php) | `testGenericModeAppliesWhenHigherModesAreBlank()` | mysql、oracle、sqlserver | `edge.mode.fallback@thinkorm4` | 验收 |
 | `connection-session/` | [ModeConfigurationPriorityTest.php](tests/thinkorm4/connection-session/ModeConfigurationPriorityTest.php) | `testAutoOverridesLowerExplicitMode()` | mysql、oracle、sqlserver | `edge.mode.auto@thinkorm4` | 验收 |
 | `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testReconnectRejectsMismatchedServerMode()` | mysql、oracle、sqlserver | `adapter.connection.reconnect-mode-mismatch@thinkorm4` | 验收 |
-| `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testSilentSessionQueryFailureAllowsRetry()` | mysql、oracle、sqlserver | `adapter.connection.silent-session-query-failure@thinkorm4` | 验收 |
 | `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testInitializationFollowsPdoLifetime()` | mysql、oracle、sqlserver | `adapter.connection.initialization-lifetime@thinkorm4` | 验收 |
-| `connection-session/` | [DistributedModeValidationTest.php](tests/thinkorm4/connection-session/DistributedModeValidationTest.php) | `testEachRoutedEndpointValidatesServerMode()` | mysql、oracle、sqlserver | `adapter.connection.distributed-mode-validation@thinkorm4` | 验收 |
+| `connection-session/` | [ConnectionLifecycleTest.php](tests/thinkorm4/connection-session/ConnectionLifecycleTest.php) | `testSilentSessionQueryFailureAllowsRetry()` | mysql、oracle、sqlserver | `adapter.connection.silent-session-query-failure@thinkorm4` | 验收 |
 
 ## SQL生成与执行
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
-| `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-blob@thinkorm4` | 验收 |
-| `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllByKeysBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-by-keys-blob@thinkorm4` | 验收 |
-| `sql-generation-execution/oracle/` | [OracleBatchInsertColumnOrderTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php) | `testAlignsRowFieldsAndPreservesNull()` | oracle | `adapter.oracle.batch-field-order@thinkorm4` | 验收 |
-| `sql-generation-execution/oracle/` | [OracleBatchInsertColumnOrderTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php) | `testRejectsMissingOrExtraKnownFieldsBeforeWriting()` | oracle | `adapter.oracle.batch-mismatched-columns@thinkorm4` | 验收 |
 | `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testEmptyWriteConditionsAreRejected()` | mysql、oracle、sqlserver | `adapter.sql.empty-write-conditions@thinkorm4` | 验收 |
 | `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testNullBindingsPreserveSqlNull()` | mysql、oracle、sqlserver | `adapter.sql.null-bindings@thinkorm4` | 验收 |
 | `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testSqlTemplateTokensRemainLiteral()` | mysql、oracle、sqlserver | `adapter.sql.template-literals@thinkorm4` | 验收 |
@@ -67,9 +55,13 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testQueryCacheSeparatesBindingsAndResultShapes()` | mysql、oracle、sqlserver | `adapter.sql.cache-bind-result-shape@thinkorm4` | 验收 |
 | `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testOptimisticLockRejectsStaleUpdates()` | mysql、oracle、sqlserver | `adapter.sql.optimistic-lock-conflict@thinkorm4` | 验收 |
 | `sql-generation-execution/sqlserver/` | [SqlServerProjectionOrderTest.php](tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerProjectionOrderTest.php) | `testOrderByUnselectedField()` | sqlserver | `adapter.sql.projection-order@thinkorm4` | 验收 |
-| `sql-generation-execution/` | [CursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php) | `testMySqlCursorPreservesBinaryAndFloatTypes()` | mysql | `adapter.result.mysql.cursor-types@thinkorm4` | 验收 |
-| `sql-generation-execution/` | [CursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php) | `testSqlServerCursorReturnsIntegerStrings()` | sqlserver | `adapter.result.sqlserver.cursor-types@thinkorm4` | 验收 |
-| `sql-generation-execution/` | [MySqlPolymorphicAssociationTest.php](tests/thinkorm4/sql-generation-execution/MySqlPolymorphicAssociationTest.php) | `testMorphTypeLiteral()` | mysql | `2.3.1@thinkorm4` | 验收 |
+| `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-blob@thinkorm4` | 验收 |
+| `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllByKeysBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-by-keys-blob@thinkorm4` | 验收 |
+| `sql-generation-execution/oracle/` | [OracleBatchInsertColumnOrderTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php) | `testAlignsRowFieldsAndPreservesNull()` | oracle | `adapter.oracle.batch-field-order@thinkorm4` | 验收 |
+| `sql-generation-execution/oracle/` | [OracleBatchInsertColumnOrderTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertColumnOrderTest.php) | `testRejectsMissingOrExtraKnownFieldsBeforeWriting()` | oracle | `adapter.oracle.batch-mismatched-columns@thinkorm4` | 验收 |
+| `sql-generation-execution/mysql/` | [MySqlCursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/mysql/MySqlCursorResultTypeTest.php) | `testMySqlCursorPreservesBinaryAndFloatTypes()` | mysql | `adapter.result.mysql.cursor-types@thinkorm4` | 验收 |
+| `sql-generation-execution/sqlserver/` | [SqlServerCursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCursorResultTypeTest.php) | `testSqlServerCursorReturnsIntegerStrings()` | sqlserver | `adapter.result.sqlserver.cursor-types@thinkorm4` | 验收 |
+| `sql-generation-execution/mysql/` | [MySqlPolymorphicAssociationTest.php](tests/thinkorm4/sql-generation-execution/mysql/MySqlPolymorphicAssociationTest.php) | `testMorphTypeLiteral()` | mysql | `2.3.1@thinkorm4` | 验收 |
 | `sql-generation-execution/oracle/` | [OracleBatchInsertAdapterTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertAdapterTest.php) | `testBatchInsertExplicitKeys()` | oracle | `thinkorm4.oracle.WriteTransactionTest::testBatchInsertExplicitKeys` | 验收 |
 | `sql-generation-execution/oracle/` | [OracleBatchInsertAdapterTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertAdapterTest.php) | `testBatchInsertByKeys()` | oracle | `thinkorm4.oracle.WriteTransactionTest::testBatchInsertByKeys` | 验收 |
 
@@ -77,40 +69,40 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testFullFieldTypesAndColumnComment()` | mysql | `adapter.metadata.mysql.full-field-structure@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testQuotedAndExpressionDefaults()` | mysql | `adapter.metadata.mysql.default-expressions@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testFieldNamesAndTypes()` | mysql | `2.4.1@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testFullFieldTypesAndColumnComment()` | mysql | `adapter.metadata.mysql.full-field-structure@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testQuotedAndExpressionDefaults()` | mysql | `adapter.metadata.mysql.default-expressions@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testFieldNamesAndTypes()` | mysql | `2.4.1@thinkorm4` | 验收 |
 | `metadata-primary-key/oracle/` | [OracleConnectionAndFieldMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleConnectionAndFieldMetadataAdapterTest.php) | `testReadFieldNames()` | oracle | `thinkorm4.oracle.ConnectionMetadataTest::testReadFieldNames` | 验收 |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testNullableFlags()` | mysql | `2.4.2@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testDefaultValues()` | mysql | `2.4.3@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php) | `testNullableFlags()` | oracle | `2.4.5@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php) | `testExplicitDefaultMetadata()` | oracle | `adapter.metadata.oracle-explicit-default@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php) | `testOriginalFieldStructure()` | sqlserver | `2.4.9@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php) | `testQualifiedSchemaSameNameTables()` | sqlserver | `2.4.10@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php) | `testQualifiedSchemaTableNameVariants()` | sqlserver | `adapter.metadata.sqlsrv.qualified-table-name-variants@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php) | `testDefaultSchemaSameNameTable()` | sqlserver | `2.4.11@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php) | `testUnknownTableReturnsNoFields()` | sqlserver | `adapter.metadata.sqlserver.unknown-table@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SchemaMetadataTest.php](tests/thinkorm4/metadata-primary-key/SchemaMetadataTest.php) | `testQualifiedSchemaSameNameTables()` | mysql、oracle | `adapter.metadata.qualified-schema@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SchemaMetadataTest.php](tests/thinkorm4/metadata-primary-key/SchemaMetadataTest.php) | `testDefaultSchemaSameNameTable()` | mysql、oracle | `adapter.metadata.current-schema@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testPrimaryAndAutoIncrementFlags()` | mysql | `2.4.4@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php) | `testPrimaryKeyFlags()` | oracle | `2.4.6@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php) | `testSequenceInsertIdIsString()` | oracle | `2.4.8@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php) | `testReadCurrvalFailureAfterSuccessfulInsert()` | oracle | `adapter.key.oracle-currval-failure@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/SqlServerColumnMetadataAdapterTest.php) | `testPrimaryMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testPrimaryMetadata` | 验收 |
-| `metadata-primary-key/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/SqlServerColumnMetadataAdapterTest.php) | `testIdentityMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testIdentityMetadata` | 验收 |
-| `metadata-primary-key/` | [GeneratedKeySessionTest.php](tests/thinkorm4/metadata-primary-key/GeneratedKeySessionTest.php) | `testExplicitKeyInsertDoesNotReuseGeneratedKey()` | mysql、oracle、sqlserver | `adapter.key.cross-table-generated-id@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testNullableFlags()` | mysql | `2.4.2@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testDefaultValues()` | mysql | `2.4.3@thinkorm4` | 验收 |
+| `metadata-primary-key/oracle/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleMetadataTest.php) | `testNullableFlags()` | oracle | `2.4.5@thinkorm4` | 单项运行；验收并入 `2.4.6@thinkorm4` |
+| `metadata-primary-key/oracle/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleMetadataTest.php) | `testExplicitDefaultMetadata()` | oracle | `adapter.metadata.oracle-explicit-default@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php) | `testOriginalFieldStructure()` | sqlserver | `2.4.9@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php) | `testQualifiedSchemaSameNameTables()` | sqlserver | `2.4.10@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php) | `testQualifiedSchemaTableNameVariants()` | sqlserver | `adapter.metadata.sqlsrv.qualified-table-name-variants@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php) | `testDefaultSchemaSameNameTable()` | sqlserver | `2.4.11@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php) | `testUnknownTableReturnsNoFields()` | sqlserver | `adapter.metadata.sqlserver.unknown-table@thinkorm4` | 验收 |
+| `metadata-primary-key/shared/` | [SchemaMetadataTest.php](tests/thinkorm4/metadata-primary-key/shared/SchemaMetadataTest.php) | `testQualifiedSchemaSameNameTables()` | mysql、oracle | `adapter.metadata.qualified-schema@thinkorm4` | 验收 |
+| `metadata-primary-key/shared/` | [SchemaMetadataTest.php](tests/thinkorm4/metadata-primary-key/shared/SchemaMetadataTest.php) | `testDefaultSchemaSameNameTable()` | mysql、oracle | `adapter.metadata.current-schema@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testPrimaryAndAutoIncrementFlags()` | mysql | `2.4.4@thinkorm4` | 验收 |
+| `metadata-primary-key/oracle/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleMetadataTest.php) | `testPrimaryKeyFlags()` | oracle | `2.4.6@thinkorm4` | 验收：字段结构、可空和主键标记 |
+| `metadata-primary-key/oracle/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleSequenceReturnTest.php) | `testSequenceInsertIdIsString()` | oracle | `2.4.8@thinkorm4` | 验收 |
+| `metadata-primary-key/oracle/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleSequenceReturnTest.php) | `testReadCurrvalFailureAfterSuccessfulInsert()` | oracle | `adapter.key.oracle-currval-failure@thinkorm4` | 验收 |
+| `metadata-primary-key/shared/` | [GeneratedKeySessionTest.php](tests/thinkorm4/metadata-primary-key/shared/GeneratedKeySessionTest.php) | `testExplicitKeyInsertDoesNotReuseGeneratedKey()` | mysql、oracle、sqlserver | `adapter.key.cross-table-generated-id@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerColumnMetadataAdapterTest.php) | `testPrimaryMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testPrimaryMetadata` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerColumnMetadataAdapterTest.php) | `testIdentityMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testIdentityMetadata` | 验收 |
 
 ## 事务与数据类型
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
-| `transaction-data-types/` | [ComplexTypeTextBindingTest.php](tests/thinkorm4/transaction-data-types/ComplexTypeTextBindingTest.php) | `testComplexTypesBoundWriteRoundTrip()` | mysql、oracle、sqlserver | `adapter.complex-types.text-bound-write@thinkorm4` | 验收 |
-| `transaction-data-types/` | [BitStringBindingTest.php](tests/thinkorm4/transaction-data-types/BitStringBindingTest.php) | `testBitStringBoundWriteRoundTrip()` | oracle、sqlserver | `adapter.bit-string.bound-write@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testMySqlValueReturnTypes()` | mysql | `adapter.result.mysql.value@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testMySqlColumnReturnTypes()` | mysql | `adapter.result.mysql.column@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testSqlServerValueReturnTypes()` | sqlserver | `adapter.result.sqlserver.value@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testSqlServerColumnReturnTypes()` | sqlserver | `adapter.result.sqlserver.column@thinkorm4` | 验收 |
 | `transaction-data-types/` | [ResultValueColumnTest.php](tests/thinkorm4/transaction-data-types/ResultValueColumnTest.php) | `testValueAndColumnCacheTypes()` | mysql、sqlserver | `adapter.result.value-column-cache@thinkorm4` | 验收 |
+| `transaction-data-types/` | [ComplexTypeTextBindingTest.php](tests/thinkorm4/transaction-data-types/ComplexTypeTextBindingTest.php) | `testComplexTypesBoundWriteRoundTrip()` | mysql、oracle、sqlserver | `adapter.complex-types.text-bound-write@thinkorm4` | 验收 |
+| `transaction-data-types/` | [BitStringBindingTest.php](tests/thinkorm4/transaction-data-types/BitStringBindingTest.php) | `testBitStringBoundWriteRoundTrip()` | oracle、sqlserver | `adapter.bit-string.bound-write@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testBinaryValueWrite()` | mysql | `2.5.3@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testBlobQueryReturnsBytes()` | mysql | `2.5.4@thinkorm4` | 验收 |
 | `transaction-data-types/` | [MySqlBlobTest.php](tests/thinkorm4/transaction-data-types/MySqlBlobTest.php) | `testBlobSqlPreviewPreservesBytes()` | mysql | `adapter.mysql.blob-sql-preview@thinkorm4` | 验收 |
@@ -135,36 +127,38 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
-| `framework-regression/mysql/` | [DbTest.php](tests/thinkorm4/framework-regression/mysql/DbTest.php) | `testWhereIn()` | mysql | `4.1.4::testWhereIn@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [QueryBuilderAdvancedTest.php](tests/thinkorm4/framework-regression/mysql/QueryBuilderAdvancedTest.php) | `testFieldAlias()` | mysql | `4.1.5::testFieldAlias@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [ModelMorphTest.php](tests/thinkorm4/framework-regression/mysql/ModelMorphTest.php) | `testMorphOne()` | mysql | `4.3.4::testMorphOne@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [ModelMorphTest.php](tests/thinkorm4/framework-regression/mysql/ModelMorphTest.php) | `testMorphMany()` | mysql | `4.3.4::testMorphMany@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [ModelRelationSoftDeleteTest.php](tests/thinkorm4/framework-regression/mysql/ModelRelationSoftDeleteTest.php) | `testMorphManyWithSoftDelete()` | mysql | `4.3.8::testMorphManyWithSoftDelete@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [QueryBuilderAdvancedTest.php](tests/thinkorm4/framework-regression/mysql/QueryBuilderAdvancedTest.php) | `testSimpleJoin()` | mysql | `4.1.5::testSimpleJoin@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [QueryBuilderAdvancedTest.php](tests/thinkorm4/framework-regression/mysql/QueryBuilderAdvancedTest.php) | `testSubQuery()` | mysql | `4.1.5::testSubQuery@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [DbTest.php](../tests/orm/DbTest.php) | `testWhereIn()` | mysql | `4.1.4::testWhereIn@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [QueryBuilderAdvancedTest.php](../tests/orm/QueryBuilderAdvancedTest.php) | `testFieldAlias()` | mysql | `4.1.5::testFieldAlias@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelMorphTest.php](../tests/orm/ModelMorphTest.php) | `testMorphOne()` | mysql | `4.3.4::testMorphOne@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelMorphTest.php](../tests/orm/ModelMorphTest.php) | `testMorphMany()` | mysql | `4.3.4::testMorphMany@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelRelationSoftDeleteTest.php](../tests/orm/ModelRelationSoftDeleteTest.php) | `testMorphManyWithSoftDelete()` | mysql | `4.3.8::testMorphManyWithSoftDelete@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [QueryBuilderAdvancedTest.php](../tests/orm/QueryBuilderAdvancedTest.php) | `testSimpleJoin()` | mysql | `4.1.5::testSimpleJoin@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [QueryBuilderAdvancedTest.php](../tests/orm/QueryBuilderAdvancedTest.php) | `testSubQuery()` | mysql | `4.1.5::testSubQuery@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
 | `framework-regression/mysql/` | [MySqlUnorderedResultsTest.php](tests/thinkorm4/framework-regression/mysql/MySqlUnorderedResultsTest.php) | `testAggregate()` | mysql | `regression.mysql.aggregate-unordered@thinkorm4` | 验收 |
 | `framework-regression/mysql/` | [MySqlQueryRegressionTest.php](tests/thinkorm4/framework-regression/mysql/MySqlQueryRegressionTest.php) | `testUnionAllIncludesBothQueries()` | mysql | `regression.mysql.union-both-queries@thinkorm4` | 验收 |
-| `framework-regression/mysql/` | [MySqlQueryRegressionTest.php](tests/thinkorm4/framework-regression/mysql/MySqlQueryRegressionTest.php) | `testOuterJoinsRetainUnmatchedRows()` | mysql | `regression.mysql.outer-join-unmatched-rows@thinkorm4` | 验收：左右外连接都保留未匹配记录，相对侧字段为 NULL。 |
 | `framework-regression/mysql/` | [MySqlQueryRegressionTest.php](tests/thinkorm4/framework-regression/mysql/MySqlQueryRegressionTest.php) | `testOrderedOffsetAndPage()` | mysql | `regression.mysql.ordered-offset-page@thinkorm4` | 验收 |
-| `framework-regression/mysql/` | [ModelTest.php](tests/thinkorm4/framework-regression/mysql/ModelTest.php) | `testCreate()` | mysql | `4.2.1::testCreate@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [ModelTest.php](tests/thinkorm4/framework-regression/mysql/ModelTest.php) | `testUpdate()` | mysql | `4.2.1::testUpdate@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [ModelTest.php](tests/thinkorm4/framework-regression/mysql/ModelTest.php) | `testDelete()` | mysql | `4.2.1::testDelete@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelTest.php](../tests/orm/ModelTest.php) | `testCreate()` | mysql | `4.2.1::testCreate@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelTest.php](../tests/orm/ModelTest.php) | `testUpdate()` | mysql | `4.2.1::testUpdate@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelTest.php](../tests/orm/ModelTest.php) | `testDelete()` | mysql | `4.2.1::testDelete@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
 | `framework-regression/mysql/` | [MySqlQueryRegressionTest.php](tests/thinkorm4/framework-regression/mysql/MySqlQueryRegressionTest.php) | `testInsertAllWritesEveryRow()` | mysql | `regression.mysql.insert-all@thinkorm4` | 验收 |
-| `framework-regression/mysql/` | [DbTest.php](tests/thinkorm4/framework-regression/mysql/DbTest.php) | `testException()` | mysql | `4.1.4::testException@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [StreamQueryTest.php](tests/thinkorm4/framework-regression/mysql/StreamQueryTest.php) | `testUnbufferedCursor()` | mysql | `4.4.2::testUnbufferedCursor@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [StreamQueryTest.php](tests/thinkorm4/framework-regression/mysql/StreamQueryTest.php) | `testMySQLUnbufferedFeatures()` | mysql | `4.4.2::testMySQLUnbufferedFeatures@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [StreamQueryTest.php](tests/thinkorm4/framework-regression/mysql/StreamQueryTest.php) | `testBasicCursor()` | mysql | `4.4.2::testBasicCursor@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
-| `framework-regression/mysql/` | [DbTest.php](tests/thinkorm4/framework-regression/mysql/DbTest.php) | `testColumn()` | mysql | `4.1.4::testColumn@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [DbTest.php](../tests/orm/DbTest.php) | `testException()` | mysql | `4.1.4::testException@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [StreamQueryTest.php](../tests/orm/StreamQueryTest.php) | `testUnbufferedCursor()` | mysql | `4.4.2::testUnbufferedCursor@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [StreamQueryTest.php](../tests/orm/StreamQueryTest.php) | `testMySQLUnbufferedFeatures()` | mysql | `4.4.2::testMySQLUnbufferedFeatures@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [StreamQueryTest.php](../tests/orm/StreamQueryTest.php) | `testBasicCursor()` | mysql | `4.4.2::testBasicCursor@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [DbTest.php](../tests/orm/DbTest.php) | `testColumn()` | mysql | `4.1.4::testColumn@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
 | `framework-regression/mysql/` | [MySqlTableListTest.php](tests/thinkorm4/framework-regression/mysql/MySqlTableListTest.php) | `testReadTableNames()` | mysql | `regression.metadata.mysql-tables@thinkorm4` | 验收 |
+| `framework-regression/mysql/` | [MySqlQueryRegressionTest.php](tests/thinkorm4/framework-regression/mysql/MySqlQueryRegressionTest.php) | `testOuterJoinsRetainUnmatchedRows()` | mysql | `regression.mysql.outer-join-unmatched-rows@thinkorm4` | 验收：左右外连接都保留未匹配记录，相对侧字段为 NULL。 |
 | `framework-regression/mysql/` | [MySqlTransactionRecoveryTest.php](tests/thinkorm4/framework-regression/mysql/MySqlTransactionRecoveryTest.php) | `testSavepointRollbackAndOuterTransaction()` | mysql | `regression.mysql.tx.savepoint@thinkorm4` | 验收 |
+| `framework-regression/mysql/` | [MySqlFailedWriteRollbackTest.php](tests/thinkorm4/framework-regression/mysql/MySqlFailedWriteRollbackTest.php) | `testMySqlFailedWriteRollback()` | mysql | `adapter.transaction.mysql-failed-write-rollback@thinkorm4` | 验收 |
 | `framework-regression/mysql/` | [MySqlCharRoundTripTest.php](tests/thinkorm4/framework-regression/mysql/MySqlCharRoundTripTest.php) | `testCharRoundTrip()` | mysql | `coverage.basic-types.mysql.char@thinkorm4` | 单项运行 |
-| `framework-regression/mysql/` | [ModelFieldTypeTest.php](tests/thinkorm4/framework-regression/mysql/ModelFieldTypeTest.php) | `testBasicTypeConversion()` | mysql | `4.2.7::testBasicTypeConversion@thinkorm4` | 验收：MySQL 原样核心用例需使用独立的 `ksuite_*` 测试库，见 README。 |
+| `../tests/orm/` | [ModelFieldTypeTest.php](../tests/orm/ModelFieldTypeTest.php) | `testBasicTypeConversion()` | mysql | `4.2.7::testBasicTypeConversion@thinkorm4` | 验收：复用上游原样用例，使用独立的 `ksuite_*` 测试库，见 README。 |
 
 ### Oracle 模式
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
-| `framework-regression/oracle/` | [OracleQueryExpressionTest.php](tests/thinkorm4/framework-regression/oracle/OracleQueryExpressionTest.php) | `testWhereIn()` | oracle | `thinkorm4.oracle.QueryExpressionTest::testWhereIn` | 验收 |
+| `framework-regression/oracle/` | [OracleQueryExpressionTest.php](tests/thinkorm4/framework-regression/oracle/OracleQueryExpressionTest.php) | `testWhereIn()` | oracle | `thinkorm4.oracle.QueryExpressionTest::testWhereIn` | 验收：多值、单值、空列表。 |
+| `framework-regression/oracle/` | [OracleQueryExpressionTest.php](tests/thinkorm4/framework-regression/oracle/OracleQueryExpressionTest.php) | `testWhereNotIn()` | oracle | `thinkorm4.oracle.QueryExpressionTest::testWhereNotIn` | 验收：多值、空列表。 |
 | `framework-regression/oracle/` | [OracleQueryExpressionTest.php](tests/thinkorm4/framework-regression/oracle/OracleQueryExpressionTest.php) | `testSelectProjection()` | oracle | `thinkorm4.oracle.QueryExpressionTest::testSelectProjection` | 验收 |
 | `framework-regression/oracle/` | [OracleQueryExpressionTest.php](tests/thinkorm4/framework-regression/oracle/OracleQueryExpressionTest.php) | `testColumnReadsValuesAndIndexedRows()` | oracle | `regression.oracle.column-values-and-indexed-rows@thinkorm4` | 验收：单列列表与按主键索引的多列记录。 |
 | `framework-regression/oracle/` | [OracleAggregateJoinTest.php](tests/thinkorm4/framework-regression/oracle/OracleAggregateJoinTest.php) | `testInnerJoin()` | oracle | `thinkorm4.oracle.AggregateJoinTest::testInnerJoin` | 验收 |
@@ -180,6 +174,7 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | `framework-regression/oracle/` | [OracleConnectionAndTableListTest.php](tests/thinkorm4/framework-regression/oracle/OracleConnectionAndTableListTest.php) | `testExecuteQuery()` | oracle | `thinkorm4.oracle.ConnectionMetadataTest::testExecuteQuery` | 验收 |
 | `framework-regression/oracle/` | [OracleConnectionAndTableListTest.php](tests/thinkorm4/framework-regression/oracle/OracleConnectionAndTableListTest.php) | `testReadTableNames()` | oracle | `thinkorm4.oracle.ConnectionMetadataTest::testReadTableNames` | 验收 |
 | `framework-regression/oracle/` | [OracleWriteTransactionTest.php](tests/thinkorm4/framework-regression/oracle/OracleWriteTransactionTest.php) | `testRollbackOnDuplicateKey()` | oracle | `thinkorm4.oracle.WriteTransactionTest::testRollbackOnDuplicateKey` | 验收 |
+| `framework-regression/oracle/` | [OracleSavepointRollbackTest.php](tests/thinkorm4/framework-regression/oracle/OracleSavepointRollbackTest.php) | `testOracleSavepointRollbackAndOuterCommit()` | oracle | `adapter.transaction.oracle-savepoint-rollback@thinkorm4` | 验收 |
 | `framework-regression/oracle/` | [OracleBasicTypeRoundTripTest.php](tests/thinkorm4/framework-regression/oracle/OracleBasicTypeRoundTripTest.php) | `testCharRoundTrip()` | oracle | `coverage.basic-types.oracle.char@thinkorm4` | 单项运行 |
 | `framework-regression/oracle/` | [OracleBasicTypeRoundTripTest.php](tests/thinkorm4/framework-regression/oracle/OracleBasicTypeRoundTripTest.php) | `testTimestampRoundTrip()` | oracle | `coverage.basic-types.oracle.timestamp@thinkorm4` | 单项运行 |
 | `framework-regression/oracle/` | [OracleBasicTypeRoundTripTest.php](tests/thinkorm4/framework-regression/oracle/OracleBasicTypeRoundTripTest.php) | `testTimestampWithTimeZoneRoundTrip()` | oracle | `coverage.basic-types.oracle.timestamp-with-time-zone@thinkorm4` | 单项运行 |
@@ -189,7 +184,8 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
-| `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testInCondition()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testInCondition` | 验收 |
+| `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testInCondition()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testInCondition` | 验收：多值、单值、空列表。 |
+| `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testNotInCondition()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testNotInCondition` | 验收：多值、空列表。 |
 | `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testFieldProjection()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testFieldProjection` | 验收 |
 | `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testInnerJoin()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testInnerJoin` | 验收 |
 | `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testSubQuery()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testSubQuery` | 验收 |
@@ -208,7 +204,8 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testGetTables()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testGetTables` | 验收 |
 | `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testIdentityReturn()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testIdentityReturn` | 验收 |
 | `framework-regression/sqlserver/` | [SqlServerExplicitKeyWriteTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerExplicitKeyWriteTest.php) | `testExplicitKeyWriteValues()` | sqlserver | `acceptance.sqlserver.explicit-key-write@thinkorm4` | 验收 |
-| `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testFailedWriteRollback()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testFailedWriteRollback` | 验收 |
+| `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testFailedWriteRollback()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testFailedWriteRollback` | 单项运行；验收并入 `testRecoveryAfterRollback()` |
+| `framework-regression/sqlserver/` | [SqlServerCoreTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerCoreTest.php) | `testRecoveryAfterRollback()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testRecoveryAfterRollback` | 验收：写入失败后回滚并恢复写入 |
 | `framework-regression/sqlserver/` | [SqlServerBasicTypeRoundTripTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerBasicTypeRoundTripTest.php) | `testBinaryRoundTrip()` | sqlserver | `coverage.basic-types.sqlserver.binary@thinkorm4` | 单项运行 |
 | `framework-regression/sqlserver/` | [SqlServerBasicTypeRoundTripTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerBasicTypeRoundTripTest.php) | `testVarbinaryRoundTrip()` | sqlserver | `coverage.basic-types.sqlserver.varbinary@thinkorm4` | 单项运行 |
 | `framework-regression/sqlserver/` | [SqlServerBasicTypeRoundTripTest.php](tests/thinkorm4/framework-regression/sqlserver/SqlServerBasicTypeRoundTripTest.php) | `testCharRoundTrip()` | sqlserver | `coverage.basic-types.sqlserver.char@thinkorm4` | 单项运行 |
@@ -233,8 +230,6 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | `framework-regression/shared/` | [TransactionControlTest.php](tests/thinkorm4/framework-regression/shared/TransactionControlTest.php) | `testTransactionCallbackRollback()` | mysql、oracle、sqlserver | `adapter.transaction.callback-rollback@thinkorm4` | 验收 |
 | `framework-regression/shared/` | [TransactionControlTest.php](tests/thinkorm4/framework-regression/shared/TransactionControlTest.php) | `testCommitTransaction()` | mysql、oracle、sqlserver | `2.5.1@thinkorm4` | 验收 |
 | `framework-regression/shared/` | [TransactionControlTest.php](tests/thinkorm4/framework-regression/shared/TransactionControlTest.php) | `testRollbackTransaction()` | mysql、oracle、sqlserver | `2.5.2@thinkorm4` | 验收 |
-| `framework-regression/shared/` | [TransactionControlTest.php](tests/thinkorm4/framework-regression/shared/TransactionControlTest.php) | `testMySqlFailedWriteRollback()` | mysql | `adapter.transaction.mysql-failed-write-rollback@thinkorm4` | 验收 |
-| `framework-regression/shared/` | [TransactionControlTest.php](tests/thinkorm4/framework-regression/shared/TransactionControlTest.php) | `testOracleSavepointRollbackAndOuterCommit()` | oracle | `adapter.transaction.oracle-savepoint-rollback@thinkorm4` | 验收 |
 
 ## 非需求模块
 

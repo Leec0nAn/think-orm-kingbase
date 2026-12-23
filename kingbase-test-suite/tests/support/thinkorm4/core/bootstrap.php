@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Copied ThinkORM core tests: local support only.
+ * ThinkORM upstream tests: reuse the repository's common test support.
  *
  * The suite runner must first load its selected ThinkORM implementation and set
  * the isolated database configuration. This bootstrap never loads the legacy
@@ -13,10 +13,11 @@ if (PHP_VERSION_ID < 80000) {
 }
 
 if (!class_exists(\think\facade\Db::class)) {
-    throw new RuntimeException('Load the suite ThinkORM bootstrap before the copied core-test support');
+    throw new RuntimeException('Load the suite ThinkORM bootstrap before the upstream test support');
 }
 
-spl_autoload_register(static function (string $class): void {
+$upstreamTests = dirname(\KingbaseTestSuite\Support\Bootstrap::root()) . '/tests';
+spl_autoload_register(static function (string $class) use ($upstreamTests): void {
     $prefix = 'tests\\stubs\\';
     if (strncmp($class, $prefix, strlen($prefix)) !== 0) {
         return;
@@ -32,10 +33,10 @@ spl_autoload_register(static function (string $class): void {
     if (preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/D', $name) !== 1) {
         return;
     }
-    $file = __DIR__ . '/stubs/' . $name . '.php';
+    $file = $upstreamTests . '/stubs/' . $name . '.php';
     if (is_file($file)) {
         require_once $file;
     }
 });
 
-require_once __DIR__ . '/functions.php';
+require_once $upstreamTests . '/functions.php';

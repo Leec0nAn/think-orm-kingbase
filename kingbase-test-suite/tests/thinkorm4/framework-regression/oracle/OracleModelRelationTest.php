@@ -8,6 +8,7 @@ class OracleModelRelationTest extends \KingbaseTestSuite\Support\ThinkORM4TestCa
     use OracleCaseSupport;
     use \KingbaseTestSuite\Support\ModelRelationScenarios;
     const TEST_MODE = 'oracle';
+    const READ_ONLY_QUERY_CASES = true;
 
     protected function relationChildTable($many=true)
     {

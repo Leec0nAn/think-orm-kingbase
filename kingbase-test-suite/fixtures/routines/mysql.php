@@ -1,7 +1,6 @@
 <?php
-// Basic MySQL stored-object cases. No framework or driver compensation here.
-// Compatible with PHP 5.6; each case owns only its uniquely named objects.
-function routine_cases_mysql($backend, $prefix)
+// Kingbase MySQL stored-object fixtures. Each case owns only uniquely named objects.
+function routine_cases_mysql($prefix)
 {
     if (!preg_match('/^RP[A-F0-9]{10}$/D', $prefix)) {
         throw new InvalidArgumentException('Unexpected routine fixture prefix');

@@ -8,6 +8,7 @@ class OracleQueryExpressionTest extends \KingbaseTestSuite\Support\ThinkORM4Test
     use OracleCaseSupport;
     use \KingbaseTestSuite\Support\QueryScenarioTemplate;
     const TEST_MODE = 'oracle';
+    const READ_ONLY_QUERY_CASES = true;
 
     /** 按主键读取记录。 */
     public function testFindByPrimaryKey()
@@ -27,7 +28,13 @@ class OracleQueryExpressionTest extends \KingbaseTestSuite\Support\ThinkORM4Test
                 return $this->selectQueryRows($q->field('ID,NAME'), 'ID ASC');
             });
         }, array(1, 2, 3), function ($rows) {
-            $this->assertFalse(array_key_exists('age', $rows[0]));
+            $this->assertSame(['alice', 'bob', 'carol'], array_column($rows, 'name'));
+            foreach ($rows as $row) {
+                // 原 Oracle 查询模板会另外返回行号；仅核对业务列。
+                $keys = array_values(array_diff(array_keys($row), ['numrow']));
+                sort($keys);
+                $this->assertSame(['id', 'name'], $keys);
+            }
         });
     }
 
@@ -40,7 +47,7 @@ class OracleQueryExpressionTest extends \KingbaseTestSuite\Support\ThinkORM4Test
                 return $this->selectQueryRows($q->field('ID AS "PUBLIC_ID",NAME AS "DISPLAY_NAME"'), 'ID ASC');
             });
             return $rows[0];
-        }, 'public_id', 1, 'display_name', 'alice');
+        }, 'public_id', 1, 'display_name', 'alice', ['id', 'name']);
     }
 
     /** 等值条件查询。 */
@@ -59,20 +66,26 @@ class OracleQueryExpressionTest extends \KingbaseTestSuite\Support\ThinkORM4Test
         }, array(2, 3));
     }
 
-    /** IN列表条件。 */
+    /** 多值、单值和空 IN 列表。 */
     public function testWhereIn()
     {
-        $this->assertFilteredIds(__FUNCTION__, function ($query) {
-            return $query->where('ID','in',array(1,3));
-        }, array(1, 3));
+        $this->assertOracleInListQueries(__FUNCTION__, false);
     }
 
-    /** NOT IN列表条件。 */
+    /** 多值和空 NOT IN 列表。 */
     public function testWhereNotIn()
     {
-        $this->assertFilteredIds(__FUNCTION__, function ($query) {
-            return $query->where('ID','not in',array(1,3));
-        }, array(2));
+        $this->assertOracleInListQueries(__FUNCTION__, true);
+    }
+
+    private function assertOracleInListQueries(string $tag, bool $negated): void
+    {
+        $operator = $negated ? 'not in' : 'in';
+        $this->verifyInListQueries(function ($scenario, array $values, array $expected) use ($operator) {
+            $this->assertFilteredIds($scenario, static function ($query) use ($operator, $values) {
+                return $query->where('ID', $operator, $values);
+            }, $expected);
+        }, $tag, 'ID', $negated);
     }
 
     /** BETWEEN区间条件。 */
@@ -121,6 +134,11 @@ class OracleQueryExpressionTest extends \KingbaseTestSuite\Support\ThinkORM4Test
         $this->assertFilteredIds(__FUNCTION__, function ($query) {
             return $query->where('ID',1)->whereOr('NAME','carol');
         }, array(1, 3));
+        $this->assertFilteredIds('where_grouped_and_or', static function ($query) {
+            return $query->where('STATUS', 1)->where(static function ($group) {
+                $group->where('ID', 1)->whereOr('ID', 2);
+            });
+        }, [1]);
     }
 
     /** 查询数值计算表达式。 */

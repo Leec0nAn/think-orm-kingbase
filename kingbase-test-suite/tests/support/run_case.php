@@ -6,28 +6,64 @@ use KingbaseTestSuite\Support\Bootstrap;
 use KingbaseTestSuite\Support\EnvironmentException;
 use KingbaseTestSuite\Support\PhpUnitRuntime;
 use KingbaseTestSuite\Support\PhpUnitScenarioTest;
+use KingbaseTestSuite\Support\RunnerOptions;
+use KingbaseTestSuite\Support\TestCatalog;
+use KingbaseTestSuite\Support\TestLayout;
 
 ini_set('display_errors', '0');
 ini_set('zend.exception_ignore_args', '1');
-$options = getopt('', array('file:', 'class:', 'method:', 'framework:', 'mode:', 'backend:', 'report:',
-    'keep-objects', 'oracle-pdo-case:', 'acceptance-selection:'));
+try {
+    $options = RunnerOptions::parse($argv, array('file', 'class', 'method', 'framework', 'mode', 'backend', 'report',
+        'oracle-pdo-case', 'acceptance-selection'), array('keep-objects', 'delivery'));
+} catch (Throwable $error) {
+    fwrite(STDERR, $error->getMessage() . PHP_EOL);
+    exit(2);
+}
 foreach (array('file', 'class', 'method', 'framework', 'mode', 'backend', 'report') as $key) {
     if (!isset($options[$key]) || !is_string($options[$key]) || $options[$key] === '') {
         fwrite(STDERR, 'Missing --' . $key . PHP_EOL);
         exit(2);
     }
 }
-$root = Bootstrap::root();
 $file = realpath($options['file']);
-if (!$file || !is_file($file) || strpos($file, $root . '/tests/' . $options['framework'] . '/') !== 0
+if (!$file || !TestLayout::isIntegrationFile($file) || TestLayout::classFile($options['class']) !== $file
     || !preg_match('/^test[A-Za-z0-9_]+$/D', $options['method'])
-    || !in_array($options['framework'], array('thinkphp3.2.5', 'thinkorm4'), true)
+    || $options['framework'] !== 'thinkorm4'
     || (!in_array($options['mode'], array('mysql', 'oracle', 'sqlserver'), true)
         && !($options['mode'] === 'pg' && $options['backend'] === 'kingbase'
-             && basename($file) === 'ModeConfigurationPriorityTest.php'
+             && $options['class'] === 'KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ModeConfigurationPriorityTest'
              && $options['method'] === 'testRejectPostgresqlModeEndpoint'))
-    || !in_array($options['backend'], array('kingbase', 'native'), true)) {
+    || $options['backend'] !== 'kingbase') {
     fwrite(STDERR, "Invalid test source, framework, mode or backend.\n");
+    exit(2);
+}
+try {
+    if ($options['mode'] === 'pg') {
+        TestCatalog::assertPostgresqlRejection($file, $options['class'], $options['method']);
+        if (isset($options['acceptance-selection']) || isset($options['oracle-pdo-case'])) {
+            throw new InvalidArgumentException('模式拒绝测试不接受验收子场景或 Oracle 大小写选项');
+        }
+    } else {
+        $row = TestCatalog::assertRegistered($options['framework'], $options['mode'], $file,
+            $options['class'], $options['method'], 'integration');
+        if (isset($options['acceptance-selection'])) {
+            $scope = json_decode(file_get_contents(Bootstrap::root() . '/tests/manifests/acceptance-scope.json'), true);
+            $rule = $scope['rules'][$options['framework'] . '/' . $options['mode']][$row['id']] ?? null;
+            $selection = is_string($options['acceptance-selection']) ? json_decode($options['acceptance-selection'], true) : null;
+            if (($scope['schema_version'] ?? null) !== 1 || !is_array($rule)
+                || (!isset($rule['fixtures']) && !isset($rule['variant']))
+                || $selection !== array_diff_key($rule, array('reason' => true))) {
+                throw new InvalidArgumentException('未登记的验收子场景');
+            }
+        }
+        if (isset($options['oracle-pdo-case']) && ($options['mode'] !== 'oracle'
+            || $row['group'] !== 'core-modes-reference'
+            || $options['oracle-pdo-case'] !== ($row['oracle_pdo_case'] ?? 'natural'))) {
+            throw new InvalidArgumentException('未登记的 Oracle 大小写选项');
+        }
+    }
+} catch (Throwable $error) {
+    fwrite(STDERR, $error->getMessage() . PHP_EOL);
     exit(2);
 }
 
@@ -79,8 +115,7 @@ try {
     $suite = new \PHPUnit\Framework\TestSuite();
     $suite->setName('KingbaseES framework compatibility');
     $suite->addTest($test);
-    $result = $options['framework'] === 'thinkphp3.2.5'
-        ? new \PHPUnit_Framework_TestResult() : new \PHPUnit\Framework\TestResult();
+    $result = new \PHPUnit\Framework\TestResult();
     // 自编用例原本使用 PHP 自身的诊断规则；不改变告警、断言和异常的边界。
     foreach (array('Errors', 'Notices', 'Warnings', 'Deprecations') as $kind) {
         $option = 'convert' . $kind . 'ToExceptions';

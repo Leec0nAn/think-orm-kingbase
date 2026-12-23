@@ -8,6 +8,7 @@ class OracleOrderingPaginationTest extends \KingbaseTestSuite\Support\ThinkORM4T
     use OracleCaseSupport;
     use \KingbaseTestSuite\Support\QueryScenarioTemplate;
     const TEST_MODE = 'oracle';
+    const READ_ONLY_QUERY_CASES = true;
 
     /** 按主键升序读取。 */
     public function testAscendingOrder()
@@ -24,6 +25,9 @@ class OracleOrderingPaginationTest extends \KingbaseTestSuite\Support\ThinkORM4T
     /** 使用偏移和长度分页。 */
     public function testLimitOffset()
     {
+        $this->assertOracleOrderedRows('limitFirstTwo', 'AGE DESC', [3, 2], static function ($query) {
+            return $query->limit(0, 2);
+        });
         $this->assertOracleOrderedRows(__FUNCTION__, 'ID ASC', array(2), function ($query) {
             return $query->limit(1,1);
         });
@@ -32,9 +36,10 @@ class OracleOrderingPaginationTest extends \KingbaseTestSuite\Support\ThinkORM4T
     /** 指定每页两条读取第二页。 */
     public function testPageTwo()
     {
-        $this->assertOracleOrderedRows(__FUNCTION__, 'ID ASC', array(3), function ($query) {
+        $this->assertOracleOrderedRows(__FUNCTION__, 'AGE DESC', [1], function ($query) {
             return $query->page(2,2);
         });
+        $this->verifyPaginator(fn () => $this->modeTable($this->table)->order('AGE DESC'), 'ID');
     }
 
     private function assertOracleOrderedRows($tag, $order, array $expected, callable $window = null)

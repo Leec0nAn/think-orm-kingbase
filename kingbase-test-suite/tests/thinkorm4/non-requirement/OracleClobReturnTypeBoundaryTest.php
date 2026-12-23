@@ -35,7 +35,7 @@ class OracleClobReturnTypeBoundaryTest extends \KingbaseTestSuite\Support\ThinkO
     {
         $result = $this->checkOracleResultValues();
         if ($this->backend() === 'kingbase' && $result['types']['clobv'] !== 'resource') {
-            $this->recordLimitation('Oracle CLOB currently returns a string whereas the native PDO_OCI baseline returns a stream; ordinary Oracle results are not forced to streams');
+            $this->recordLimitation('Kingbase Oracle mode returns CLOB as a non-resource value; results are not forced to streams');
         }
         $this->log('oracle_original_return_types', $result);
     }

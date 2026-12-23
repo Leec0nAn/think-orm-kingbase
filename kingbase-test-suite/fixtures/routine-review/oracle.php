@@ -1,6 +1,6 @@
 <?php
 // Review-focused Oracle cases. Definitions only: no SQL executes on include.
-// Native Oracle and Kingbase Oracle receive the same SQL and inputs.
+// SQL and inputs for Kingbase Oracle mode.
 function review_oracle_base($prefix, $index, $id, $category, $description, $withTable)
 {
     $stem = $prefix . '_O' . sprintf('%02d', $index);
@@ -31,7 +31,7 @@ function review_oracle_lookup(&$case)
         'object' => array('kind' => 'FUNCTION', 'name' => $function));
 }
 
-function review_cases_oracle($backend, $prefix)
+function review_cases_oracle($prefix)
 {
     if (!preg_match('/^RP[A-F0-9]{10}$/D', $prefix)) throw new InvalidArgumentException('Unsafe Oracle review prefix');
     $cases = array();
@@ -71,17 +71,17 @@ function review_cases_oracle($backend, $prefix)
     $c['expected_rows']=array(array(7,1,"张三 O'Brien")); $cases[]=$c;
 
     $c=review_oracle_base($prefix,6,'anonymous-out-php','anonymous_block','匿名块计算并通过OUT绑定回写PHP字符串缓冲；不用查询结果代替输出',false);
-    $c['frameworks']=array('orm'); $c['transport']='php_variable';
+    $c['transport']='php_variable';
     $c['steps'][]=array('api'=>'out_bind','sql'=>'BEGIN :result := 5 + 2; END;',
         'out_spec'=>array('result'=>array('value'=>'','type'=>'string','length'=>100)), 'expected_out'=>array('result'=>7)); $cases[]=$c;
 
     $c=review_oracle_base($prefix,7,'anonymous-inout-php','anonymous_block','匿名块接收5并加2，核对同一PHP变量的INOUT回写',false);
-    $c['frameworks']=array('orm'); $c['transport']='php_variable';
+    $c['transport']='php_variable';
     $c['steps'][]=array('api'=>'out_bind','sql'=>'BEGIN :result := :result + 2; END;',
         'out_spec'=>array('result'=>array('value'=>'5','type'=>'string','length'=>100)), 'expected_out'=>array('result'=>7)); $cases[]=$c;
 
     $c=review_oracle_base($prefix,8,'anonymous-mixed-php','anonymous_block','匿名块同时绑定IN、OUT与INOUT，区分数字与字符输出',false);
-    $c['frameworks']=array('orm'); $c['transport']='php_variable';
+    $c['transport']='php_variable';
     $c['steps'][]=array('api'=>'out_bind','sql'=>"BEGIN :output_number := :input_number + 2; :io_text := :io_text || '_done'; END;", 'bind'=>array('input_number'=>5),
         'out_spec'=>array('output_number'=>array('value'=>'','type'=>'string','length'=>100),'io_text'=>array('value'=>'start','type'=>'string','length'=>100)),
         'expected_out'=>array('output_number'=>7,'io_text'=>'start_done')); $cases[]=$c;
@@ -134,20 +134,19 @@ function review_cases_oracle($backend, $prefix)
     $c['setup'][]=array('sql'=>'CREATE FUNCTION '.$f.' RETURN NUMBER AS BEGIN RETURN 7; END;','object'=>array('kind'=>'FUNCTION','name'=>$c['names']['function']));
     $c['steps'][]=array('api'=>'query','sql'=>'SELECT '.$f.'() AS "RESULT" FROM DUAL','expected_rows'=>array(array(7))); $cases[]=$c;
 
-    $c=review_oracle_base($prefix,19,'anonymous-literal-input','anonymous_block','两框架共有路线：匿名块直接接收SQL中的整数、中文及小数输入',true);
+    $c=review_oracle_base($prefix,19,'anonymous-literal-input','anonymous_block','匿名块直接接收SQL中的整数、中文及小数输入',true);
     $t='"'.$c['names']['table'].'"';
     $c['steps'][]=array('api'=>'execute','sql'=>'DECLARE input_id NUMBER := 7; input_amount NUMBER := 12.345678; input_text VARCHAR2(100) := \'张三 O\'\'Brien\'; BEGIN INSERT INTO '.$t.' ("ID","VAL","LABEL") VALUES (input_id,input_amount,input_text); END;');
     $c['verify_sql']='SELECT "ID",CASE WHEN "VAL"=12.345678 THEN 1 ELSE 0 END,"LABEL" FROM '.$t.' ORDER BY "ID"';
     $c['expected_rows']=array(array(7,1,"张三 O'Brien")); $cases[]=$c;
 
-    $c=review_oracle_base($prefix,20,'function-literal-text','user_function','两框架共有路线：在SQL中向自定义函数传入中文和单引号文本',false);
+    $c=review_oracle_base($prefix,20,'function-literal-text','user_function','在SQL中向自定义函数传入中文和单引号文本',false);
     $f='"'.$c['names']['function'].'"';
     $c['setup'][]=array('sql'=>'CREATE FUNCTION '.$f."(a IN VARCHAR2) RETURN VARCHAR2 AS BEGIN IF a IS NULL THEN RETURN NULL; ELSE RETURN a || '_done'; END IF; END;",'object'=>array('kind'=>'FUNCTION','name'=>$c['names']['function']));
     $c['steps'][]=array('api'=>'query','sql'=>'SELECT '.$f.'(\'张三 O\'\'Brien\') AS "RESULT" FROM DUAL','expected_rows'=>array(array("张三 O'Brien_done"))); $cases[]=$c;
 
     $c = review_oracle_base($prefix, 21, 'oracle-call-named-in', 'procedure_bound_input',
         '单条 Oracle CALL 绑定数值和文本 IN 参数，由独立连接核对持久化结果', true);
-    $c['frameworks'] = array('orm');
     $t = '"' . $c['names']['table'] . '"'; $p = '"' . $c['names']['procedure'] . '"';
     $c['setup'][] = array('sql' => 'CREATE PROCEDURE ' . $p
         . '(p_id IN NUMBER,p_label IN VARCHAR2) AS BEGIN INSERT INTO ' . $t

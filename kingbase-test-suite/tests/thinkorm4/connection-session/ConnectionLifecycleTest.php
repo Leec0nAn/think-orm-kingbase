@@ -37,10 +37,6 @@ class ConnectionLifecycleTest extends \KingbaseTestSuite\Support\ThinkORM4TestCa
 
     public function testInitializationFollowsPdoLifetime(): void
     {
-        if ('kingbase' !== $this->backend()) {
-            $this->notApplicable('此用例验证金仓 PDO 初始化记录的生命周期。');
-        }
-
         $class = $this->expectedKingbaseConnector($this->mode());
         $connector = new $class(['type' => substr(strrchr($class, '\\'), 1)]);
         $links = new ReflectionProperty($connector, 'links');
@@ -84,10 +80,6 @@ class ConnectionLifecycleTest extends \KingbaseTestSuite\Support\ThinkORM4TestCa
 
     public function testSilentSessionQueryFailureAllowsRetry(): void
     {
-        if ('kingbase' !== $this->backend()) {
-            $this->notApplicable('此用例验证金仓适配层会话查询错误处理。');
-        }
-
         $class = $this->expectedKingbaseConnector($this->mode());
         $password = 'test-session-credential';
         foreach (["SELECT current_setting('database_mode', true)" => 'mode',

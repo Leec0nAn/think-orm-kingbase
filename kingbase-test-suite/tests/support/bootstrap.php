@@ -1,5 +1,5 @@
 <?php
-// 公共引导同时兼容PHP 5.6和PHP 8.0，类名保持不变，由目录清单定位。
+// ThinkORM 4 测试引导，测试类由目录清单定位。
 require_once __DIR__ . '/TestLayout.php';
 spl_autoload_register(function ($class) {
     $mapped = \KingbaseTestSuite\Support\TestLayout::classFile($class);

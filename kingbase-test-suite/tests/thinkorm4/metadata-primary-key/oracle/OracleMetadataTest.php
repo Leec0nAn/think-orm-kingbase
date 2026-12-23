@@ -24,11 +24,14 @@ class OracleMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         $this->assertFalse((bool) $fields['name']['notnull']);
     }
 
+    /** 一次读取带引号的小写列，同时核对列结构和各项字段属性。 */
     public function testPrimaryKeyFlags()
     {
-        $fields = $this->context()->connection()->getFields($this->fixture('primary'));
-        $this->log('oracle_primary_metadata', $fields);
+        $fields = $this->context()->connection()->getFields($this->fixture('column_metadata'));
+        $this->log('oracle_column_metadata', $fields);
         $this->assertSame(array('id', 'name'), array_keys($fields));
+        $this->assertTrue((bool) $fields['id']['notnull']);
+        $this->assertFalse((bool) $fields['name']['notnull']);
         $this->assertTrue((bool) $fields['id']['primary']);
         $this->assertFalse((bool) $fields['name']['primary']);
         $this->assertTrue((bool) preg_match('/(?:\bvarchar2?\b|\bcharacter\s+varying\b)/i', $fields['name']['type']), 'The name field must retain a variable-length character type');

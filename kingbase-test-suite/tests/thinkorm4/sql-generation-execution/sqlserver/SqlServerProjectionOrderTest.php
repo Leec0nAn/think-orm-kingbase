@@ -9,9 +9,6 @@ class SqlServerProjectionOrderTest extends ThinkORM4TestCase
 {
     public function testOrderByUnselectedField(): void
     {
-        if ('kingbase' !== $this->backend() || 'sqlserver' !== $this->mode()) {
-            $this->notApplicable('此用例验证金仓 SQL Server 模式的非投影字段排序。');
-        }
         $ctx = $this->context();
         $table = $ctx->uniqueName('projection_order');
         $quoted = $ctx->quoteIdentifier($table);

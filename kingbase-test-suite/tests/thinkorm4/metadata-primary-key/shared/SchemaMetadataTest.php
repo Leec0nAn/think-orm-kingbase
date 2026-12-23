@@ -1,7 +1,7 @@
 <?php
 namespace KingbaseTestSuite\ThinkORM4\AdapterPoints;
 
-/** 验证 MySQL 和 Oracle 模式的元数据与实际命中的 Schema 一致，包括搜索路径切换。 */
+/** 验证 MySQL 和 Oracle 模式的字段及主键元数据按目标 Schema 隔离。 */
 class SchemaMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
 {
     use \KingbaseTestSuite\Support\thinkorm4\fixtures\MetadataFixtures;

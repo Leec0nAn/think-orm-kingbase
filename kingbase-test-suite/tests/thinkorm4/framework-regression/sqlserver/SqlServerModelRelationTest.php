@@ -12,7 +12,7 @@ class SqlServerModelRelationTest extends \KingbaseTestSuite\Support\ThinkORM4Tes
 
     protected function setUp()
     {
-        $this->modeSetUp(); $this->modeConfigureApplication();
+        $this->modeSetUp();
         $this->table=$this->modeCreateTable('supp_users');
         $this->modeSeed($this->table,array(
             array('id'=>1,'name'=>'alice','age'=>21,'score'=>'10.50','status'=>1,'group_id'=>1),

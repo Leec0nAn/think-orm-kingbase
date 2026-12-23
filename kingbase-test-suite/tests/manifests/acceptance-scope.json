@@ -139,6 +139,14 @@
       }
     },
     "thinkorm4/oracle": {
+      "thinkorm4.oracle.ConnectionMetadataTest::testConnectionCreation": {
+        "exclude": true,
+        "reason": "2.2.1 已验证 Oracle 模式的物理连接、实际数据库和 PDO_KDB 驱动；本用例保留用于单项回归。"
+      },
+      "thinkorm4.oracle.ConnectionMetadataTest::testConnectionReuse": {
+        "exclude": true,
+        "reason": "2.2.2 已验证连续查询成功并复用连接器实际使用的 PDO；本用例保留用于单项回归。"
+      },
       "2.1.1@thinkorm4": {
         "exclude": true,
         "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"
@@ -162,6 +170,18 @@
       "adapter.connection.probe-unreachable@thinkorm4": {
         "exclude": true,
         "reason": "统一入口探测的不可达错误不依赖数据库兼容模式；该路径只运行一次。"
+      },
+      "2.4.5@thinkorm4": {
+        "exclude": true,
+        "reason": "2.4.6 对同一带引号的小写列结构一次读取并核对列名、类型、可空及主键标记；本用例保留用于单项回归。"
+      },
+      "thinkorm4.oracle.ConnectionMetadataTest::testReadNullableFlags": {
+        "exclude": true,
+        "reason": "testReadFieldNames 已在同一大写列结构中核对非空列和可空列；本用例保留用于单项回归。"
+      },
+      "thinkorm4.oracle.ConnectionMetadataTest::testReadPrimaryKey": {
+        "exclude": true,
+        "reason": "testReadFieldNames 已在同一大写列结构中核对主键列和普通列；本用例保留用于单项回归。"
       },
       "regression.oracle.union-both-queries@thinkorm4": {
         "exclude": true,
@@ -250,6 +270,18 @@
       }
     },
     "thinkorm4/sqlserver": {
+      "thinkorm4.sqlserver.SqlServerCoreTest::testFailedWriteRollback": {
+        "exclude": true,
+        "reason": "testRecoveryAfterRollback 已在恢复写入前独立核对未提交记录被撤销，保留相同的写入失败和回滚验证。"
+      },
+      "thinkorm4.sqlserver.SqlServerCoreTest::testConnectionReuse": {
+        "exclude": true,
+        "reason": "2.2.2 已验证连续查询成功并复用连接器实际使用的 PDO；本用例保留用于单项回归。"
+      },
+      "thinkorm4.sqlserver.SqlServerCoreTest::testCloseReconnect": {
+        "exclude": true,
+        "reason": "2.2.3 已验证新建 PDO 并恢复查询，统一入口的事务与重连用例还验证重连后可读取已提交记录；本用例保留用于单项回归。"
+      },
       "2.1.1@thinkorm4": {
         "exclude": true,
         "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"

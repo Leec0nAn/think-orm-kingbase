@@ -76,20 +76,26 @@ class SqlServerCoreTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         });
     }
 
-    /** IN集合条件。 */
+    /** 多值、单值和空 IN 列表。 */
     public function testInCondition()
     {
-        $this->assertSqlServerOrderedRows('where_in', 'id ASC', array(1, 3), function ($query) {
-            return $query->whereIn('id',array(1,3));
-        });
+        $this->assertSqlServerInListQueries('where_in', false);
     }
 
-    /** NOT IN集合条件。 */
+    /** 多值和空 NOT IN 列表。 */
     public function testNotInCondition()
     {
-        $this->assertSqlServerOrderedRows('where_not_in', 'id ASC', array(2), function ($query) {
-            return $query->whereNotIn('id',array(1,3));
-        });
+        $this->assertSqlServerInListQueries('where_not_in', true);
+    }
+
+    private function assertSqlServerInListQueries(string $tag, bool $negated): void
+    {
+        $method = $negated ? 'whereNotIn' : 'whereIn';
+        $this->verifyInListQueries(function ($scenario, array $values, array $expected) use ($method) {
+            $this->assertSqlServerOrderedRows($scenario, 'id ASC', $expected, static function ($query) use ($method, $values) {
+                return $query->{$method}('id', $values);
+            });
+        }, $tag, 'id', $negated);
     }
 
     /** BETWEEN区间条件。 */
@@ -130,6 +136,11 @@ class SqlServerCoreTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         $this->assertSqlServerOrderedRows('where_or', 'id ASC', array(1, 3), function ($query) {
             return $query->where('id',1)->whereOr('age',40);
         });
+        $this->assertSqlServerOrderedRows('where_grouped_and_or', 'id ASC', [1], static function ($query) {
+            return $query->where('status', 1)->where(static function ($group) {
+                $group->where('id', 1)->whereOr('id', 2);
+            });
+        });
     }
 
     /** 指定投影列不混入其他字段。 */
@@ -138,7 +149,7 @@ class SqlServerCoreTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         $this->assertSqlServerOrderedRows('field_projection', 'id ASC', array(1, 2, 3), function ($query) {
             return $query->field('id,name');
         }, null, function ($rows) {
-            $this->assertSame('alice', $rows[0]['name']);
+            $this->assertSame(['alice', 'bob', 'carol'], array_column($rows, 'name'));
             foreach ($rows as $row) {
                 $this->assertTrue(array_key_exists('id', $row));
                 $this->assertTrue(array_key_exists('name', $row));
@@ -159,7 +170,7 @@ class SqlServerCoreTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
                 return $this->selectQueryRows($query, 'number ASC');
             });
             return $rows[0];
-        }, 'number', 2, 'display_name', 'bob', array('name'));
+        }, 'number', 2, 'display_name', 'bob', ['id', 'name']);
     }
 
     /** DISTINCT去重。 */
@@ -195,6 +206,9 @@ class SqlServerCoreTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
     /** 有排序的偏移限量读取。 */
     public function testLimitOffset()
     {
+        $this->assertSqlServerOrderedRows('limit_first_two', 'age DESC', [3, 2], null, static function ($query) {
+            return $query->limit(0, 2);
+        });
         $this->assertSqlServerOrderedRows('limit_offset', 'id ASC', array(2), null, function ($query) {
             return $query->limit(1,1);
         });
@@ -203,11 +217,10 @@ class SqlServerCoreTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
     /** 第二页读取及记录总数。 */
     public function testPage()
     {
-        $this->assertSqlServerOrderedRows('page_two', 'id ASC', array(3), null, function ($query) {
+        $this->assertSqlServerOrderedRows('page_two', 'age DESC', [1], null, function ($query) {
             return $query->page(2,2);
         });
-        $total = $this->modeCall('page_total', function () { return $this->modeTable($this->table)->count(); });
-        $this->assertSame(3, (int) $total);
+        $this->verifyPaginator(fn () => $this->modeTable($this->table)->order('age DESC'), 'id');
     }
 
     private function assertSqlServerOrderedRows($tag, $order, array $expected, callable $filter = null, callable $window = null, callable $inspect = null)
@@ -422,7 +435,10 @@ class SqlServerCoreTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
             $this->modeCall('transaction_insert',function() use($self,$sql) { return $self->context()->execute($sql); });
             $this->modeCall('commit',function() use($self) { return $self->context()->commit(); });
         } catch(\Exception $error) { $this->context()->rollback(); throw $error; }
-        $rows=$this->modeStored($this->table); $this->assertSame(array(1,2,3,4),$this->ids($rows)); $this->assertSame('committed',$rows[3]['name']);
+        $this->modeVerifyFinalRows($this->table, function ($rows) {
+            $this->assertSame(array(1,2,3,4), $this->ids($rows));
+            $this->assertSame('committed', $rows[3]['name']);
+        });
     }
 
     /** 事务回滚撤销新增记录。 */
@@ -432,7 +448,9 @@ class SqlServerCoreTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
         $this->modeCall('begin',function() use($self) { return $self->context()->begin(); });
         try { $this->modeCall('transaction_insert',function() use($self,$sql) { return $self->context()->execute($sql); }); }
         finally { $this->modeCall('rollback',function() use($self) { return $self->context()->rollback(); }); }
-        $this->assertSame(array(1,2,3),$this->ids($this->modeStored($this->table)));
+        $this->modeVerifyFinalRows($this->table, function ($rows) {
+            $this->assertSame(array(1,2,3), $this->ids($rows));
+        });
     }
 
     /** 事务内写入失败后回滚全部未提交写入。 */
@@ -459,8 +477,14 @@ class SqlServerCoreTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
             $this->modeCall('pending_insert',function() use($self,$pending) { return $self->context()->execute($pending); });
             $this->expectFailure('transaction_duplicate',function() use($self,$bad) { return $self->context()->execute($bad); });
         } finally { $this->modeCall('rollback',function() use($self) { return $self->context()->rollback(); }); }
+        // 先独立确认未提交的记录已撤销，再复用同一连接写入相同主键。
+        $this->assertSame(array(1,2,3), $this->ids($this->modeStored($this->table)));
         $result=$this->modeCall('recovered_insert',function() use($self,$good) { return $self->context()->execute($good); });
-        $rows=$this->modeStored($this->table); $this->assertSame(array(1,2,3,4),$this->ids($rows)); $this->assertSame('recovered',$rows[3]['name']); $this->assertSame(1,$result);
+        $this->modeVerifyFinalRows($this->table, function ($rows) use ($result) {
+            $this->assertSame(array(1,2,3,4), $this->ids($rows));
+            $this->assertSame('recovered', $rows[3]['name']);
+            $this->assertSame(1, $result);
+        });
     }
 
     /** 模型接收数组并新增记录。 */

@@ -31,7 +31,7 @@ class MySqlAnonymousBlockBoundaryTest extends \KingbaseTestSuite\Support\ThinkOR
             $this->recordLimitation('MySQL independent anonymous block was rejected',$observation);
         } else {
             $this->assertSame(array(array('1','standalone')),$this->programRows($actual));
-            $this->recordLimitation('Independent block was accepted; compare this capability with the native MySQL baseline',$observation);
+            $this->recordLimitation('Independent block was accepted by Kingbase MySQL mode',$observation);
         }
     }
 }

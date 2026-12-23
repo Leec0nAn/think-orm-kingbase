@@ -1,7 +1,7 @@
 <?php
 namespace KingbaseTestSuite\Support;
 
-/** 连接测试的公共顺序；框架各自提供连接器断言和实际 PDO 的读取方式。 */
+/** 连接测试的公共顺序和实际 PDO 的断言。 */
 trait ConnectionLifecycleScenarios
 {
     final protected function verifyPhysicalDatabaseConnection(callable $verifyConnector = null)
@@ -9,20 +9,14 @@ trait ConnectionLifecycleScenarios
         $context = $this->context();
         $pdo = $context->rawPDO();
         $config = $context->config();
-        if ($context->backend() === 'kingbase') {
-            if ($verifyConnector !== null) {
-                $verifyConnector($context);
-            }
-            $database = $this->firstValue($context->query('SELECT current_database()'));
-            $mode = $this->firstValue($context->query("SELECT current_setting('database_mode', true)"));
-            $this->assertSame('kdb', $pdo->getAttribute(\PDO::ATTR_DRIVER_NAME));
-            $this->assertSame($context->mode(), strtolower((string) $mode));
-        } else {
-            $sql = array('mysql' => 'SELECT DATABASE()', 'oracle' => "SELECT SYS_CONTEXT('USERENV','CON_NAME') FROM dual",
-                'sqlserver' => 'SELECT DB_NAME()');
-            $database = $this->firstValue($context->query($sql[$context->mode()]));
+        if ($verifyConnector !== null) {
+            $verifyConnector($context);
         }
-        $expected = isset($config['database']) ? $config['database'] : (isset($config['DB_NAME']) ? $config['DB_NAME'] : '');
+        $database = $this->firstValue($context->query('SELECT current_database()'));
+        $mode = $this->firstValue($context->query("SELECT current_setting('database_mode', true)"));
+        $this->assertSame('kdb', $pdo->getAttribute(\PDO::ATTR_DRIVER_NAME));
+        $this->assertSame($context->mode(), strtolower((string) $mode));
+        $expected = isset($config['database']) ? $config['database'] : '';
         $this->assertNotEmpty($expected, 'The selected configuration must name a database');
         $this->assertSame(strtolower((string) $expected), strtolower((string) $database));
         $this->log('connected_database', array('database' => $database, 'mode' => $context->mode(),
@@ -40,22 +34,16 @@ trait ConnectionLifecycleScenarios
         $this->log('connection_reuse', array('first' => spl_object_hash($first), 'second' => spl_object_hash($second)));
     }
 
-    final protected function verifyReopenAfterClose($allowNativePoolReuse = false)
+    final protected function verifyReopenAfterClose()
     {
         $context = $this->context();
         $old = $context->rawPDO();
         $context->close();
         $new = $context->rawPDO();
-        if ($allowNativePoolReuse && $context->backend() === 'native') {
-            $this->log('original_close_pool_identity', array('same_pdo' => $old === $new));
-        } else {
-            $this->assertFalse($old === $new, 'close() must not return the same old PDO instance');
-        }
+        $this->assertFalse($old === $new, 'close() must not return the same old PDO instance');
         $this->assertEquals(1, $this->firstValue($context->query($this->scalarSql($context))));
-        if ($context->backend() === 'kingbase') {
-            $mode = $this->firstValue($context->query("SELECT current_setting('database_mode', true)"));
-            $this->assertSame($context->mode(), strtolower((string) $mode));
-        }
+        $mode = $this->firstValue($context->query("SELECT current_setting('database_mode', true)"));
+        $this->assertSame($context->mode(), strtolower((string) $mode));
         $this->log('connection_reopened', array('before' => spl_object_hash($old), 'after' => spl_object_hash($new)));
     }
 

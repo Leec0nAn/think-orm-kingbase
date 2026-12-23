@@ -1,5 +1,6 @@
 /config/local.json
 /config/private/
+/vendor/
 /results/
 # 仅保留 Composer 和 PHPUnit 的安装目录，不跟踪运行时文件。
 /runtime/*

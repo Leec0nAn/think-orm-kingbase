@@ -8,6 +8,7 @@ class OracleAggregateJoinTest extends \KingbaseTestSuite\Support\ThinkORM4TestCa
     use OracleCaseSupport;
     use \KingbaseTestSuite\Support\QueryScenarioTemplate;
     const TEST_MODE = 'oracle';
+    const READ_ONLY_QUERY_CASES = true;
 
     /** 统计记录数。 */
     public function testCount()

@@ -7,6 +7,7 @@ class OracleConnectionAndTableListTest extends \KingbaseTestSuite\Support\ThinkO
 {
     use OracleCaseSupport;
     const TEST_MODE = 'oracle';
+    const READ_ONLY_QUERY_CASES = array('testExecuteQuery');
 
     /** 建立Oracle连接。 */
     public function testConnectionCreation()

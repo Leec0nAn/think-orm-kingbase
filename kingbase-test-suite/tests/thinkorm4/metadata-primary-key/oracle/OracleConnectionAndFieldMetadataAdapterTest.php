@@ -29,14 +29,18 @@ class OracleConnectionAndFieldMetadataAdapterTest extends \KingbaseTestSuite\Sup
         $this->log('RECONNECTED_NAME_POLICY',$facts);
     }
 
-    /** 读取Oracle字段名及类型。 */
+    /** 一次读取大写列的元数据，核对字段名、数据类型及字段标记。 */
     public function testReadFieldNames()
     {
         $driver=$this->context()->connection(); $table=$this->table;
         $raw=$this->modeCall('get_fields',function() use($driver,$table) { return $driver->getFields($table); });
         $this->modeRecord('fields_raw',$raw); $fields=array_change_key_case($raw,CASE_LOWER);
-        foreach(array('id','name','age','score','status','group_id') as $name) $this->assertTrue(isset($fields[$name]));
+        foreach(array('id','name','age','score','status','group_id','payload') as $name) $this->assertTrue(isset($fields[$name]));
         $this->assertTrue(is_string($fields['age']['type']) && $fields['age']['type']!=='');
+        $this->assertTrue((bool)$fields['id']['notnull']);
+        $this->assertFalse((bool)$fields['payload']['notnull']);
+        $this->assertTrue((bool)$fields['id']['primary']);
+        $this->assertFalse((bool)$fields['name']['primary']);
     }
 
     /** 读取Oracle非空及可空标记。 */

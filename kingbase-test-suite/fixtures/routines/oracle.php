@@ -1,7 +1,7 @@
 <?php
-// Oracle-native syntax shared by native Oracle and Kingbase Oracle mode.
+// SQL fixtures for Kingbase Oracle mode.
 // The definitions are test data only; including this file executes no SQL.
-// PHP 5.6 compatible. All object names are generated from a validated run prefix.
+// All object names are generated from a validated run prefix.
 
 function routine_oracle_table_case($prefix, $suffix, $id, $category, $description)
 {
@@ -29,7 +29,7 @@ function routine_oracle_add_procedure(&$case, $parameters, $body)
     );
 }
 
-function routine_cases_oracle($backend, $prefix)
+function routine_cases_oracle($prefix)
 {
     if (!preg_match('/^[A-Z][A-Z0-9_]{5,17}$/D', $prefix)) {
         throw new InvalidArgumentException('Unsafe Oracle fixture prefix');
@@ -135,7 +135,6 @@ function routine_cases_oracle($backend, $prefix)
 
         $case = routine_oracle_table_case($prefix, sprintf('%02d', $index++), 'out-' . $name . '-php', 'out', '通过框架公开statement入口验证OUT ' . $name . '真实回写；SQL NUMBER也使用PHP字符串输出缓冲及显式长度');
         $case['transport'] = 'php_variable';
-        $case['frameworks'] = array('orm');
         $p = '"' . $case['names']['procedure'] . '"';
         routine_oracle_add_procedure($case, '(a OUT ' . $output['sqltype'] . ')', 'BEGIN a := ' . $output['assign'] . '; END;');
         $case['steps'][] = array(
@@ -166,7 +165,6 @@ function routine_cases_oracle($backend, $prefix)
 
         $case = routine_oracle_table_case($prefix, sprintf('%02d', $index++), 'inout-' . $type . '-php', 'inout', '通过框架公开statement入口核对INOUT ' . $type . '回写；SQL NUMBER也使用PHP字符串输出缓冲及显式长度');
         $case['transport'] = 'php_variable';
-        $case['frameworks'] = array('orm');
         $p = '"' . $case['names']['procedure'] . '"';
         routine_oracle_add_procedure($case, '(a IN OUT ' . $sqlType . ')', 'BEGIN a := ' . $assign . '; END;');
         $case['steps'][] = array('api' => 'out_bind', 'sql' => 'BEGIN ' . $p . '(:a); END;', 'out_spec' => array('a' => array('value' => $isInt ? '5' : 'start', 'type' => 'string', 'length' => 100)), 'expected_out' => array('a' => $expected));
@@ -185,7 +183,6 @@ function routine_cases_oracle($backend, $prefix)
 
     $case = routine_oracle_table_case($prefix, '21', 'mixed-in-out-php', 'mixed', '使用框架公开statement入口检查IN、OUT、INOUT参数不串位；SQL NUMBER输出使用PHP字符串缓冲');
     $case['transport'] = 'php_variable';
-    $case['frameworks'] = array('orm');
     $p = '"' . $case['names']['procedure'] . '"';
     routine_oracle_add_procedure($case, '(a IN NUMBER,b OUT NUMBER,c IN OUT VARCHAR2)', "BEGIN b := a + 2; c := c || '_done'; END;");
     $case['steps'][] = array('api' => 'out_bind', 'sql' => 'BEGIN ' . $p . '(:a,:b,:c); END;', 'bind' => array('a' => 5), 'out_spec' => array('b' => array('value' => '', 'type' => 'string', 'length' => 100), 'c' => array('value' => 'start', 'type' => 'string', 'length' => 100)), 'expected_out' => array('b' => 7, 'c' => 'start_done'));

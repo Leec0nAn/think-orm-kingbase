@@ -174,13 +174,8 @@ class IndependentSqlStatementsTest extends \KingbaseTestSuite\Support\ThinkORM4T
             $connection = $context->connection();
             $context->rawPDO();
             // 与 Context 相同地调用公开接口，但暂缓释放语句，先取得真实的语句错误信息。
-            if ($this->framework() === 'thinkphp3.2.5') {
-                $connection = clone $connection;
-                $diagnostic['value'] = $api === 'query' ? $connection->query($sql) : $connection->execute($sql);
-            } else {
-                $diagnostic['value'] = $api === 'query'
-                    ? $connection->query($sql, array(), true) : $connection->execute($sql, array());
-            }
+            $diagnostic['value'] = $api === 'query'
+                ? $connection->query($sql, array(), true) : $connection->execute($sql, array());
             $diagnostic['ok'] = true;
         } catch (\Exception $error) {
             $diagnostic['error'] = get_class($error) . ': ' . $error->getMessage();

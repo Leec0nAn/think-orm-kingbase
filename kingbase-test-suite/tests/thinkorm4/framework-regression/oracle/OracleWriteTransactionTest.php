@@ -89,7 +89,9 @@ class OracleWriteTransactionTest extends \KingbaseTestSuite\Support\ThinkORM4Tes
             $this->modeCall('transaction_update',function() use($q) { return $q->where('ID',1)->update(array('AGE'=>55)); });
             $this->modeCall('transaction_commit',function() use($c) { return $c->commit(); });
         } catch(\Exception $error) { $c->rollback(); throw $error; }
-        $rows=$this->modeStored($this->table); $this->assertSame(55,(int)$rows[0]['age']);
+        $this->modeVerifyFinalRows($this->table, function ($rows) {
+            $this->assertSame(55, (int) $rows[0]['age']);
+        });
     }
 
     /** 事务回滚撤销修改。 */
@@ -102,7 +104,9 @@ class OracleWriteTransactionTest extends \KingbaseTestSuite\Support\ThinkORM4Tes
             $this->modeCall('transaction_update',function() use($q) { return $q->where('ID',1)->update(array('AGE'=>55)); });
             $this->modeCall('transaction_rollback',function() use($c) { return $c->rollback(); });
         } catch(\Exception $error) { $c->rollback(); throw $error; }
-        $rows=$this->modeStored($this->table); $this->assertSame(21,(int)$rows[0]['age']);
+        $this->modeVerifyFinalRows($this->table, function ($rows) {
+            $this->assertSame(21, (int) $rows[0]['age']);
+        });
     }
 
     /** 事务内重复主键失败后回滚。 */
@@ -116,7 +120,10 @@ class OracleWriteTransactionTest extends \KingbaseTestSuite\Support\ThinkORM4Tes
             $q=$this->modeTable($this->table); $data=$this->fieldData(array('id'=>1,'name'=>'duplicate'));
             $this->assertOperationFails('duplicate_in_transaction',function() use($q,$data) { return $q->insert($data); });
         } finally { $this->modeCall('rollback_after_failure',function() use($c) { return $c->rollback(); }); }
-        $rows=$this->modeStored($this->table); $this->assertSame(21,(int)$rows[0]['age']); $this->assertCount(3,$rows);
+        $this->modeVerifyFinalRows($this->table, function ($rows) {
+            $this->assertSame(21, (int) $rows[0]['age']);
+            $this->assertCount(3, $rows);
+        });
     }
 
     /** 执行失败后继续有效查询。 */

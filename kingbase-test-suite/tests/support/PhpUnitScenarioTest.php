@@ -7,6 +7,7 @@ final class PhpUnitScenarioTest extends \PHPUnit\Framework\TestCase
     private $options;
     private $scenario;
     private $report;
+    private $leanOracleQuery = false;
 
     public function __construct(array $options, array $report)
     {
@@ -29,7 +30,7 @@ final class PhpUnitScenarioTest extends \PHPUnit\Framework\TestCase
             Bootstrap::loadFramework($this->options['framework']);
             require_once $this->report['file'];
             $class = $this->options['class'];
-            if (!class_exists($class, false) || !is_subclass_of($class, __NAMESPACE__ . '\\IntegrationTestCase')) {
+            if (!class_exists($class, false) || !is_subclass_of($class, __NAMESPACE__ . '\\ThinkORM4TestCase')) {
                 throw new \RuntimeException('不是本工程的数据库测试类');
             }
             $method = new \ReflectionMethod($class, $this->options['method']);
@@ -40,13 +41,14 @@ final class PhpUnitScenarioTest extends \PHPUnit\Framework\TestCase
             }
             $this->scenario = new $class($this->options['framework'], $this->options['mode'],
                 $this->options['backend'], isset($this->options['keep-objects']));
+            $this->leanOracleQuery = $this->isDeliveryOracleReadOnlyQuery($class);
             if (isset($this->options['acceptance-selection'])) {
                 $this->scenario->setAcceptanceSelection($this->options['acceptance-selection']);
             }
             Bootstrap::log('TEST', $this->report);
             $this->fixtureHook('setUp');
             if (method_exists($this->scenario, 'modeSourceFacts')) {
-                $this->report['source_facts'] = $this->scenario->modeSourceFacts();
+                $this->report['source_facts'] = $this->scenario->modeSourceFacts(!$this->leanOracleQuery);
             }
         } catch (\Exception $error) {
             $this->stopScenario($error);
@@ -130,7 +132,8 @@ final class PhpUnitScenarioTest extends \PHPUnit\Framework\TestCase
 
     private function recordFinalEvidence()
     {
-        if (method_exists($this->scenario, 'modeFinalEvidence')) {
+        if ((!$this->leanOracleQuery || $this->report['status'] !== 'PASS')
+            && method_exists($this->scenario, 'modeFinalEvidence')) {
             try {
                 $this->scenario->modeFinalEvidence();
             } catch (\Exception $error) {
@@ -156,6 +159,18 @@ final class PhpUnitScenarioTest extends \PHPUnit\Framework\TestCase
                 }
             }
         }
+    }
+
+    private function isDeliveryOracleReadOnlyQuery($class)
+    {
+        $declaration = $class . '::READ_ONLY_QUERY_CASES';
+        if (!isset($this->options['delivery']) || $this->options['mode'] !== 'oracle' || !defined($declaration)) {
+            return false;
+        }
+
+        $cases = constant($declaration);
+        // 整类只读用 true；读写混合类只声明需要精简的只读方法。
+        return $cases === true || (is_array($cases) && in_array($this->options['method'], $cases, true));
     }
 
     private function recordObserverError($error)

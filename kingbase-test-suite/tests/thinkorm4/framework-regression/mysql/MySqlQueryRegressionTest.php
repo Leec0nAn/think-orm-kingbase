@@ -42,6 +42,9 @@ class MySqlQueryRegressionTest extends ThinkORM4TestCase
 
         $this->assertSame([9, 11], array_map('intval', array_column($offsetRows, 'id')));
         $this->assertSame([11, 5], array_map('intval', array_column($pageRows, 'id')));
+        foreach (array_merge($offsetRows, $pageRows) as $row) {
+            $this->assertSame(['id'], array_keys($row));
+        }
     }
 
     public function testUnionAllIncludesBothQueries(): void

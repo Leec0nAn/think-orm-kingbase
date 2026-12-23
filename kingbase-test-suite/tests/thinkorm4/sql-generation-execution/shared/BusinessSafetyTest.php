@@ -15,9 +15,6 @@ class BusinessSafetyTest extends ThinkORM4TestCase
 {
     private function fixture(): string
     {
-        if ('kingbase' !== $this->backend()) {
-            $this->notApplicable('此用例验证金仓 SQL 适配层。');
-        }
         $ctx = $this->context();
         $table = $ctx->uniqueName('business_safety');
         $quoted = $ctx->quoteIdentifier($table);

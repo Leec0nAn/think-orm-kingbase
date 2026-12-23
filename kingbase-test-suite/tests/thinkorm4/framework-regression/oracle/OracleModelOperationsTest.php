@@ -7,6 +7,7 @@ class OracleModelOperationsTest extends \KingbaseTestSuite\Support\ThinkORM4Test
 {
     use OracleCaseSupport;
     const TEST_MODE = 'oracle';
+    const READ_ONLY_QUERY_CASES = array('testModelFieldProjection', 'testRelatedRecords');
 
     /** Model读取后修改原记录。 */
     public function testModelReadAndUpdate()
