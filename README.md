@@ -41,7 +41,7 @@ composer require topthink/think-orm
 
 ### Composer 安装独立适配包
 
-在现有依赖满足要求的 ThinkORM 4 项目根目录（如 ThinkPHP 8 项目）执行以下命令，安装金仓适配插件，原框架及 ORM 版本保持不变：
+在现有依赖满足要求的 ThinkORM 4 项目根目录（如 ThinkPHP 8 项目）执行以下命令，安装金仓适配插件：
 
 ```bash
 composer config repositories.kingbase-adapter vcs https://github.com/Leec0nAn/thinkorm4-kingbase-adapter.git
@@ -49,6 +49,8 @@ composer require kingbase/thinkorm4-kingbase
 ```
 
 已安装的项目可执行 `composer update kingbase/thinkorm4-kingbase` 更新适配包。
+
+插件安装后，原框架及 ORM 版本保持不变，不影响原有功能的使用。
 
 ### 连接配置
 
