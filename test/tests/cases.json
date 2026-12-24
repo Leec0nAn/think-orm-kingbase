@@ -5040,7 +5040,7 @@
       "execution": "integration",
       "title": "按名绑定不依赖参数数组顺序",
       "section": "SQL生成与执行",
-      "sha256": "2b8f17ab54679b24b89f045ace5be98412731755024d24c117e4cc5950ae6940",
+      "sha256": "06d9bca6abf7ddfd4e996fcc6d8f5a0c9c1c975aad1bc6e94ee2113487f0af73",
       "original_id": null,
       "catalog": {
         "kind": "边界",
@@ -5081,7 +5081,7 @@
       "execution": "integration",
       "title": "参数名大小写区分",
       "section": "SQL生成与执行",
-      "sha256": "2b8f17ab54679b24b89f045ace5be98412731755024d24c117e4cc5950ae6940",
+      "sha256": "06d9bca6abf7ddfd4e996fcc6d8f5a0c9c1c975aad1bc6e94ee2113487f0af73",
       "original_id": null,
       "catalog": {
         "kind": "边界",
@@ -5122,7 +5122,7 @@
       "execution": "integration",
       "title": "字符串中的占位符样式保持原样",
       "section": "SQL生成与执行",
-      "sha256": "2b8f17ab54679b24b89f045ace5be98412731755024d24c117e4cc5950ae6940",
+      "sha256": "06d9bca6abf7ddfd4e996fcc6d8f5a0c9c1c975aad1bc6e94ee2113487f0af73",
       "original_id": null,
       "catalog": {
         "kind": "边界",
@@ -5163,7 +5163,7 @@
       "execution": "integration",
       "title": "行注释中的占位符样式不参与绑定",
       "section": "SQL生成与执行",
-      "sha256": "2b8f17ab54679b24b89f045ace5be98412731755024d24c117e4cc5950ae6940",
+      "sha256": "06d9bca6abf7ddfd4e996fcc6d8f5a0c9c1c975aad1bc6e94ee2113487f0af73",
       "original_id": null,
       "catalog": {
         "kind": "边界",
@@ -5204,7 +5204,7 @@
       "execution": "integration",
       "title": "块注释中的占位符样式不参与绑定",
       "section": "SQL生成与执行",
-      "sha256": "2b8f17ab54679b24b89f045ace5be98412731755024d24c117e4cc5950ae6940",
+      "sha256": "06d9bca6abf7ddfd4e996fcc6d8f5a0c9c1c975aad1bc6e94ee2113487f0af73",
       "original_id": null,
       "catalog": {
         "kind": "边界",
@@ -5284,7 +5284,7 @@
       "execution": "integration",
       "title": "算术表达式中的两个绑定参数",
       "section": "SQL生成与执行",
-      "sha256": "2b8f17ab54679b24b89f045ace5be98412731755024d24c117e4cc5950ae6940",
+      "sha256": "06d9bca6abf7ddfd4e996fcc6d8f5a0c9c1c975aad1bc6e94ee2113487f0af73",
       "original_id": null,
       "catalog": {
         "kind": "边界",
@@ -13249,7 +13249,7 @@
       "execution": "integration",
       "title": "缺少命名参数时报告绑定错误",
       "section": "SQL生成与执行",
-      "sha256": "2b8f17ab54679b24b89f045ace5be98412731755024d24c117e4cc5950ae6940",
+      "sha256": "06d9bca6abf7ddfd4e996fcc6d8f5a0c9c1c975aad1bc6e94ee2113487f0af73",
       "original_id": null,
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\ParameterBindingBoundaryTest",
       "package_group": "framework-regression",

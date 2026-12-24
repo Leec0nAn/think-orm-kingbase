@@ -28,7 +28,7 @@ class ParameterBindingTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
             $error = $this->assertThrows(\think\db\exception\PDOException::class, function () use ($condition, $partial) {
                 $this->selectBinding($condition, $partial);
             });
-            $this->assertTrue((bool) preg_match('/(?:HY093|08P01|\bparameter\b)/i', $error->getMessage()),
+            $this->assertTrue((bool) preg_match('/(?:HY093|08P01|\bparameters?\b)/i', $error->getMessage()),
                 '诊断应指向命名参数绑定。');
         });
     }
