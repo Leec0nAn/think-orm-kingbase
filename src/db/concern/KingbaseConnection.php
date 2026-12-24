@@ -41,9 +41,7 @@ trait KingbaseConnection
      */
     protected function parseDsn(array $config): string
     {
-        // think-orm-kingbase Issue #5：KingbaseConnection 连接初始化校验失败时未清理 $this->links[$linkNum]，
-        // 且 parseDsn() 缺少必填参数校验。
-        // 修复：拼接 DSN 前校验 hostname 和 database 非空，缺少必填项时抛出明确的参数异常。
+        // 拼接 DSN 前校验 hostname 和 database，缺少必填项时抛出参数异常。
         $hostname = $config['hostname'] ?? '';
         $database = $config['database'] ?? '';
         foreach (['hostname' => $hostname, 'database' => $database] as $name => $value) {
@@ -98,7 +96,7 @@ trait KingbaseConnection
             return $pdo;
         } catch (\Throwable $e) {
             if (isset($pdo)) {
-                // think-orm-kingbase Issue #5：清理父连接器预缓存的 PDO、关联引用及会话初始化标记，
+                // 清理父连接器预缓存的 PDO、关联引用及会话初始化标记，
                 // 允许校验失败后更换配置直接重试建连。
                 if (($this->links[$linkNum] ?? null) === $pdo) {
                     unset($this->links[$linkNum]);
@@ -190,9 +188,7 @@ trait KingbaseConnection
      */
     protected function completeKingbaseBitType(string $type, mixed $length): string
     {
-        // think-orm-kingbase Issue #3：SQL Server 与 Oracle 模式 getFields() 返回的 data_type 不带长度，
-        // 导致 bit(n) 字符串绑定规则失效。
-        // 修复：根据目录中的字符长度补全多位 bit/varbit 类型，使其按 PDO::PARAM_STR 绑定。
+        // 根据目录中的字符长度补全多位 bit/varbit 类型，使其按 PDO::PARAM_STR 绑定。
         if ((!is_int($length) && (!is_string($length) || 1 !== preg_match('/^[0-9]+$/D', $length)))
             || (int) $length <= 1
             || 1 !== preg_match('/^(?:pg_catalog\.)?(?:bit(?:\s+varying)?|varbit)$/iD', trim($type))) {
@@ -278,7 +274,7 @@ trait KingbaseConnection
      */
     protected function initializeKingbaseSession(PDO $pdo): void
     {
-        // think-orm-kingbase Issue #5：避免对象哈希复用导致新连接跳过会话校验。
+        // 避免对象哈希复用导致新连接跳过会话校验。
         $this->kingbaseInitializedLinks ??= new \WeakMap();
         if (isset($this->kingbaseInitializedLinks[$pdo])) {
             return;

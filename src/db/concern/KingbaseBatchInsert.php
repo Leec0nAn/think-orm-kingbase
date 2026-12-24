@@ -19,9 +19,7 @@ trait KingbaseBatchInsert
 {
     private function buildKingbaseBatchInsert(Query $query, array $dataSet, string $mode, callable $render): string
     {
-        // think-orm-kingbase Issue #6：[防御性增强] Oracle 模式下 insertAll() 用首行定列名却按各行键序拼接 VALUES，
-        // 行间键序不同时会静默错列写入。
-        // 修复：按首行可写字段顺序取值，字段集合不一致时拒绝写入，异常时恢复原绑定；三种模式共用。
+        // 三种模式均按首行可写字段顺序取值，字段集合不一致时拒绝写入，异常时恢复原绑定。
         if (!$dataSet) {
             return '';
         }

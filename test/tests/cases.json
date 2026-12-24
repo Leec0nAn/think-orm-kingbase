@@ -435,7 +435,7 @@
       "execution": "integration",
       "title": "按带引号或别名的限定表名读取字段",
       "section": "元数据与主键",
-      "sha256": "10e2931eebf6897a8d1e14c0da868ee99dae36f4f9a22f3f9caa3431ce0020bf",
+      "sha256": "31deebd14a8c0ec89c2cd6d9af4949b9c18bb8316f0a09566d41a67b3aa6ed52",
       "original_id": null,
       "catalog": {
         "scenario": "对两个 Schema 下的同名表，分别传普通方括号限定名、双引号限定名以及带别名的限定名。",
@@ -2498,7 +2498,7 @@
       "execution": "integration",
       "title": "SQL Server字段结构读取",
       "section": "元数据与主键",
-      "sha256": "10e2931eebf6897a8d1e14c0da868ee99dae36f4f9a22f3f9caa3431ce0020bf",
+      "sha256": "31deebd14a8c0ec89c2cd6d9af4949b9c18bb8316f0a09566d41a67b3aa6ed52",
       "original_id": "2.4.9",
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlsrvMetadataTest",
       "package_group": "adapter-points",
@@ -2815,7 +2815,7 @@
       "execution": "integration",
       "title": "显式限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "10e2931eebf6897a8d1e14c0da868ee99dae36f4f9a22f3f9caa3431ce0020bf",
+      "sha256": "31deebd14a8c0ec89c2cd6d9af4949b9c18bb8316f0a09566d41a67b3aa6ed52",
       "original_id": null,
       "catalog": {
         "scenario": "对两个可见Schema中的同名表分别按限定表名读取字段",
@@ -2847,7 +2847,7 @@
       "execution": "integration",
       "title": "未限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "10e2931eebf6897a8d1e14c0da868ee99dae36f4f9a22f3f9caa3431ce0020bf",
+      "sha256": "31deebd14a8c0ec89c2cd6d9af4949b9c18bb8316f0a09566d41a67b3aa6ed52",
       "original_id": null,
       "catalog": {
         "scenario": "不限定Schema，比较当前连接实际访问的表与字段元数据",
@@ -2879,7 +2879,7 @@
       "execution": "integration",
       "title": "读取不存在的表返回空字段列表",
       "section": "元数据与主键",
-      "sha256": "10e2931eebf6897a8d1e14c0da868ee99dae36f4f9a22f3f9caa3431ce0020bf",
+      "sha256": "31deebd14a8c0ec89c2cd6d9af4949b9c18bb8316f0a09566d41a67b3aa6ed52",
       "original_id": null,
       "catalog": {
         "scenario": "独立确认测试表名不存在，再通过不带 Schema 限定的表名读取元数据。",

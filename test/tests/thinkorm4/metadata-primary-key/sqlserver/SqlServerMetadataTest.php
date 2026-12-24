@@ -10,8 +10,7 @@ class SqlServerMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
 {
     use MetadataFixtures;
 
-    // think-orm-kingbase Issue #1：SQL Server 模式下 getFields() 存在 notnull/autoinc 恒为 false、
-    // 主键未过滤 PRIMARY KEY 且仅取首行。按实际目录核对字段非空标记和主键。
+    // 按实际目录核对字段非空标记和主键。
     public function testOriginalFieldStructure()
     {
         $context = $this->context();
