@@ -76,9 +76,19 @@ $user = $connection->table('kes_demo_user')->where('id', 123)->find();
 
 金仓测试工程位于 `test/`，配置和执行方法见[测试工程说明](test/README.md)。
 
+## 构建适配包
+
+构建需要 Bash、PHP CLI 和 `zip`。在仓库根目录执行，以下以 1.0.5 为例：
+
+```bash
+bash packaging/thinkorm4-kingbase/build.sh 1.0.5 /tmp/thinkorm4-kingbase-build
+```
+
+发布新版时，先在 [Composer 索引](packaging/thinkorm4-kingbase/packages.json)中添加版本和下载地址，再将新版本的 ZIP 构建到 `packaging/thinkorm4-kingbase/dist/`，与索引一起提交。旧包保留。
+
 ## 文档
 
-独立适配包的构建与发布见[发布说明](packaging/thinkorm4-kingbase/README.md)。
+独立适配包的发布见[发布说明](packaging/thinkorm4-kingbase/README.md)。
 
 详细参考 [ThinkORM开发指南](https://doc.thinkphp.cn/@think-orm)
 
