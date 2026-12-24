@@ -22,7 +22,7 @@
       "execution": "integration",
       "title": "读写分离端点的兼容模式校验",
       "section": "连接与会话",
-      "sha256": "72bd797348ddbe5291aa04055d8549519b026e29af748afcca3544d2493363e3",
+      "sha256": "ace81c6e39c194e8248b72a931d50b11977a7730a6d59f907b2e747de103984c",
       "original_id": null,
       "catalog": {
         "scenario": "从同模式的主、读端点分别查询，再换为不同模式的读端点。",
@@ -54,7 +54,7 @@
       "execution": "integration",
       "title": "同一会话跨表新增时的主键返回",
       "section": "元数据与主键",
-      "sha256": "d3f2a5fdf6d78846ce319bc31529fbe66ab32b0d17555425b3e5342d56e716ea",
+      "sha256": "8c4ab8784286ddcf633ee1b51403f0cf63705156a3dcdbcbe26a16e0eee63983",
       "original_id": null,
       "catalog": {
         "scenario": "同一会话先取得生成主键，再向普通主键表写入；用独立会话作对照。",
@@ -86,7 +86,7 @@
       "execution": "integration",
       "title": "复杂字段的文本绑定和存值",
       "section": "事务与数据类型",
-      "sha256": "48417a1378c9ff6f4611d5679a0dea478bf2c41009750b931890300477c95311",
+      "sha256": "41aad6220971a5f966e2f7826f47505c24881fcd05a59b872f032b0782128c55",
       "original_id": null,
       "catalog": {
         "scenario": "用字符串写入 POINT、POLYGON、整数数组和 INT4RANGE，独立查询回读。",

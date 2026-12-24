@@ -11,7 +11,6 @@ use think\DbManager;
 use UnexpectedValueException;
 
 /**
- * Issue #7：[测试方案评审] ThinkPHP测试方案v0.3_new 适配修改点覆盖盲点与断言口径确认
  * 验证读写分离各端点独立校验兼容模式，拒绝模式错配的从库连接。
  */
 final class DistributedModeValidationTest extends ThinkORM4TestCase

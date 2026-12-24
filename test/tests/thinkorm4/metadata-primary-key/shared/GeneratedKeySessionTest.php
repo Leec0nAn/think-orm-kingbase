@@ -10,7 +10,6 @@ use PDO;
 use think\db\Raw;
 
 /**
- * Issue #7：[测试方案评审] ThinkPHP测试方案v0.3_new 适配修改点覆盖盲点与断言口径确认
  * 验证同一连接跨表新增时，显式主键写入不复用前一张表的生成键。
  */
 class GeneratedKeySessionTest extends ThinkORM4TestCase
