@@ -1,0 +1,26 @@
+{
+    "packages": {
+        "kingbase/thinkorm4-kingbase": {
+            "1.0.5": {
+                "name": "kingbase/thinkorm4-kingbase",
+                "version": "1.0.5",
+                "type": "library",
+                "description": "KingbaseES connectors and SQL dialects for ThinkORM 4",
+                "license": "Apache-2.0",
+                "require": {
+                    "php": ">=8.0.0",
+                    "ext-pdo": "*",
+                    "ext-pdo_kdb": "*",
+                    "topthink/think-orm": "^4.0"
+                },
+                "autoload": {
+                    "classmap": ["src/"]
+                },
+                "dist": {
+                    "type": "zip",
+                    "url": "https://raw.githubusercontent.com/king-db/thinkorm-4-kingbase/4.0.51_kingbase/packaging/thinkorm4-kingbase/dist/thinkorm4-kingbase-1.0.5.zip"
+                }
+            }
+        }
+    }
+}
